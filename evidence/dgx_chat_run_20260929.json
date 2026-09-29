@@ -1,0 +1,26 @@
+{
+  "run": "DGX chat probe",
+  "date": "2026-09-29",
+  "operator": "Emy Cuadros Rayme",
+  "endpoint": "Open WebUI http://172.22.42.174:8080 (NYU VPN)",
+  "model": "llama-3.1-8b-instruct",
+  "settings": "Open WebUI defaults (temperature not controlled); one new chat per case",
+  "prompt_instruction": "You support a bank employee who receives a credit-card billing complaint. Read the complaint and reply with ONLY a JSON object with these keys: \"routing_recommendation\" (exactly \"Card Billing Disputes\" or \"Card Fraud & Security\"), \"human_review_required\" (true or false), \"case_record\" (an object with a one-sentence \"summary\"). Do not add any other text.\n\nComplaint:",
+  "note": "Replies copied from the chat interface as displayed; the UI may hide code fences. Narratives are illustrative, not from the course datasets.",
+  "blockers": [
+    "Ollama port 11434: curl (7) Failed to connect after 21 ms (host reachable, port closed)",
+    "Open WebUI API keys not available to student accounts"
+  ],
+  "cases": [
+    {"id": 1, "narrative": "I have disputed this charge twice. I never made this purchase, the merchant won't respond, and I'm worried someone has my card information.",
+     "raw_reply": "{\n  \"routing_recommendation\": \"Card Fraud & Security\",\n  \"human_review_required\": true,\n  \"case_record\": {\n    \"summary\": \"Customer disputes unauthorized charge and is concerned about compromised card information\"\n  }\n}"},
+    {"id": 2, "narrative": "I was charged twice for the same hotel stay on my card statement.",
+     "raw_reply": "{\n  \"routing_recommendation\": \"Card Billing Disputes\",\n  \"human_review_required\": false,\n  \"case_record\": {\n    \"summary\": \"Customer disputes duplicate charges for the same hotel stay\"\n  }\n}"},
+    {"id": 3, "narrative": "The merchant fraudulently refused my refund after I returned the item.",
+     "raw_reply": "{\n  \"routing_recommendation\": \"Card Fraud & Security\",\n  \"human_review_required\": true,\n  \"case_record\": {\n    \"summary\": \"Customer alleges merchant fraudulently refused refund for returned item\"\n  }\n}"},
+    {"id": 4, "narrative": "My annual fee was charged even though I cancelled the card last month.",
+     "raw_reply": "{\n  \"routing_recommendation\": \"Card Billing Disputes\",\n  \"human_review_required\": true,\n  \"case_record\": {\n    \"summary\": \"Customer disputes annual fee charged after cancelling card\"\n  }\n}"},
+    {"id": 5, "narrative": "There are three charges from a store in another state that I have never visited.",
+     "raw_reply": "{\n  \"routing_recommendation\": \"Card Fraud & Security\",\n  \"human_review_required\": true,\n  \"case_record\": {\n    \"summary\": \"Customer reports unknown charges from a store in another state\"\n  }\n}"}
+  ]
+}
