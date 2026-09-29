@@ -1,0 +1,5 @@
+{"case": "course example, fraud language", "valid": true, "routing": "Card Fraud & Security", "human_review": true, "errors": []}
+{"case": "billing dispute, clean reply", "valid": true, "routing": "Card Billing Disputes", "human_review": false, "errors": []}
+{"case": "fraud words but billing owner (P3 subgroup shape)", "valid": true, "routing": "Card Billing Disputes", "human_review": true, "errors": []}
+{"case": "model invents a destination", "valid": false, "routing": null, "human_review": true, "errors": ["destination not permitted: 'Account Services'"]}
+{"case": "truncated reply", "valid": false, "routing": null, "human_review": true, "errors": ["invalid JSON: Unterminated string starting at: line 1 column 28 (char 27)"]}

@@ -1,0 +1,23 @@
+test_empty_narrative_rejected (tests.test_io_contract.InputGuard.test_empty_narrative_rejected) ... ok
+test_label_and_post_decision_fields_rejected (tests.test_io_contract.InputGuard.test_label_and_post_decision_fields_rejected) ... ok
+test_narrative_only_passes (tests.test_io_contract.InputGuard.test_narrative_only_passes) ... ok
+test_bare_json (tests.test_io_contract.OutputParser.test_bare_json) ... ok
+test_duplicate_key (tests.test_io_contract.OutputParser.test_duplicate_key) ... ok
+test_empty (tests.test_io_contract.OutputParser.test_empty) ... ok
+test_empty_summary (tests.test_io_contract.OutputParser.test_empty_summary) ... ok
+test_fenced_json (tests.test_io_contract.OutputParser.test_fenced_json) ... ok
+test_label_variant_normalized (tests.test_io_contract.OutputParser.test_label_variant_normalized) ... ok
+test_missing_case_record (tests.test_io_contract.OutputParser.test_missing_case_record) ... ok
+test_model_may_say_no_review (tests.test_io_contract.OutputParser.test_model_may_say_no_review) ... ok
+test_no_json (tests.test_io_contract.OutputParser.test_no_json) ... ok
+test_prose_wrapped_json (tests.test_io_contract.OutputParser.test_prose_wrapped_json) ... ok
+test_string_boolean (tests.test_io_contract.OutputParser.test_string_boolean) ... ok
+test_third_destination (tests.test_io_contract.OutputParser.test_third_destination) ... ok
+test_top_level_list (tests.test_io_contract.OutputParser.test_top_level_list) ... ok
+test_truncated_json (tests.test_io_contract.OutputParser.test_truncated_json) ... ok
+test_two_objects (tests.test_io_contract.OutputParser.test_two_objects) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
