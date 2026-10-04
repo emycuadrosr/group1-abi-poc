@@ -1,0 +1,6 @@
+course_record_id,dataset_split,intended_use,case_id,date_received,product,sub_product,issue,sub_issue,consumer_complaint_narrative,submitted_via,company_response_to_consumer,timely_response,consumer_disputed,reference_summary,urgency_level,severity_level,routing_destination,escalation_required,human_review_required,recommended_next_action,fraud_indicator,regulatory_indicator,customer_harm_level,label_confidence,label_status,special_case_flags,word_count,label_provenance
+FIX-001,Development,,9001,,Credit card,,Billing disputes,,Charged twice for one hotel stay.,,,,,,,,Card Billing Disputes,,No,,No,No,,,Clear,none,6,
+FIX-002,Development,,9002,,Credit card,,Billing disputes,,"Unknown charges I never made, card may be stolen.",,,,,,,,Card Fraud & Security,,Yes,,Yes,No,,,Clear,none,9,
+FIX-003,Development,,9003,,Credit card,,Billing disputes,,The merchant scammed me by refusing a refund after return.,,,,,,,,Card Billing Disputes,,Yes,,Yes,No,,,Clear,none,10,
+FIX-004,Development,,9004,,Credit card,,Billing disputes,,Charged  twice for one HOTEL stay.,,,,,,,,Card Billing Disputes,,No,,No,No,,,Clear,none,6,
+FIX-005,Development,,9005,,Credit card,,Late fee,,Late fee charged although I paid on time.,,,,,,,,Card Account Servicing,,No,,No,No,,,Clear,none,8,

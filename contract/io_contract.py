@@ -21,13 +21,13 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 # ---------------------------------------------------------------------------
-# Configuration. VERIFY both values against the Detailed Data Dictionary
-# before adoption; the exact column name and label strings were not checked here.
+# Configuration. Verified 4 Oct 2026 against the Detailed Data Dictionary and the
+# 653 development billing-dispute records (column name and both label strings).
 # ---------------------------------------------------------------------------
-NARRATIVE_FIELD = "complaint_narrative"          # VERIFY exact column name
+NARRATIVE_FIELD = "consumer_complaint_narrative"
 ALLOWED_INPUT_FIELDS = {NARRATIVE_FIELD}
 
-DESTINATIONS = {                                   # VERIFY exact label strings
+DESTINATIONS = {
     "card billing disputes": "Card Billing Disputes",
     "card fraud & security": "Card Fraud & Security",
     "card fraud and security": "Card Fraud & Security",

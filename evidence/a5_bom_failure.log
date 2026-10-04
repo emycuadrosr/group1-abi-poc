@@ -1,0 +1,4 @@
+Real-data run, 4 Oct 2026, before fix:
+KeyError: 'course_record_id'
+Cause: file starts with UTF-8 BOM (bytes ef bb bf), so the first header is read as \ufeffcourse_record_id.
+Fixtures had no BOM, so unit tests passed.
