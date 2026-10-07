@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+# secrets
+.env
+# full course datasets are not committed (course-provided; held-out must stay unseen)
+data/*_8000.csv
+data/*_1500.csv
+data/*Heldout*
+_to_delete/
+# A5 data guard output contains course narratives; regenerate locally
+data/*guarded*.csv
