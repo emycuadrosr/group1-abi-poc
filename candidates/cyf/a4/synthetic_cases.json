@@ -1,0 +1,14 @@
+[
+  {
+    "id": "C01-unauthorized-charge",
+    "complaint": "I disputed a $87 card purchase twice. I did not make it, the merchant has not responded, and I worry someone has my card number."
+  },
+  {
+    "id": "C02-billing-fee",
+    "complaint": "My checking account statement shows a $12 monthly fee even though I believe I met the waiver requirement. Please explain the charge."
+  },
+  {
+    "id": "C03-account-access",
+    "complaint": "I cannot sign in after changing my phone. The verification code goes to my old number, and I need to see whether my rent payment posted."
+  }
+]
