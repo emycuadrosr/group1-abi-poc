@@ -2,7 +2,7 @@
 
 This bounded candidate contribution is a strict structured-output validator with an optional Chat Completions case runner. The validator checks a seven-field JSON result; the runner can send three **synthetic** complaints to a compatible model endpoint and save raw responses, latency, parsed fields, and validation errors in JSON Lines. It does not decide routing or perform a banking action.
 
-On 7 October 2026, the three cases were sent through the course DGX Spark Open WebUI with displayed model ID `llama-3.1-8b-instruct`. The copied responses and chat links are in the accompanying submission file `../evidence/dgx_webui_results.jsonl`. All three responses passed this script's JSON validator when checked locally, but only one of three issue labels matched the case author's provisional expectations. The model was exercised through the browser UI; the validator was exercised on its captured outputs. The UI did not expose generation defaults, model revision, or quantization.
+On 7 October 2026, the three cases were sent through the course DGX Spark Open WebUI with displayed model ID `llama-3.1-8b-instruct`. The copied responses and chat links are in `evidence/dgx_webui_results.jsonl` within the team candidate folder. All three responses passed this script's JSON validator when checked locally, but only one of three issue labels matched the case author's provisional expectations. The model was exercised through the browser UI; the validator was exercised on its captured outputs. The UI did not expose generation defaults, model revision, or quantization.
 
 Run with Python 3.10 or later; no third-party packages are needed:
 
