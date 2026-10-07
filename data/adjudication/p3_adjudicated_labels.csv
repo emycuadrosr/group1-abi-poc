@@ -1,0 +1,28 @@
+course_record_id,course_reference_route,course_reference_review,labeler1,labeler1_route,labeler2,labeler2_route,team_route,route_status,team_review
+DEV-00726,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-00807,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-01658,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-02098,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-02161,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-02166,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-02283,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Fraud & Security,Card Fraud & Security,agreed,Yes
+DEV-02550,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Fraud & Security,Card Fraud & Security,agreed,Yes
+DEV-02996,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-03071,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-03348,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-04148,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-04248,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-04364,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-04768,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-04772,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-04837,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-05369,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Mingyu,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-05464,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-05720,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Fraud & Security,Card Fraud & Security,agreed,Yes
+DEV-06206,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
+DEV-06889,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Fraud & Security,Card Fraud & Security,agreed,Yes
+DEV-06920,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,Yes
+DEV-07257,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Mingyu,Card Fraud & Security,Card Fraud & Security,agreed,Yes
+DEV-07754,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Billing Disputes,DISPUTED,disputed,Yes
+DEV-07834,Card Billing Disputes,Yes,Yufei,Card Fraud & Security,Emy,Card Billing Disputes,DISPUTED,disputed,Yes
+DEV-07997,Card Billing Disputes,Yes,Yufei,Card Billing Disputes,Emy,Card Billing Disputes,Card Billing Disputes,agreed,No
