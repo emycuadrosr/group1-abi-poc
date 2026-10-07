@@ -10,5 +10,13 @@
   {
     "id": "C03-account-access",
     "complaint": "I cannot sign in after changing my phone. The verification code goes to my old number, and I need to see whether my rent payment posted."
+  },
+  {
+    "id": "C04-duplicate-card-charge",
+    "complaint": "My credit card statement shows two $45 charges from the same merchant for one purchase. I recognize the purchase, but I believe I was billed twice. I disputed the duplicate charge and have not received a response."
+  },
+  {
+    "id": "C05-undelivered-card-order",
+    "complaint": "I paid $120 with my credit card for an online order, but the merchant never delivered it. The merchant refused my refund request, so I disputed the charge with my bank. I recognize the merchant and authorized the purchase."
   }
 ]
