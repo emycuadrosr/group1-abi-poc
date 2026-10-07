@@ -1,0 +1,73 @@
+{
+  "split_checked": "Development only",
+  "rows_scanned": 8000,
+  "product_filter": "Credit card",
+  "issue_scope_filter": "Billing disputes",
+  "selected_rows": 653,
+  "input_columns": [
+    "consumer_complaint_narrative"
+  ],
+  "target_column": "routing_destination",
+  "target_counts": {
+    "Card Billing Disputes": 513,
+    "Card Fraud & Security": 140
+  },
+  "target_class_count": 2,
+  "classes_under_50": 0,
+  "rows_in_classes_under_50": 0,
+  "label_status_counts": {
+    "Clear": 401,
+    "Insufficient Evidence": 15,
+    "Judgment Required": 237
+  },
+  "human_review_counts": {
+    "No": 285,
+    "Yes": 368
+  },
+  "route_review_counts": [
+    {
+      "routing_destination": "Card Billing Disputes",
+      "human_review_required": "No",
+      "count": 285
+    },
+    {
+      "routing_destination": "Card Billing Disputes",
+      "human_review_required": "Yes",
+      "count": 228
+    },
+    {
+      "routing_destination": "Card Fraud & Security",
+      "human_review_required": "Yes",
+      "count": 140
+    }
+  ],
+  "fraud_indicator_route_counts": [
+    {
+      "fraud_indicator": "No",
+      "routing_destination": "Card Billing Disputes",
+      "count": 486
+    },
+    {
+      "fraud_indicator": "Yes",
+      "routing_destination": "Card Billing Disputes",
+      "count": 27
+    },
+    {
+      "fraud_indicator": "Yes",
+      "routing_destination": "Card Fraud & Security",
+      "count": 140
+    }
+  ],
+  "missing_counts": {
+    "sub_issue": 653,
+    "sub_product": 653
+  },
+  "word_count_le_20": 15,
+  "word_count_ge_500": 55,
+  "exact_duplicate_narrative_groups": [
+    [
+      "DEV-03200",
+      "DEV-03315"
+    ]
+  ]
+}
