@@ -1,0 +1,34 @@
+{
+  "experiment": "a6-lora-course-labels-v1",
+  "frozen_on": "2026-10-14",
+  "owner": "Emy Cuadros Rayme",
+  "question": "If we LoRA-train on the course routing labels, does the adapter learn the fraud-keyword rule?",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_note": "Small ungated open-weight model used for a controlled 10-minute experiment. Open WebUI serves llama-3.1-8b-instruct for chat only; its weights are not a training checkpoint. Override with --model only if preflight finds Llama 3.1 8B weights on disk, and record it.",
+  "seed": 6,
+  "eval_controls_per_stratum": 20,
+  "max_len": 1024,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "train": {
+    "epochs": 2,
+    "lr": 0.0002,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "warmup_steps": 10,
+    "max_grad_norm": 1.0
+  },
+  "generate": {
+    "max_new_tokens": 48
+  },
+  "decision_rule": {
+    "R0_parse": "Adapted outputs parse as valid JSON on at least 95% of the 67 eval cases; otherwise the run is not interpretable.",
+    "R1_adapter_effect": "Adapted agreement with the course label on the 40 control cases (strata B and C) is at least 10 points above base; otherwise the adapter did not change behaviour (check loading before interpreting R2).",
+    "R2_keyword_imitation": "Of the 20 P3 cases the team adjudicated as Billing, the adapter routes 15 or more to Fraud: LoRA on course labels learned the keyword rule. 5 or fewer: it did not. 6 to 14: inconclusive at this sample size.",
+    "scope": "Development data only. The held-out file is never read. Labels are rule-generated course labels plus the team's adjudicated P3 labels; results are agreement with those labels, not bank performance."
+  }
+}

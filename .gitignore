@@ -9,3 +9,7 @@ data/*Heldout*
 _to_delete/
 # A5 data guard output contains course narratives; regenerate locally
 data/*guarded*.csv
+
+# A6 LoRA: formatted training data holds narratives; adapters are weights. Regenerate locally.
+data/sft/
+adapters/
