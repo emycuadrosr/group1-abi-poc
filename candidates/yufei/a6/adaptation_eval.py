@@ -107,20 +107,20 @@ def prepare(source, out):
     for arm, extra in [('baseline', ''), ('prompted', ADDED_RULES)]:
         (out / (arm + '_system.txt')).write_text(SYSTEM_PROMPT + extra + BATCH_RULE, encoding='utf-8')
     config = {
-        'experiment': 'a6-evaluation-v1', 'prepared_utc': datetime.now(timezone.utc).isoformat(),
+        'experiment': 'a6-evaluation-v2', 'prepared_utc': datetime.now(timezone.utc).isoformat(),
         'repo': 'emycuadrosr/group1-abi-poc', 'branch': 'yufei/a6-adaptation-evaluation',
         'base_team_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'source_sha256': digest(source), 'source_filename': Path(source).name,
         'sampling': '3 previously inspected A5 diagnostic anchors plus 5 hash-selected strata; not a benchmark',
         'case_ids': list(inputs), 'source_load_log': log, 'in_scope_after_guard': len(scoped),
-        'input_columns': ['consumer_complaint_narrative'], 'case_ids': list(inputs),
+        'input_columns': ['consumer_complaint_narrative'],
         'target_columns': ['routing_destination', 'human_review_required'],
         'heldout_accessed': False, 'heldout_overlap_check': 'existing team narrative fingerprints only',
         'served_model_display_id': 'llama-3.1-8b-instruct',
         'model_revision': 'not exposed', 'quantization': 'not exposed',
         'served_model_adaptation_status': 'not independently verified',
         'adapter': None, 'training': 'not performed; no shell/notebook or adapter endpoint supplied',
-        'requested_ui_parameters': {'temperature': 0, 'seed': 42, 'max_tokens': 4096},
+        'requested_ui_parameters': {'temperature': 0, 'seed': 42, 'max_tokens': 2048},
         'parameter_caveat': 'UI overrides requested; backend compliance cannot be inspected',
         'design': 'fresh chat per arm; same eight cases in same order in one batch; one run per arm',
         'primary_metrics': ['strict_schema_valid', 'routing_reference_agreement',

@@ -1,0 +1,71 @@
+{
+  "experiment": "a6-evaluation-v1",
+  "prepared_utc": "2026-10-20T23:51:29.329029+00:00",
+  "repo": "emycuadrosr/group1-abi-poc",
+  "branch": "yufei/a6-adaptation-evaluation",
+  "base_team_commit": "370eafc04cbbb057b8719ccf12a77224aca1723e",
+  "source_sha256": "edc95eb03b97681c8c7fce63163b29608751cd20260593e01a9b6a188c743a53",
+  "source_filename": "ABI_Bank_Complaints_Development_8000.csv",
+  "sampling": "3 previously inspected A5 diagnostic anchors plus 5 hash-selected strata; not a benchmark",
+  "case_ids": [
+    "DEV-02283",
+    "DEV-03250",
+    "DEV-00181",
+    "DEV-00028",
+    "DEV-06526",
+    "DEV-01441",
+    "DEV-02480",
+    "DEV-00664"
+  ],
+  "source_load_log": {
+    "rows_read": 8000,
+    "schema_problems": [],
+    "excluded_heldout_overlap": [
+      "1582240",
+      "1582247",
+      "2123714",
+      "2124250",
+      "2254079",
+      "2254851",
+      "2312573"
+    ]
+  },
+  "in_scope_after_guard": 651,
+  "input_columns": [
+    "consumer_complaint_narrative"
+  ],
+  "target_columns": [
+    "routing_destination",
+    "human_review_required"
+  ],
+  "heldout_accessed": false,
+  "heldout_overlap_check": "existing team narrative fingerprints only",
+  "served_model_display_id": "llama-3.1-8b-instruct",
+  "model_revision": "not exposed",
+  "quantization": "not exposed",
+  "served_model_adaptation_status": "not independently verified",
+  "adapter": null,
+  "training": "not performed; no shell/notebook or adapter endpoint supplied",
+  "requested_ui_parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "parameter_caveat": "UI overrides requested; backend compliance cannot be inspected",
+  "design": "fresh chat per arm; same eight cases in same order in one batch; one run per arm",
+  "primary_metrics": [
+    "strict_schema_valid",
+    "routing_reference_agreement",
+    "review_reference_recall",
+    "review_reference_specificity"
+  ],
+  "interpretation": "synthetic reference agreement; inspect ambiguous and post-outcome-only labels separately",
+  "decision_rule": "No adapter retention conclusion without an identified, exercised adapted arm. A prompt is a candidate only if all 8 schemas pass and it adds no missed Fraud-reference route or review-Yes reference relative to baseline. This pilot cannot authorize integration or estimate generalization.",
+  "python_local": "3.12.14",
+  "frozen_file_sha256": {
+    "inputs.json": "d0ed85339c82b723f9942c3c7be4d74227b0e2db0ca8ce78bcd810b13f639c92",
+    "references.json": "f46eae90140dd6d1077e88a642d8ee75e779507462366143e714489ab8eb1575",
+    "baseline_system.txt": "d15d6573342c3226989a1db9d5b9f9ab688013853173c0cecf5728b1a70c101e",
+    "prompted_system.txt": "1f9ad22414486a95a0254dfd12200be7e82bd968eafbb45c47a817adb6123975"
+  }
+}
