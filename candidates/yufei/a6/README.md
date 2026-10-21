@@ -44,6 +44,11 @@ is 0/4 on the remaining intake-proxy positive cases. DEV-02283's Billing referen
 also conflicts with its stolen-card narrative and needs adjudication. Reference
 agreement is not official bank correctness.
 
+The predeclared comparative performance criterion is not established: without valid
+review predictions in the prompt-only arms, a review-regression comparison cannot be
+estimated. Independently, the adapted model's 0/4 intake-proxy review recall supports
+withholding this adapter. The checkpoint-verification result remains a separate pass.
+
 The mean per-example teacher-forced diagnostic target loss fell from 0.5048 to 0.0720.
 That loss and successful reload do not establish usable routing or review behavior.
 The recorded optimizer loop lasted 2.36 seconds; it excludes model loading, hashing,
