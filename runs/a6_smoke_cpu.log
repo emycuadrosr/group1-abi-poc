@@ -1,0 +1,43 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:03<17:42,  3.68s/it]Loading weights:  22%|██▏       | 63/290 [00:03<00:09, 23.26it/s]Loading weights:  32%|███▏      | 93/290 [00:04<00:06, 30.57it/s]Loading weights:  39%|███▊      | 112/290 [00:04<00:05, 31.32it/s]Loading weights:  43%|████▎     | 125/290 [00:05<00:04, 35.24it/s]Loading weights:  47%|████▋     | 136/290 [00:05<00:04, 36.84it/s]Loading weights:  51%|█████     | 147/290 [00:05<00:03, 39.72it/s]Loading weights:  53%|█████▎    | 155/290 [00:05<00:03, 42.74it/s]Loading weights:  56%|█████▌    | 163/290 [00:05<00:03, 40.62it/s]Loading weights:  59%|█████▉    | 172/290 [00:06<00:02, 40.90it/s]Loading weights:  63%|██████▎   | 183/290 [00:06<00:03, 34.67it/s]Loading weights:  68%|██████▊   | 197/290 [00:06<00:02, 42.53it/s]Loading weights:  71%|███████▏  | 207/290 [00:06<00:01, 49.23it/s]Loading weights:  74%|███████▍  | 215/290 [00:07<00:01, 48.75it/s]Loading weights:  76%|███████▌  | 221/290 [00:07<00:01, 49.51it/s]Loading weights:  80%|███████▉  | 231/290 [00:07<00:01, 47.74it/s]Loading weights:  83%|████████▎ | 241/290 [00:07<00:00, 49.22it/s]Loading weights:  86%|████████▌ | 249/290 [00:07<00:00, 49.87it/s]Loading weights:  88%|████████▊ | 256/290 [00:07<00:00, 46.42it/s]Loading weights:  92%|█████████▏| 267/290 [00:08<00:00, 44.86it/s]Loading weights:  95%|█████████▌| 276/290 [00:08<00:00, 49.04it/s]Loading weights:  99%|█████████▉| 287/290 [00:08<00:00, 60.09it/s]Loading weights: 100%|██████████| 290/290 [00:08<00:00, 34.58it/s]
+{'step': 1, 'epoch': 1, 'loss': 0.1854, 'lr': 2e-05, 'elapsed_s': 23.4}
+{'step': 2, 'epoch': 1, 'loss': 0.2385, 'lr': 4e-05, 'elapsed_s': 50.6}
+{'step': 3, 'epoch': 1, 'loss': 0.164, 'lr': 6e-05, 'elapsed_s': 81.4}
+{
+  "run_id": "20261021T101452Z",
+  "experiment": "a6-lora-course-labels-v1",
+  "config_sha256_12": "5ed3ddbd9633",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "gpu": null,
+  "peak_gpu_mem_gb": null,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "peft": "0.21.2"
+  },
+  "host": "spark-1338",
+  "machine": "aarch64",
+  "n_train": 584,
+  "truncated_examples": 6,
+  "answer_tokens_mean": 18.8,
+  "seq_len_max": 1012,
+  "trainable_params": 1081344,
+  "total_params": 495114112,
+  "trainable_pct": 0.218,
+  "optimizer_steps": 3,
+  "planned_steps": 3,
+  "smoke_test": true,
+  "first_step_loss": 0.1854,
+  "last_step_loss": 0.164,
+  "train_seconds": 81.5,
+  "adapter_dir": "adapters/20261021T101452Z",
+  "adapter_files_sha256_16": {
+    "README.md": "bc74b3160f5dd36d",
+    "adapter_config.json": "01e04ce4fd20137e",
+    "adapter_model.safetensors": "4192f0bde78d31c0"
+  },
+  "step_log": "runs/20261021T101452Z_a6_train_steps.jsonl"
+}

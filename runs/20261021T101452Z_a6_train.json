@@ -1,0 +1,37 @@
+{
+  "run_id": "20261021T101452Z",
+  "experiment": "a6-lora-course-labels-v1",
+  "config_sha256_12": "5ed3ddbd9633",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "gpu": null,
+  "peak_gpu_mem_gb": null,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.19.0",
+    "peft": "0.21.2"
+  },
+  "host": "spark-1338",
+  "machine": "aarch64",
+  "n_train": 584,
+  "truncated_examples": 6,
+  "answer_tokens_mean": 18.8,
+  "seq_len_max": 1012,
+  "trainable_params": 1081344,
+  "total_params": 495114112,
+  "trainable_pct": 0.218,
+  "optimizer_steps": 3,
+  "planned_steps": 3,
+  "smoke_test": true,
+  "first_step_loss": 0.1854,
+  "last_step_loss": 0.164,
+  "train_seconds": 81.5,
+  "adapter_dir": "adapters/20261021T101452Z",
+  "adapter_files_sha256_16": {
+    "README.md": "bc74b3160f5dd36d",
+    "adapter_config.json": "01e04ce4fd20137e",
+    "adapter_model.safetensors": "4192f0bde78d31c0"
+  },
+  "step_log": "runs/20261021T101452Z_a6_train_steps.jsonl"
+}

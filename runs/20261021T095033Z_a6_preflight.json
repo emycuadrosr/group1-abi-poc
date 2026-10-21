@@ -1,0 +1,22 @@
+{
+  "ts": "20261021T095033Z",
+  "host": "spark-1338",
+  "machine": "aarch64",
+  "python": "3.12.3",
+  "torch": "MISSING (ModuleNotFoundError)",
+  "transformers": "MISSING (ModuleNotFoundError)",
+  "peft": "MISSING (ModuleNotFoundError)",
+  "accelerate": "MISSING (ModuleNotFoundError)",
+  "cuda_available": "torch import failed: No module named 'torch'",
+  "home_disk_free_gb": 793.9,
+  "huggingface_reachable": true,
+  "pypi_reachable": true,
+  "hf_token_set": false,
+  "local_model_dirs": [],
+  "verdict": {
+    "gpu_torch": false,
+    "transformers_peft": false,
+    "model_source": true,
+    "ready": false
+  }
+}
