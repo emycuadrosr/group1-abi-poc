@@ -106,9 +106,9 @@ def main():
         return [{'role':'system','content':system},{'role':'user','content':r['narrative']}]
     def encode(r):
         msg = messages(r, PROMPTED)
-        prefix = tokenizer.apply_chat_template(msg, tokenize=True, add_generation_prompt=True)
+        prefix = tokenizer.apply_chat_template(msg, tokenize=True, add_generation_prompt=True, return_dict=False)
         full = tokenizer.apply_chat_template(msg+[{'role':'assistant','content':json.dumps(r['target'], separators=(',',':'))}],
-                                             tokenize=True, add_generation_prompt=False)
+                                             tokenize=True, add_generation_prompt=False, return_dict=False)
         assert full[:len(prefix)] == prefix, 'Chat template prefix mismatch: response mask would be wrong'
         assert len(full) <= cfg['max_length'], 'Overlength example: refuse silent truncation'
         labels = [-100]*len(prefix) + full[len(prefix):]
@@ -127,7 +127,7 @@ def main():
         result = []
         for r in data['evaluation']:
             ids = tokenizer.apply_chat_template(messages(r,system),tokenize=True,add_generation_prompt=True,
-                                                 return_tensors='pt').to('cuda')
+                                                 return_tensors='pt', return_dict=False).to('cuda')
             prediction = m.generate(input_ids=ids,attention_mask=torch.ones_like(ids),do_sample=False,
                            max_new_tokens=cfg['max_new_tokens'],pad_token_id=tokenizer.pad_token_id,use_cache=True)
             raw = tokenizer.decode(prediction[0,ids.shape[1]:],skip_special_tokens=True)
