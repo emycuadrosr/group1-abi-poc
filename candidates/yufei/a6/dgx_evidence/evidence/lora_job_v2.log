@@ -1,0 +1,28 @@
+ENVIRONMENT {"host": "spark-1338", "architecture": "aarch64", "python": "3.12.3", "job_id": "202", "gpu": "NVIDIA GB10", "cuda": "13.0", "versions": {"torch": "2.13.0+cu130", "transformers": "5.19.0", "peft": "0.21.2", "safetensors": "0.8.0"}, "source_sha256": "f195d5431cbcdad02f6253e48ed861bb0cb37ac663db0e17944d64d78f778065", "data_sha256": "5ccbfa4e094e1cc4c57452d73741a0579a0392aea8a54db16c8869a78bd81632", "config_sha256": "78be032e17293554ac76b24f5e6830fab3e46c0249ed20db5ece34d556ffab51", "model_weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe", "model_config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 9580.71it/s]
+STEP 1 LOSS 0.7712162137031555
+STEP 2 LOSS 0.6615342497825623
+STEP 3 LOSS 0.06029990315437317
+STEP 4 LOSS 0.027030611410737038
+STEP 5 LOSS 0.23462939262390137
+STEP 6 LOSS 0.19963157176971436
+STEP 7 LOSS 0.0410437285900116
+STEP 8 LOSS 0.1744973510503769
+STEP 9 LOSS 0.10916753858327866
+STEP 10 LOSS 0.06410849839448929
+STEP 11 LOSS 0.1774170994758606
+STEP 12 LOSS 0.016082685440778732
+STEP 13 LOSS 0.19887039065361023
+STEP 14 LOSS 0.1449778825044632
+STEP 15 LOSS 0.01818106696009636
+STEP 16 LOSS 0.10638560354709625
+STEP 17 LOSS 0.1373146027326584
+STEP 18 LOSS 0.09460487961769104
+STEP 19 LOSS 0.11907137185335159
+STEP 20 LOSS 0.07616481930017471
+STEP 21 LOSS 0.03732755780220032
+STEP 22 LOSS 0.04133237898349762
+STEP 23 LOSS 0.07385091483592987
+STEP 24 LOSS 0.13618281483650208
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8899.18it/s]
+SUMMARY {"environment": {"host": "spark-1338", "architecture": "aarch64", "python": "3.12.3", "job_id": "202", "gpu": "NVIDIA GB10", "cuda": "13.0", "versions": {"torch": "2.13.0+cu130", "transformers": "5.19.0", "peft": "0.21.2", "safetensors": "0.8.0"}, "source_sha256": "f195d5431cbcdad02f6253e48ed861bb0cb37ac663db0e17944d64d78f778065", "data_sha256": "5ccbfa4e094e1cc4c57452d73741a0579a0392aea8a54db16c8869a78bd81632", "config_sha256": "78be032e17293554ac76b24f5e6830fab3e46c0249ed20db5ece34d556ffab51", "model_weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe", "model_config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"}, "trainable_parameters": 540672, "total_parameters": 494573440, "train_seconds": 2.3646033122204244, "mean_diagnostic_target_loss_before": 0.5047925310209394, "mean_diagnostic_target_loss_after": 0.07204622682183981, "adapter_tensors_exact_after_reload": true, "greedy_outputs_identical_after_reload": true, "metrics": {"base": {"n": 8, "valid": 0, "route_reference_agreement": 0, "review_reference_agreement": 0, "missed_fraud_reference_ids": ["DEV-03250", "DEV-01441", "DEV-02480"], "missed_review_reference_ids": []}, "prompted": {"n": 8, "valid": 0, "route_reference_agreement": 0, "review_reference_agreement": 0, "missed_fraud_reference_ids": ["DEV-03250", "DEV-01441", "DEV-02480"], "missed_review_reference_ids": []}, "adapted": {"n": 8, "valid": 8, "route_reference_agreement": 6, "review_reference_agreement": 2, "missed_fraud_reference_ids": ["DEV-01441", "DEV-02480"], "missed_review_reference_ids": ["DEV-02283", "DEV-03250", "DEV-00181", "DEV-06526", "DEV-01441", "DEV-02480"]}}, "checkpoint_pass": true, "limitations": "24 training examples; 8 diagnostic Development cases including previously inspected anchors; provisional course references; no held-out evaluation; no inference about Llama-8B performance."}

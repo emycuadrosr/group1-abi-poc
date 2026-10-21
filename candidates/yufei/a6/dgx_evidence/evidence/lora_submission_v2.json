@@ -1,0 +1,29 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--partition=ai-lab",
+    "--gres=gpu:gb10:1",
+    "--cpus-per-task=2",
+    "--mem=12G",
+    "--time=00:15:00",
+    "--job-name=yc8575-a6-lora-v2",
+    "--chdir=/mnt/nas/students/yc8575/assignment6/candidate_v2",
+    "--output=/mnt/nas/students/yc8575/assignment6/evidence/lora_job_v2.log",
+    "--export=ALL,HF_HUB_OFFLINE=1,TRANSFORMERS_OFFLINE=1,TOKENIZERS_PARALLELISM=false",
+    "--wrap=/opt/sps-ai-lab/venv-train/bin/python -u /mnt/nas/students/yc8575/assignment6/candidate_v2/lora_checkpoint_smoke.py --data /mnt/nas/students/yc8575/assignment6/candidate_v2/lora_data.json --config /mnt/nas/students/yc8575/assignment6/candidate_v2/lora_config.json --out /mnt/nas/students/yc8575/assignment6/lora_run_v2"
+  ],
+  "returncode": 0,
+  "stdout": "202\n",
+  "stderr": "",
+  "manifest": {
+    "repository": "emycuadrosr/group1-abi-poc",
+    "branch": "yufei/a6-adaptation-evaluation",
+    "frozen_commit": "d4de72b2f9fb17fe496d587996b127eccca87527",
+    "files": {
+      "lora_checkpoint_smoke.py": "f195d5431cbcdad02f6253e48ed861bb0cb37ac663db0e17944d64d78f778065",
+      "lora_data.json": "5ccbfa4e094e1cc4c57452d73741a0579a0392aea8a54db16c8869a78bd81632",
+      "lora_config.json": "78be032e17293554ac76b24f5e6830fab3e46c0249ed20db5ece34d556ffab51"
+    }
+  }
+}

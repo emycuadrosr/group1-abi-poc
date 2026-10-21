@@ -1,86 +1,136 @@
-# A6 evaluation candidate for the bank complaint LoRA decision
+# A6 LoRA checkpoint learning and experiment record
 
-Yufei Cai's candidate contribution is a frozen diagnostic evaluation configuration and
-a strict scorer for the team's credit-card billing-dispute intake task. It builds on
-the existing team data guard and `baseline-v1` prompt; those components are not claimed
-as new individual work. The candidate remains on `yufei/a6-adaptation-evaluation` for
-team review. Nothing is merged into `main`.
+Yufei Cai's candidate contribution for Group 1's credit-card billing-dispute intake PoC.
+The contribution is a small LoRA train/save/reload verifier and an accompanying frozen
+Development diagnostic comparison. It remains on `yufei/a6-adaptation-evaluation` for
+team inspection. No merge into `main` or prototype integration is authorized by this run.
 
-## Capability and experiment boundary
+## Decision
 
-The capability exercised is controlled, leakage-aware model evaluation before deciding
-whether changing weights is justified. The two exercised arms use the same displayed
-`llama-3.1-8b-instruct` model through the course DGX Spark Open WebUI. They differ only
-in system-prompt intake guidance. Each fresh chat receives the same eight Development
-complaints in the same order, as one diagnostic batch. This design does not establish
-independent per-case latency or out-of-sample accuracy.
+Retain the checkpoint-verification utility for team consideration. Do not integrate
+this experimental adapter. Saving/reloading worked, but format compliance concealed
+serious routing and human-review failures. A three-way comparison on the team's actual
+model and a larger, adjudicated internal Development split is still required.
 
-The user confirmed that only the chat interface had been provided. The visible model
-selector offered Llama 3.1 8B and Qwen 2.5 32B, without an identified team adapter.
-The planned adapted comparison therefore remains incomplete. This work does not claim
-to train or load a LoRA/QLoRA adapter, verify the served model's adaptation status, or
-execute this Python script on DGX. The DGX contribution is the exercised evaluation
-prompt/configuration; script tests and scoring are local.
+## Experiment and actual DGX result
 
-## Frozen configuration and input boundary
+- Course JupyterHub -> JupyterLab -> Slurm -> DGX Spark host `spark-1338`, NVIDIA GB10.
+- Approved local `qwen2.5-0.5b-instruct` checkpoint; model-file hashes in environment.json.
+- Tested code commit: `d4de72b2f9fb17fe496d587996b127eccca87527`.
+- Job 201 failed before training on a tokenizer return-type assumption. Job 202 completed
+  24 optimizer updates and the checkpoint verification. The Slurm accounting service
+  is disabled; preserve the submission records and raw process log instead of claiming
+  an unavailable accounting report proves completion.
+- PyTorch 2.13.0+cu130, Transformers 5.19.0, PEFT 0.21.2, Python 3.12.3.
+- LoRA: r=8, alpha=16, dropout=0, q_proj/v_proj, bias=none, CAUSAL_LM, BF16, eager attention.
+- AdamW lr=0.0002, weight_decay=0; batch=1, accumulation=1; 24 updates; seed=42;
+  max_length=512 with refusal of truncation; greedy generation max_new_tokens=96.
+- 540,672 / 494,573,440 parameters trainable (0.1093%). All 48 LoRA B matrices are
+  nonzero after training. Checkpoint tensors match exactly after reload; all eight
+  greedy outputs are identical before and after reload.
 
-The pre-run configuration, prompts, selected IDs, reference labels, and hashes are in
-`evidence/experiment_config.json`. The source CSV is never committed or modified.
-Selection uses three previously inspected A5 diagnostic anchors and one reproducibly
-hash-selected 25-120-word case from each of five routing/status/review strata.
-Only complaint narratives are predictive inputs; case IDs are administrative keys.
-No target labels, synthetic summaries, post-outcome columns, or evaluator metadata
-are sent to the model. The existing team fingerprint list excludes overlap with the
-held-out set; this candidate never opens the held-out CSV.
+| Diagnostic metric | Minimal prompt | Structured prompt | LoRA plus structured prompt |
+|---|---:|---:|---:|
+| Complete valid two-field JSON | 0/8 | 0/8 | 8/8 |
+| Accepted routing reference matches | 0/8 | 0/8 | 6/8 |
+| Review-Yes references flagged, among valid predictions | not available | not available | 0/6 |
 
-The revised UI requests temperature 0, seed 42 and max_tokens 2048, with other parameters left
-at server defaults. The backend's effective settings, model revision and quantization
-are not exposed. There are no training hyperparameters or adapter paths to report.
+Both unadapted comparison arms omitted `human_review_required`, so their results are
+invalid rather than evidence that every routing interpretation was wrong. No repair
+or invented missing value is used. The adapted model emitted false for that flag in
+all eight cases and routed two of three Fraud-reference cases to Billing. Even after
+excluding the two review labels driven only by a post-outcome variable, review recall
+is 0/4 on the remaining intake-proxy positive cases. DEV-02283's Billing reference
+also conflicts with its stolen-card narrative and needs adjudication. Reference
+agreement is not official bank correctness.
+
+The mean per-example teacher-forced diagnostic target loss fell from 0.5048 to 0.0720.
+That loss and successful reload do not establish usable routing or review behavior.
+The recorded optimizer loop lasted 2.36 seconds; it excludes model loading, hashing,
+generation, and verification, and is not an end-to-end cost estimate.
+
+## Data boundary
+
+`prepare_lora_smoke.py` reuses the team's existing `src/data_guard.py` and held-out
+narrative fingerprints, preserving their authorship. It reads only the 8,000-row
+Development CSV. The guard excludes seven cross-split narrative overlaps, leaving
+651 of the 653 source-scoped credit-card billing-dispute cases. The held-out CSV is
+never opened. Source `product` and `issue` are retrospective sampling filters, not
+model inputs or a validated intake scope detector.
+
+Training uses 24 distinct Clear examples: eight each from Billing/review No,
+Billing/review Yes, and Fraud/review Yes, excluding post-outcome-only review positives.
+The eight separate diagnostic cases consist of three previously inspected A5 anchors
+and five deterministic hash-selected strata. They share no normalized narratives
+with training. They are a deliberately small diagnostic set, not a new benchmark.
+
+Only narrative text enters model prompts. Route/review targets appear only in the
+assistant completion during training and in external scoring references. System/user
+tokens are masked with -100; all 24 examples retain 17-18 supervised response tokens.
+No reference summary, target field, evaluator metadata, or post-outcome field is
+included in the user input. This exercise covers the two-field routing/review subset,
+not the team's full seven-field structured case record.
+
+## Failure and correction
+
+The first GPU attempt stopped at the prefix-mask assertion. A direct tokenizer probe
+showed that installed Transformers 5.19.0 returns BatchEncoding by default (len=2
+named fields), whereas the script expected a list of token IDs. Explicit
+`return_dict=False` returned lists of 247 prompt and 265 complete tokens in the probe,
+with an exact prefix match. The corrected job retained the same cases, hyperparameters,
+mask assertion, and decision rule. The full failed log and diagnosis are preserved.
+
+The initial 25-80-word training sampling cap also left only six examples in two
+training strata. Before the GPU experiment was frozen, the cap was expanded to 120
+words and the token ceiling to 512. No example was silently truncated. A preliminary
+WebUI attempt also exposed the 4096-token served context budget; its error and frozen
+configuration remain in `evidence/` but are not mixed into the Qwen three-arm results.
 
 ## Reproduce
 
-From the repository root, using Python 3.10+ and the standard library:
+From the repository root with Python 3.10+ for preparation:
 
 ```bash
-python3 -m unittest discover -s candidates/yufei/a6 -p 'test_*.py' -v
-python3 candidates/yufei/a6/adaptation_eval.py prepare \
+python3 candidates/yufei/a6/prepare_lora_smoke.py \
   --development /protected/path/ABI_Bank_Complaints_Development_8000.csv \
-  --out /tmp/a6-reproduction
+  --out /tmp/a6-frozen-data
+python3 candidates/yufei/a6/lora_checkpoint_smoke.py \
+  --data /tmp/a6-frozen-data/lora_data.json \
+  --config /tmp/a6-frozen-data/lora_config.json \
+  --out /tmp/a6-check --verify-data-only
 ```
 
-In two fresh course WebUI chats, select the same served model, request the frozen
-parameters, and use `baseline_system.txt` or `prompted_system.txt` as the system prompt.
-Use the contents of `inputs.json` as the user message. Preserve the full unedited chat
-exports, then extract assistant text without repairing its formatting.
+On course DGX, submit the same standalone script through the scheduler with one GB10,
+two CPUs, 12 GB memory, a 15-minute limit, and `/opt/sps-ai-lab/venv-train/bin/python`.
+The exact submitted command and file manifest are in
+`dgx_evidence/evidence/lora_submission_v2.json`. Set the data/config/output paths to
+owned candidate directories. The script uses only the approved local model; it does
+not download packages or models, merge adapter weights, or change the shared model.
 
-```bash
-python3 candidates/yufei/a6/adaptation_eval.py score \
-  --folder candidates/yufei/a6/evidence --arm baseline \
-  --raw candidates/yufei/a6/evidence/baseline_raw.txt
-python3 candidates/yufei/a6/adaptation_eval.py score \
-  --folder candidates/yufei/a6/evidence --arm prompted \
-  --raw candidates/yufei/a6/evidence/prompted_raw.txt
-```
+The complete evidence package in the individual submission includes the trained
+adapter (2,175,168 bytes) with SHA-256
+`9ba0ce8d96ebb406d1a3a42f2025b1a696c56b38d25c52d22b04dc581fa974e8`.
+The candidate Git branch stores its configuration, hash, logs, outputs and verification,
+while keeping the weight file in the submission package rather than Git.
 
-The scorer requires exactly the frozen case IDs and seven output fields per case.
-It rejects duplicate keys, wrong Boolean types, unknown routes, and word-limit
-violations. Invalid outputs cannot supply a route and force human review. Reference
-agreement is not banking correctness: two sampled review-Yes labels have a
-post-outcome-only component, and DEV-02283's stolen-card narrative has a Billing
-reference that needs team adjudication. Do not train an adapter to imitate those
-references uncritically.
+## Verification and sources
 
-## Sources and verification
+`dgx_evidence/lora_run_v2/independent_verification.json` recomputes strict JSON validity,
+reference counts, adapter hash and exact before/after reload output equality locally.
+The mask audit, trainable-parameter audit and nonzero adapter-weight audit complement
+the raw DGX log. The earlier five scorer boundary checks passed locally; they are not
+claimed as DGX-side execution.
 
-- Course Assignment 6 and individual-assignment general instructions.
-- Course Development data dictionary and student dataset briefing.
-- Existing team `src/data_guard.py`, `src/prompt.py`, and narrative fingerprints.
-- Hugging Face PEFT Quicktour, verified 20 October 2026:
+- Course Assignment 6, general individual instructions, data dictionary, and SPS-AI-LAB guide.
+- Existing team data guard and narrative fingerprint list.
+- Hugging Face tokenizer API (verified 20 October 2026):
+  https://huggingface.co/docs/transformers/main_classes/tokenizer
+- Hugging Face PEFT Quicktour:
   https://huggingface.co/docs/peft/quicktour
-- Hugging Face PEFT checkpoint format, verified 20 October 2026:
+- Hugging Face PEFT checkpoint format:
   https://huggingface.co/docs/peft/developer_guides/checkpoint
 
-The PEFT documentation describes actual trainable adapter parameters and checkpoint
-configuration/weights. A changed chat prompt or selecting another base model is not
-evidence of loading such an adapter. Obtain an identified adapter and the compatible
-base-model revision before completing the adapted arm under the same evaluation plan.
+The transferable lesson is to make version-sensitive tokenizer contracts explicit and
+verify both adapter persistence and task behavior. Architecture-specific module names,
+chat templates and target definitions must be checked again for another model. These
+Qwen 0.5B observations do not measure the team's Llama 8B or Qwen 32B performance.

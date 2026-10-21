@@ -1,0 +1,12 @@
+ENVIRONMENT {"host": "spark-1338", "architecture": "aarch64", "python": "3.12.3", "job_id": "201", "gpu": "NVIDIA GB10", "cuda": "13.0", "versions": {"torch": "2.13.0+cu130", "transformers": "5.19.0", "peft": "0.21.2", "safetensors": "0.8.0"}, "source_sha256": "2224553c5bb8a98ead12a8c3ea05b051a35bef5fcb2f575abb9d097163860873", "data_sha256": "5ccbfa4e094e1cc4c57452d73741a0579a0392aea8a54db16c8869a78bd81632", "config_sha256": "78be032e17293554ac76b24f5e6830fab3e46c0249ed20db5ece34d556ffab51", "model_weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe", "model_config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 9875.76it/s]
+Traceback (most recent call last):
+  File "/mnt/nas/students/yc8575/assignment6/candidate/lora_checkpoint_smoke.py", line 210, in <module>
+    main()
+  File "/mnt/nas/students/yc8575/assignment6/candidate/lora_checkpoint_smoke.py", line 119, in main
+    train_batches = [encode(r) for r in data['train']]
+                     ^^^^^^^^^
+  File "/mnt/nas/students/yc8575/assignment6/candidate/lora_checkpoint_smoke.py", line 112, in encode
+    assert full[:len(prefix)] == prefix, 'Chat template prefix mismatch: response mask would be wrong'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Chat template prefix mismatch: response mask would be wrong

@@ -1,0 +1,17 @@
+{
+  "default_prompt_type": "<class 'transformers.tokenization_utils_base.BatchEncoding'>",
+  "default_full_type": "<class 'transformers.tokenization_utils_base.BatchEncoding'>",
+  "default_lengths": [
+    2,
+    2
+  ],
+  "explicit_false_types": [
+    "<class 'list'>",
+    "<class 'list'>"
+  ],
+  "explicit_false_lengths": [
+    247,
+    265
+  ],
+  "explicit_prefix_match": true
+}
