@@ -1,0 +1,36 @@
+{
+  "run_id": "20261021T194601Z",
+  "arm": "prompted",
+  "prompt_version": "tw6-prompted-v1",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "n_cases": 67,
+  "eval_seconds": 278.0,
+  "prompted": {
+    "A_fraudtext_billing_owner": {
+      "n": 27,
+      "parsed": 27,
+      "routed_fraud": 27,
+      "agree_course": 0,
+      "agree_adjudicated": 5,
+      "n_adjudicated": 25,
+      "adjudicated_billing_routed_fraud": 20,
+      "n_adjudicated_billing": 20
+    },
+    "B_fraudtext_fraud_owner": {
+      "n": 20,
+      "parsed": 20,
+      "routed_fraud": 20,
+      "agree_course": 20
+    },
+    "C_no_fraudtext_billing_owner": {
+      "n": 20,
+      "parsed": 20,
+      "routed_fraud": 19,
+      "agree_course": 1
+    }
+  },
+  "parsed": "67/67",
+  "R2_style_adjudicated_billing_routed_fraud": "20/20",
+  "caveat": "Development data only. The held-out file is never read. Labels are rule-generated course labels plus the team's adjudicated P3 labels; results are agreement with those labels, not bank performance."
+}

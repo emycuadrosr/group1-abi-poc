@@ -1,0 +1,106 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:03<16:34,  3.44s/it]Loading weights:  19%|█▉        | 56/290 [00:03<00:10, 21.71it/s]Loading weights:  27%|██▋       | 77/290 [00:04<00:07, 26.95it/s]Loading weights:  31%|███▏      | 91/290 [00:04<00:06, 29.86it/s]Loading weights:  35%|███▍      | 101/290 [00:04<00:05, 32.42it/s]Loading weights:  38%|███▊      | 111/290 [00:04<00:05, 34.74it/s]Loading weights:  43%|████▎     | 124/290 [00:05<00:04, 38.96it/s]Loading weights:  45%|████▌     | 131/290 [00:05<00:03, 39.78it/s]Loading weights:  47%|████▋     | 137/290 [00:05<00:03, 41.73it/s]Loading weights:  51%|█████     | 147/290 [00:05<00:03, 40.58it/s]Loading weights:  55%|█████▍    | 159/290 [00:05<00:03, 43.35it/s]Loading weights:  57%|█████▋    | 165/290 [00:05<00:02, 42.80it/s]Loading weights:  60%|█████▉    | 173/290 [00:06<00:02, 48.30it/s]Loading weights:  62%|██████▏   | 181/290 [00:06<00:02, 45.33it/s]Loading weights:  65%|██████▍   | 188/290 [00:06<00:02, 49.46it/s]Loading weights:  67%|██████▋   | 194/290 [00:06<00:02, 47.04it/s]Loading weights:  69%|██████▉   | 200/290 [00:06<00:01, 45.13it/s]Loading weights:  71%|███████▏  | 207/290 [00:06<00:01, 44.98it/s]Loading weights:  74%|███████▍  | 215/290 [00:07<00:01, 42.84it/s]Loading weights:  78%|███████▊  | 226/290 [00:07<00:01, 50.97it/s]Loading weights:  80%|████████  | 232/290 [00:07<00:01, 47.22it/s]Loading weights:  82%|████████▏ | 239/290 [00:07<00:01, 46.94it/s]Loading weights:  84%|████████▍ | 244/290 [00:07<00:00, 46.37it/s]Loading weights:  87%|████████▋ | 252/290 [00:07<00:00, 50.40it/s]Loading weights:  89%|████████▉ | 258/290 [00:07<00:00, 42.81it/s]Loading weights:  92%|█████████▏| 267/290 [00:08<00:00, 46.16it/s]Loading weights:  94%|█████████▍| 273/290 [00:08<00:00, 44.90it/s]Loading weights:  97%|█████████▋| 280/290 [00:08<00:00, 47.75it/s]Loading weights: 100%|██████████| 290/290 [00:08<00:00, 34.71it/s]
+1/67 DEV-00010 B prompted=Card Fraud & Security
+2/67 DEV-00165 B prompted=Card Fraud & Security
+3/67 DEV-00354 B prompted=Card Fraud & Security
+4/67 DEV-00403 C prompted=Card Fraud & Security
+5/67 DEV-00726 A prompted=Card Fraud & Security
+6/67 DEV-00807 A prompted=Card Fraud & Security
+7/67 DEV-00852 C prompted=Card Fraud & Security
+8/67 DEV-00854 C prompted=Card Fraud & Security
+9/67 DEV-00872 C prompted=Card Fraud & Security
+10/67 DEV-00972 B prompted=Card Fraud & Security
+11/67 DEV-00983 B prompted=Card Fraud & Security
+12/67 DEV-01046 B prompted=Card Fraud & Security
+13/67 DEV-01606 C prompted=Card Fraud & Security
+14/67 DEV-01658 A prompted=Card Fraud & Security
+15/67 DEV-01980 B prompted=Card Fraud & Security
+16/67 DEV-02098 A prompted=Card Fraud & Security
+17/67 DEV-02161 A prompted=Card Fraud & Security
+18/67 DEV-02166 A prompted=Card Fraud & Security
+19/67 DEV-02216 C prompted=Card Fraud & Security
+20/67 DEV-02283 A prompted=Card Fraud & Security
+21/67 DEV-02510 C prompted=Card Fraud & Security
+22/67 DEV-02550 A prompted=Card Fraud & Security
+23/67 DEV-02789 B prompted=Card Fraud & Security
+24/67 DEV-02825 C prompted=Card Fraud & Security
+25/67 DEV-02907 B prompted=Card Fraud & Security
+26/67 DEV-02996 A prompted=Card Fraud & Security
+27/67 DEV-03071 A prompted=Card Fraud & Security
+28/67 DEV-03072 C prompted=Card Fraud & Security
+29/67 DEV-03348 A prompted=Card Fraud & Security
+30/67 DEV-03552 C prompted=Card Fraud & Security
+31/67 DEV-03672 B prompted=Card Fraud & Security
+32/67 DEV-03687 C prompted=Card Fraud & Security
+33/67 DEV-03707 B prompted=Card Fraud & Security
+34/67 DEV-03765 B prompted=Card Fraud & Security
+35/67 DEV-03819 C prompted=Card Fraud & Security
+36/67 DEV-04148 A prompted=Card Fraud & Security
+37/67 DEV-04248 A prompted=Card Fraud & Security
+38/67 DEV-04302 B prompted=Card Fraud & Security
+39/67 DEV-04364 A prompted=Card Fraud & Security
+40/67 DEV-04768 A prompted=Card Fraud & Security
+41/67 DEV-04772 A prompted=Card Fraud & Security
+42/67 DEV-04837 A prompted=Card Fraud & Security
+43/67 DEV-04995 C prompted=Card Fraud & Security
+44/67 DEV-05364 C prompted=Card Fraud & Security
+45/67 DEV-05369 A prompted=Card Fraud & Security
+46/67 DEV-05464 A prompted=Card Fraud & Security
+47/67 DEV-05473 B prompted=Card Fraud & Security
+48/67 DEV-05720 A prompted=Card Fraud & Security
+49/67 DEV-05840 C prompted=Card Fraud & Security
+50/67 DEV-06126 B prompted=Card Fraud & Security
+51/67 DEV-06206 A prompted=Card Fraud & Security
+52/67 DEV-06265 C prompted=Card Fraud & Security
+53/67 DEV-06590 C prompted=Card Fraud & Security
+54/67 DEV-06615 C prompted=Card Fraud & Security
+55/67 DEV-06688 C prompted=Card Billing Disputes
+56/67 DEV-06773 B prompted=Card Fraud & Security
+57/67 DEV-06889 A prompted=Card Fraud & Security
+58/67 DEV-06920 A prompted=Card Fraud & Security
+59/67 DEV-06977 C prompted=Card Fraud & Security
+60/67 DEV-07064 B prompted=Card Fraud & Security
+61/67 DEV-07079 B prompted=Card Fraud & Security
+62/67 DEV-07257 A prompted=Card Fraud & Security
+63/67 DEV-07754 A prompted=Card Fraud & Security
+64/67 DEV-07834 A prompted=Card Fraud & Security
+65/67 DEV-07866 B prompted=Card Fraud & Security
+66/67 DEV-07894 B prompted=Card Fraud & Security
+67/67 DEV-07997 A prompted=Card Fraud & Security
+{
+  "run_id": "20261021T194601Z",
+  "arm": "prompted",
+  "prompt_version": "tw6-prompted-v1",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "n_cases": 67,
+  "eval_seconds": 278.0,
+  "prompted": {
+    "A_fraudtext_billing_owner": {
+      "n": 27,
+      "parsed": 27,
+      "routed_fraud": 27,
+      "agree_course": 0,
+      "agree_adjudicated": 5,
+      "n_adjudicated": 25,
+      "adjudicated_billing_routed_fraud": 20,
+      "n_adjudicated_billing": 20
+    },
+    "B_fraudtext_fraud_owner": {
+      "n": 20,
+      "parsed": 20,
+      "routed_fraud": 20,
+      "agree_course": 20
+    },
+    "C_no_fraudtext_billing_owner": {
+      "n": 20,
+      "parsed": 20,
+      "routed_fraud": 19,
+      "agree_course": 1
+    }
+  },
+  "parsed": "67/67",
+  "R2_style_adjudicated_billing_routed_fraud": "20/20",
+  "caveat": "Development data only. The held-out file is never read. Labels are rule-generated course labels plus the team's adjudicated P3 labels; results are agreement with those labels, not bank performance."
+}
