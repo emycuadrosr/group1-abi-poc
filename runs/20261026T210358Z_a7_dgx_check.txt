@@ -1,0 +1,28 @@
+A7 DGX check, run by Emy (eec9753) on spark-1338, 2026-10-26T21:03:58Z, Python 3.12.3
+(/opt/sps-ai-lab/venv-train/bin/python). Bundle a7_dgx_bundle.zip sha256 7a44c64c13ef040ba3564351a166476e2e30e2dc4ed595f9df0971a6111504b3,
+script run_a7_dgx_check.sh. Unchanged files copied from the DGX A6 checkout (915bf67), A7 files added;
+every file verified by sha256 against commit 2580cdf. CPU only (no GPU in student sessions; none needed).
+
+Integrity vs 2580cdf: 11/11 files OK (src/__init__.py, src/parser.py, src/data_guard.py,
+src/authority_gate.py, src/replay_authority_gate.py, tests/__init__.py, tests/test_authority_gate.py,
+data/dev_sample_81.csv, runs/20261002T213121Z_baseline.jsonl, runs/20261002T232853Z_baseline.jsonl,
+runs/20261021T194601Z_tw6_prompted_eval.jsonl)
+Unit tests: Ran 14 tests, OK (output tail showed 13 lines because of `tail -18`; summary line is authoritative)
+Replay: identical to runs/a7_authority_gate_replay.txt (diff -q: IDENTICAL)
+
+Replay output on the DGX:
+schema check runs/20261021T194601Z_tw6_prompted_eval.jsonl: parser status {'invalid': 67} -> all would be degraded unless the seven-field contract is used
+cases 81; with model output 81
+A_fraudtext_billing_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 0, 'review': 5, 'advisory_flag': 16, 'degraded': 0}
+B_fraudtext_fraud_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 27, 'review': 3, 'advisory_flag': 6, 'degraded': 0}
+C_no_fraudtext_billing_owner {'n': 27, 'queue_fraud': 1, 'agree_course': 26, 'review': 8, 'advisory_flag': 0, 'degraded': 0}
+course-Fraud cases kept in Fraud: 27 / 27
+loose disagreement (commit 499e9b4 definition): {'A_fraudtext_billing_owner': 25, 'B_fraudtext_fraud_owner': 24, 'C_no_fraudtext_billing_owner': 0}
+review total, advisory trigger OFF (default): 16 / 81
+review total, advisory trigger ON: 34 / 81
+degraded: 0 / 81
+review reasons: {'legal_or_regulatory_language': 13, 'model_flagged_fraud_without_keyword': 1, 'thin_narrative': 2}
+queue authority: {'rule_fraud_floor': 54, 'rule_default': 26, 'model_added_to_fraud': 1}
+
+Not tested on DGX: a live call to the model service through the gate (the gate makes no model call;
+the replay uses saved DGX model outputs from 2 October).
