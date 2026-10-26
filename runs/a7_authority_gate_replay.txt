@@ -1,0 +1,8 @@
+cases 81; with model output 81
+A_fraudtext_billing_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 0, 'review': 25, 'disagree_flag': 25, 'degraded': 0}
+B_fraudtext_fraud_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 27, 'review': 25, 'disagree_flag': 24, 'degraded': 0}
+C_no_fraudtext_billing_owner {'n': 27, 'queue_fraud': 1, 'agree_course': 26, 'review': 8, 'disagree_flag': 0, 'degraded': 0}
+course-Fraud cases kept in Fraud: 27 / 27
+review total: 58 / 81
+review reasons: {'model_disagrees_possible_billing_dispute': 49, 'legal_or_regulatory_language': 13, 'model_flagged_fraud_without_keyword': 1, 'thin_narrative': 2}
+queue authority: {'rule_fraud_floor': 54, 'rule_default': 26, 'model_added_to_fraud': 1}
