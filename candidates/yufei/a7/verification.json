@@ -1,0 +1,39 @@
+{
+  "boundary_tests": {
+    "run": 16,
+    "passed": 16
+  },
+  "historical_dgx_replay": [
+    {
+      "case_id": 1,
+      "status": "manual_intake",
+      "reason": "schema_keys",
+      "may_execute": false
+    },
+    {
+      "case_id": 2,
+      "status": "manual_intake",
+      "reason": "schema_keys",
+      "may_execute": false
+    },
+    {
+      "case_id": 3,
+      "status": "manual_intake",
+      "reason": "schema_keys",
+      "may_execute": false
+    },
+    {
+      "case_id": 4,
+      "status": "manual_intake",
+      "reason": "schema_keys",
+      "may_execute": false
+    },
+    {
+      "case_id": 5,
+      "status": "manual_intake",
+      "reason": "schema_keys",
+      "may_execute": false
+    }
+  ],
+  "live_A7_DGX_test": false
+}
