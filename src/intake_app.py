@@ -13,8 +13,8 @@ Model backends (choose with --backend):
 Authority (team decision, TW7):
   - The rule-based fraud floor decides the proposed queue; the model can only ADD a case
     to Fraud & Security, never remove one (src.authority_gate).
-  - Human review triggers are deterministic. --review-all applies Yufei's A7 policy
-    (every case pending human confirmation) instead of the rule triggers.
+  - Default policy (team decision, TW7): every case goes to a person (Yufei's A7 policy);
+    --rule-triggers runs the recorded dissent option (deterministic triggers only).
   - The employee always makes the final call: accept, override (reason-coded), or stop.
   - Nothing is routed, sent or closed by this program: it records a decision.
   - If the audit record cannot be written, the case is NOT completed (exit code 3).
@@ -205,7 +205,11 @@ def main(argv=None):
     act.add_argument("--override", choices=[BILLING, FRAUD])
     act.add_argument("--stop", action="store_true")
     ap.add_argument("--reason"); ap.add_argument("--note")
-    ap.add_argument("--review-all", action="store_true", help="Yufei's A7 policy: every case to a person")
+    pol = ap.add_mutually_exclusive_group()
+    pol.add_argument("--review-all", dest="review_all", action="store_true", default=True,
+                     help="DEFAULT (team decision, TW7): every case to a person; no route on failure")
+    pol.add_argument("--rule-triggers", dest="review_all", action="store_false",
+                     help="dissent option (Emy, Mingyu): review only rule-triggered cases")
     ap.add_argument("--log", default=str(DEFAULT_LOG))
     args = ap.parse_args(argv)
     if not args.reviewer.strip():
@@ -230,6 +234,7 @@ def main(argv=None):
         if strict["status"] == "manual_intake":  # no suggested route on failure or bad schema
             d["decision"]["proposed_queue"] = None
             d["decision"]["queue_authority"] = f"manual_intake:{strict['reason']}"
+            d["draft_record"] = None  # Yufei: a draft the strict gate rejects is not shown
 
     show(case_id, narrative, d)
     action, final = human_step(d, args)

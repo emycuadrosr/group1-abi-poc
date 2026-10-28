@@ -136,7 +136,10 @@ def apply_override(decision: dict, new_queue: str, reviewer_id: str, reason_code
     if not (reason_code or "").strip():
         raise ValueError("reason_code is required")
     from_queue = current_queue(decision)
-    if from_queue == FRAUD and new_queue == BILLING and reason_code not in OVERRIDE_REASONS_OUT_OF_FRAUD:
+    # A case the fraud floor protects counts as in Fraud even when no queue was proposed
+    # (e.g. manual intake after a model failure): the exit rule cannot be bypassed.
+    protected = from_queue == FRAUD or (from_queue is None and decision["rule"]["fraud_keyword_hit"])
+    if protected and new_queue == BILLING and reason_code not in OVERRIDE_REASONS_OUT_OF_FRAUD:
         raise ValueError(f"moving a case out of Fraud & Security needs one of "
                          f"{OVERRIDE_REASONS_OUT_OF_FRAUD}")
     if reason_code == "other_documented" and not note.strip():
