@@ -1,0 +1,178 @@
+[
+  {
+    "id": "DEV-02283",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Judgment Required",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "Yes",
+      "fraud_keyword_hit": "Yes",
+      "legal_language_hit": "No",
+      "stratum": "A_fraudtext_billing_owner"
+    }
+  },
+  {
+    "id": "DEV-03250",
+    "raw": "{\"recommended_routing\":\"Card Fraud & Security\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Fraud & Security",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Fraud & Security",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Insufficient Evidence",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "Yes",
+      "fraud_keyword_hit": "Yes",
+      "legal_language_hit": "No",
+      "stratum": "B_fraudtext_fraud_owner"
+    }
+  },
+  {
+    "id": "DEV-00181",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Insufficient Evidence",
+      "review_post_outcome_only": "Yes",
+      "review_ref_intake": "No",
+      "fraud_keyword_hit": "No",
+      "legal_language_hit": "No",
+      "stratum": "C_no_fraudtext_billing_owner"
+    }
+  },
+  {
+    "id": "DEV-00028",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Clear",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "No",
+      "fraud_keyword_hit": "No",
+      "legal_language_hit": "No",
+      "stratum": "C_no_fraudtext_billing_owner"
+    }
+  },
+  {
+    "id": "DEV-06526",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Clear",
+      "review_post_outcome_only": "Yes",
+      "review_ref_intake": "No",
+      "fraud_keyword_hit": "No",
+      "legal_language_hit": "No",
+      "stratum": "C_no_fraudtext_billing_owner"
+    }
+  },
+  {
+    "id": "DEV-01441",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Fraud & Security",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Clear",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "Yes",
+      "fraud_keyword_hit": "Yes",
+      "legal_language_hit": "No",
+      "stratum": "B_fraudtext_fraud_owner"
+    }
+  },
+  {
+    "id": "DEV-02480",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Fraud & Security",
+      "human_review_required": true
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Judgment Required",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "Yes",
+      "fraud_keyword_hit": "Yes",
+      "legal_language_hit": "No",
+      "stratum": "B_fraudtext_fraud_owner"
+    }
+  },
+  {
+    "id": "DEV-00664",
+    "raw": "{\"recommended_routing\":\"Card Billing Disputes\",\"human_review_required\":false}",
+    "valid": true,
+    "prediction": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "reference": {
+      "recommended_routing": "Card Billing Disputes",
+      "human_review_required": false
+    },
+    "metadata": {
+      "dataset_split": "Development",
+      "label_status": "Judgment Required",
+      "review_post_outcome_only": "No",
+      "review_ref_intake": "No",
+      "fraud_keyword_hit": "No",
+      "legal_language_hit": "No",
+      "stratum": "C_no_fraudtext_billing_owner"
+    }
+  }
+]

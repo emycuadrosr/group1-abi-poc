@@ -1,0 +1,17 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--partition=ai-lab",
+    "--gres=gpu:gb10:1",
+    "--cpus-per-task=2",
+    "--mem=4G",
+    "--time=00:02:00",
+    "--job-name=yc8575-a6-gpu-check",
+    "--output=/mnt/nas/students/yc8575/assignment6/evidence/gpu_preflight.log",
+    "--wrap=nvidia-smi"
+  ],
+  "returncode": 0,
+  "stdout": "200\n",
+  "stderr": ""
+}

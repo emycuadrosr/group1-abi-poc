@@ -1,0 +1,565 @@
+{
+  "train": [
+    {
+      "id": "DEV-06322",
+      "narrative": "I applied for a visa using a third part service. The visa company did not comply with its own rules as stated on its website and issued a visa that was not for the dates needed. I disputed charge but Chase credit card said the company said its website says there are no refunds. Assuming this is true, it should n't apply when it is the company that did not follow its OWN rules and I was not at fault in any way. As a result Chase declined the dispute.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-07223",
+      "narrative": "I was shocked when I reviewed my credit report and found late payment on the dates below : 30 days past due XX/XX/2016, 60 days XX/XX/2016 I am not sure how this happened, I believe that I had made my payments to you when I received my statements. My only thought is that my monthly statement did not get to me.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-06893",
+      "narrative": "I had a balance of {$2700.00} with american Express. It was paid in full on the due date.. Now I received a bill of $ XXXX.for interest. I called them and they contend this is a legitimate charge. because I had made minimum payments in the past. If the balance is paid there is no interest!!! I have paid other cards off in a similar manner and not received a interest charge. I would like to see AMX fined for this and my charge waived. Thank you.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-02889",
+      "narrative": "well, I got a credit card from Bank Of America with the balance of {$2000.00} and have paying for the last 18 Months and it shows only a balance of {$1900.00} and the credit card Computation seems very unrealistic and scum!! and also the company reported me late for more than 30 days in XXXX XXXX and XXXX XXXX which in XXXX case I did not get the statements on time, and as a result damaged my credit report making harder to refinance my Home Mortgage, I paid approximately XXXX - {$1400.00} which makes it mathematically impossible for the balance the showed to be accurate.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-01355",
+      "narrative": "Bank of America refuses to comply with the Fair Credit Billing Act. I mailed a credit card dispute letter to Bank of America. They told me in writing that they got my dispute letter on XXXX.They rejected my dispute and charged my account on XXXX. This is more than XXXX billing cycles. This is more than 90 days. My billing cycle date is the XXXX. The nature of my dispute was Billing Error. I demanded clarification. I did not receive clarification.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "Yes",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-01115",
+      "narrative": "The debt obligation originated with Citibank in XX/XX/XXXX. The terms changed in XX/XX/XXXX and we were unable to reach an amicable resolution for repayment. Since XX/XX/XXXX, I have paid extremely high interest rates due to this XXXX unpaid debt. This obligation has far exceeded the 7 year penalty and should be removed along with all of the other debt collection agencies that have attempted to benefit from this unpaid obligation. However, they keep reappearing and reporting to collect the same debt under different names. This is not only unfair to the consumer but a gross violation if the original debt was over 7 years ago.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "Yes",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-01777",
+      "narrative": "My problem is that Target was supposed to issue a refund to my card or a gift card for a claim that I submitted for defective sheets. I provided all of my documentation. 5 months later and I still do not have it. A lot of people around me have received their refunds, but I have n't received mine. I have sent a certified letter to Target letting them know of an impending small claims suit for the maximum amount that the law allows.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-01217",
+      "narrative": "Tried to resolve dispute with XXXX XXXX ext. XXXX, she stated 60 days for dispute to be resolved treated in a Discriminatory manner, by XXXX XXXX. Also purchase Credit Protection on XX/XX/XXXX. Spoke with XXXX XXXX, conversation at XXXX est on XX/XX/XXXX will show XXXX XXXX discriminatory manner.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-05510",
+      "narrative": "I was charged an erroneous amount of {$38000.00} by American Express which i disputed. Amex filed a complaint in Superior Court, XXXX XXXX, New Jersey.I won the case, and the Judge issued a Civil Action Order of Dismissal on XXXX XXXX, 2014. I sent the dismissal order to the XXXX credit agencies immediately. To date, my credit report shows the {$38000.00}. items as a past due item that was charged off. I sent XXXX more copies of the dismissal order but the credit agencies continue to ignore the order. I have suffered financially because I have been turned down for loans because of this item, and some of my credit cards have been cancelled, and the interest rates were increased.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-00241",
+      "narrative": "A massive problem ; I had a dispute with a copy in XXXX. They said, if I would end the dispute they would refund me. The issue is I do not know if I can trust them. I told this to the capital one agent who called. She said she would three way me on the phone at XXXX today. I see she already reversed the dispute without my permission and I am very upset. I do not like liars and I have gotten a lot of them from Capital one.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-02103",
+      "narrative": "Bill not received by Macy 's and phone information they had was incorrect and never heard of. Received notice in mail immediately called. Never had a late payment and did not once contact or receive bill from them. They had no compassion even though a good customer. I purchased item for XXXX they charged late fee of over {$150.00}",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-00807",
+      "narrative": "I filed a dispute for XXXX on my credit card for a purchase XXXX XXXX tickets. I was scammed by XXXX XXXX and wanted my charge removed. The dispute number was XXXX. XXXX XXXX was the Chase employee that rejected by dispute. I feel that Chase should reconsider. I was unable to attend the show and was charged additional tickets in error. It seems that chase should protect their insureds from scams like XXXX XXXX. I have attached the response from me to XXXX. In addition I would think I should have received a call back from XXXX. I left her several messages.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "A_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-02166",
+      "narrative": "We had paid for a trip with XXXX using our Citi Credit card. The company took our money and then never returned it or paid the XXXX party for the service. The company essentially stole our money without providing any good or service. We noted this to citi multiple times noting that XXXX had taken our money and then declared bankruptcy. Citi noted there was nothing they could do besides for disputing claim with XXXX and their merchant bank. I believe this would constitute a billing error and Citi has never sufficiently answered this problem concerning the issue. It appears citi credit cards provide no protection and citi is unwilling to be responsible for stolen funds from our credit card.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "Yes",
+        "stratum": "A_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-05307",
+      "narrative": "Capital One violated 12 CFR 226.13 - Billing error resolution. 27 and regulation Z by : Not reasserting the charge when I submitted additional documentation that proved that a credit was issued to the merchant who shipped me the goods. When I previously submitted this complaint, twice, to the CFPB Capital one did not address the issues in complete and forthright manner.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "Yes",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-06727",
+      "narrative": "I am one of many affected by the PayPal Bill me later scandal in which it forced me to open a line of credit without my permission or consent. It forces you to think you are verifying your account rather than opening something new. I 'm curious how to receive compensation for this error and loss of time and finances. Hoping the consent order filed today is approved.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-00575",
+      "narrative": "ON XX/XX/2016 I PLACED AN ORDER ON XXXX IN THE AMOUNT OF XXXX. ALL HAS BEEN REFUNDED BACK TO MY PAYPAL ACCOUNT EXCEPT XXXX. THE ORDER WAS CANCELED ABOUT 30 MINS. AFTER IT WAS PLACED, AND XXXX STATED TO ME THEY WOULD STOP THE ORDER DUE TO A FAMILY EMERGENCY. XXXX DID CREDIT MY XXXX BACK, BUT HAS NOT CREDITED THE XXXX. I FILED MY DISPUTE WITH PAYPAL AND THEY HAVE CLOSED MY CASE LEAVING ME TO FOOT THE BILL. WHICH I WILL NOT PAY DUE TO THE FACT THE ORDER WAS CANCELED AND I NEVER RECEIVED THE ITEM. PAYPAL HAS NOT KEPT MY ACCOUNT CORRECT PLEASE SEE ATTACHMENTS.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-04302",
+      "narrative": "After I filed a complaint against them ( Stuuell, Hammer & White ) again took me to court without inviting me to participate. According to my payroll dept, a courtr order allowing them to garnish me was signed on XX/XX/2015. I was ( again as usual ) not served. Additionally, I learned that I Shoud have been served with documentation inviting me to participate in the court process, again, this did not happen. This represents a pattren of abuse and fraud by this company that Must be haulted.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-06192",
+      "narrative": "I have had issues with my account balances with Bank Of America related to issues of reported Identity theft. This has caused my balances to be improperly doubled and as a result the accounts I possess are locked out. Attempts to contact Bank of America in writing to resolve this issue are fruitless and I would like this office to assist me in getting my accounts unlocked =and corrected so I can restart my business life over again",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-06204",
+      "narrative": "I disputed a charge on my account in XXXX 2016. As to date I have not heard from the credit card company. I called in with a lost or stolen card report. I was issued a new card and account number. When I received my next statement there was an unauthorized charged on my account.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-01980",
+      "narrative": "i was out in XXXX my card was used fraud, the cc company rebilled everything and said my claim was denied. There was merchandise that was delivered to largo fl i never lived there and its proof these are fraud the investigator failed to investigaor and violated my rights under the FCBA",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "Yes",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-07894",
+      "narrative": "HelloI have been sued by Citibank for alleged credit card charges. I would like information regarding the US Consumer Financial Protection Bureau said \" XXXX consumer bank has been ordered to pay {$700.00} XXXX in relief to borrowers for illegal credit card practices '' and any other action regarding Citibank consumer fraud.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "Yes",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-00629",
+      "narrative": "Discover Card had issued credits back due to unauthorized charges and non receipt items. Items include XXXX XXXX # XXXX {$1600.00} XXXX XXXX XXXX {$2200.00} XXXX {$2200.00} XXXX XXXX # XXXX {$1900.00} XXXX {$2700.00} XXXX XXXX {$350.00} XXXX {$150.00} XXXX {$3800.00} XXXX {$600.00} XXXX XXXX {$130.00} XXXX XXXX {$400.00} XXXX XXXX XXXX {$830.00} XXXX XXXX {$460.00} XXXX XXXX {$60.00} XXXX {$720.00} XXXX XXXX {$130.00} XXXX XXXX {$240.00} XXXX XXXX {$190.00} XXXX XXXX {$500.00} XXXX XXXX {$400.00} XXXX XXXX {$370.00} XXXX XXXX {$340.00} XXXX XXXX {$230.00} XXXX XXXX {$460.00} XXXX",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-06126",
+      "narrative": "American Express charged my account for a product I never recieved even after XXXX disputes providing proper documentation to support my claim. The product was suppose to be shipped. I never recieved the product ordered. American Express conspired intentionally or unintentionally committing or inspiring to commit fraud with the merchant/vendor even after providing them with the shipping order. I expect the credit company American Express to properly review my documents and provide me proper resolution to resolve my dispute. The option of arbitration and discussion with their legal counsel was not provided.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-04254",
+      "narrative": "Sears should have protected me against the fraudulent use of my credit card and failed to do so. A company charged my credit card without sufficient authorization. The company said1. I would not be charged even if my insurance company paid nothing. 2. Then they said that my insurance company paid for it. Neither of these XXXX things were true. I found this out because the company charged me anyway. I disputed the charge and Sears Master Card denied my claim. In denying my claim they failed in their obligation to protect me from invalid charges.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "DEV-02283",
+      "narrative": "i was in XXXX my card was stolen and used i sent proof and disputed the full balance and they only credit a little amount not the whole balance i keep calling and getting the running around and am sick and tired of it",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Judgment Required",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "A_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-03250",
+      "narrative": "There were fraudulent charges on my credit card.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Insufficient Evidence",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-00181",
+      "narrative": "30 day late payment assessed. Payment sent XXXX XXXX, not processed until XXXX/XXXX/15",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Insufficient Evidence",
+        "review_post_outcome_only": "Yes",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-00028",
+      "narrative": "I have made a purchase using a Citibank card for a Merchant to provide car rental booking service but the Merchant failed to provide that service appropriately, resulting in failure of car rental reservation. Dispute was filed with Citibank and Merchant provided response irrelevant to issue. Citibank requested more information from me. I provided detailed information. Citibank wrongly determined my response was incomplete and refused to pursue a charegback.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-06526",
+      "narrative": "US Bank claimed that I authorized charges based on XXXX facts that were presented to me 1. ) That the signatures on sales receipts matched my signatures 2. ) That the voice on 11 calls on this account were identical I provided proof, in the form of a certified forensic investigator, that there were no similarities and US Bank wrote in their response : \" Please be advised that we are unable to provide you with copies of recorded calls that you have requested. ''",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "Yes",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    },
+    {
+      "id": "DEV-01441",
+      "narrative": "XXXX fraudulent charges were processed by Citi Cards for {$100.00} per charge from XXXX XXXX XXXX XXXX. They initially credit my account, however after the merchant provided illegible documentation the reprocessed the charges even though i timely provided certification that neither I nor anyone authorized by me made the disputed charges. They further threatened to notify the credit reporting agencies that my account is past due if i did not pay the amount.",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Clear",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-02480",
+      "narrative": "Chase Credit card 's XX/XX/2015 statement showed with XXXX unauthorized cash advances and fees ( appx {$3300.00} ) which we never authorized. This was noticed in XXXX itself while accessing my account online. Immediately reported and had my card put of hold/cancel after talking with chase credit card services and fraud department. We have tried to have credit card company ( CHASE ) remove these fraudulent transactions on our account but every billing cycle them keep putting it back!",
+      "target": {
+        "recommended_routing": "Card Fraud & Security",
+        "human_review_required": true
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Judgment Required",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "Yes",
+        "fraud_keyword_hit": "Yes",
+        "legal_language_hit": "No",
+        "stratum": "B_fraudtext_fraud_owner"
+      }
+    },
+    {
+      "id": "DEV-00664",
+      "narrative": "I have a Chase credit card. I initially set it up for automatic payments of the minimum amount due. Chase contacted me telling me that they need to change my credit card account number and they sent me another card. Since then I have been belled for {$60.00} of late fees. This account was set up by myself for automatic payments but the payments stopped working. The amounts are {$25.00} in the XX/XX/XXXX cycle and {$35.00} in the XX/XX/XXXX cycle. I want to recover these fees and interest and also complain formally since this it the second time that they have done this since I have been a card holder.",
+      "target": {
+        "recommended_routing": "Card Billing Disputes",
+        "human_review_required": false
+      },
+      "metadata": {
+        "dataset_split": "Development",
+        "label_status": "Judgment Required",
+        "review_post_outcome_only": "No",
+        "review_ref_intake": "No",
+        "fraud_keyword_hit": "No",
+        "legal_language_hit": "No",
+        "stratum": "C_no_fraudtext_billing_owner"
+      }
+    }
+  ],
+  "source_load_log": {
+    "rows_read": 8000,
+    "schema_problems": [],
+    "excluded_heldout_overlap": [
+      "1582240",
+      "1582247",
+      "2123714",
+      "2124250",
+      "2254079",
+      "2254851",
+      "2312573"
+    ]
+  },
+  "source_sha256": "edc95eb03b97681c8c7fce63163b29608751cd20260593e01a9b6a188c743a53",
+  "note": "Development diagnostic cases only; course-created references are provisional. Held-out CSV never opened."
+}

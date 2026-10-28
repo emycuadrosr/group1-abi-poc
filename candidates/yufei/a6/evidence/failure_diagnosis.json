@@ -1,0 +1,16 @@
+{
+  "observed_date_local": "2026-10-20",
+  "chat_url": "http://172.22.42.174:8080/c/cd79e697-11af-4b07-9d54-a04a9923aab8",
+  "model_display_id": "llama-3.1-8b-instruct",
+  "raw_error_file": "failed_v1_raw.txt",
+  "failure": "Requested max output equaled the entire served context window, leaving no input budget.",
+  "diagnosis": "A context-budget configuration failure; this is not a login failure and not evidence of task accuracy.",
+  "change": "Reduce requested max_tokens to 2048 for both arms; keep case selection and prompts unchanged.",
+  "measurements": {
+    "served_context_window_tokens": 4096,
+    "requested_output_tokens": 4096,
+    "prompt_characters_reported_by_error": 4410
+  },
+  "caveat": "4410 is the server-reported character count, not a measured tokenizer token count.",
+  "source": "Copied verbatim from the visible assistant error in course Open WebUI."
+}

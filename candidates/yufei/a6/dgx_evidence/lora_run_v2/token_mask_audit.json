@@ -1,0 +1,146 @@
+[
+  {
+    "id": "DEV-06322",
+    "total_tokens": 265,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 247
+  },
+  {
+    "id": "DEV-07223",
+    "total_tokens": 251,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 233
+  },
+  {
+    "id": "DEV-06893",
+    "total_tokens": 275,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 257
+  },
+  {
+    "id": "DEV-02889",
+    "total_tokens": 317,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 299
+  },
+  {
+    "id": "DEV-01355",
+    "total_tokens": 265,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 247
+  },
+  {
+    "id": "DEV-01115",
+    "total_tokens": 301,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 283
+  },
+  {
+    "id": "DEV-01777",
+    "total_tokens": 260,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 242
+  },
+  {
+    "id": "DEV-01217",
+    "total_tokens": 247,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 229
+  },
+  {
+    "id": "DEV-05510",
+    "total_tokens": 333,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 315
+  },
+  {
+    "id": "DEV-00241",
+    "total_tokens": 270,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 252
+  },
+  {
+    "id": "DEV-02103",
+    "total_tokens": 240,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 222
+  },
+  {
+    "id": "DEV-00807",
+    "total_tokens": 295,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 277
+  },
+  {
+    "id": "DEV-02166",
+    "total_tokens": 306,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 288
+  },
+  {
+    "id": "DEV-05307",
+    "total_tokens": 250,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 232
+  },
+  {
+    "id": "DEV-06727",
+    "total_tokens": 242,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 224
+  },
+  {
+    "id": "DEV-00575",
+    "total_tokens": 334,
+    "supervised_tokens": 18,
+    "prompt_tokens_masked": 316
+  },
+  {
+    "id": "DEV-04302",
+    "total_tokens": 280,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 263
+  },
+  {
+    "id": "DEV-06192",
+    "total_tokens": 249,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 232
+  },
+  {
+    "id": "DEV-06204",
+    "total_tokens": 232,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 215
+  },
+  {
+    "id": "DEV-01980",
+    "total_tokens": 226,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 209
+  },
+  {
+    "id": "DEV-07894",
+    "total_tokens": 235,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 218
+  },
+  {
+    "id": "DEV-00629",
+    "total_tokens": 477,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 460
+  },
+  {
+    "id": "DEV-06126",
+    "total_tokens": 269,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 252
+  },
+  {
+    "id": "DEV-04254",
+    "total_tokens": 277,
+    "supervised_tokens": 17,
+    "prompt_tokens_masked": 260
+  }
+]

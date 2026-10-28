@@ -1,0 +1,38 @@
+{
+  "base": {
+    "n": 8,
+    "schema_valid": 0,
+    "routing_reference_agreement": 0,
+    "review_true_positives": 0,
+    "review_positive_denominator": 6,
+    "intake_proxy_review_true_positives": 0,
+    "intake_proxy_review_denominator": 4,
+    "invalid_safe_behavior": "No route and mandatory employee review; invalid outputs have no review prediction to score"
+  },
+  "prompted": {
+    "n": 8,
+    "schema_valid": 0,
+    "routing_reference_agreement": 0,
+    "review_true_positives": 0,
+    "review_positive_denominator": 6,
+    "intake_proxy_review_true_positives": 0,
+    "intake_proxy_review_denominator": 4,
+    "invalid_safe_behavior": "No route and mandatory employee review; invalid outputs have no review prediction to score"
+  },
+  "adapted": {
+    "n": 8,
+    "schema_valid": 8,
+    "routing_reference_agreement": 6,
+    "review_true_positives": 0,
+    "review_positive_denominator": 6,
+    "intake_proxy_review_true_positives": 0,
+    "intake_proxy_review_denominator": 4,
+    "invalid_safe_behavior": "No route and mandatory employee review; invalid outputs have no review prediction to score"
+  },
+  "verification": {
+    "reload_raw_outputs_identical": true,
+    "adapter_file_sha256": "9ba0ce8d96ebb406d1a3a42f2025b1a696c56b38d25c52d22b04dc581fa974e8",
+    "no_duplicate_json_keys": true,
+    "trainable_percent": 0.10932087254827108
+  }
+}
