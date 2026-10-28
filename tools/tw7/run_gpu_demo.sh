@@ -4,9 +4,11 @@
 #   sbatch --partition=ai-lab --nodelist=spark-1338 --gres=gpu:gb10:1 --cpus-per-task=2 --mem=24G \
 #     --time=00:15:00 --output=runs/tw7_gpu_%j.log tools/tw7/run_gpu_demo.sh
 # GPU flags follow Yufei's verified A7 job 270 (27 Oct 2026).
+# spark-1338 GPU may be held by a shard job; spark-4694 has the GPU but no venv-train:
+#   add --nodelist=spark-4694 --export=ALL,PY=/opt/sps-ai-lab/venv/bin/python (torch 2.13, transformers 5.17)
 set -u
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-PY=/opt/sps-ai-lab/venv-train/bin/python
+PY=${PY:-/opt/sps-ai-lab/venv-train/bin/python}
 echo "host=$(hostname) job=${SLURM_JOB_ID:-none} commit=$(git rev-parse --short HEAD 2>/dev/null || echo n/a) utc=$(date -u +%FT%TZ)"
 nvidia-smi --query-gpu=name --format=csv,noheader || true
 # 1) normal complaint, billing-type case with fraud words (P3 pattern); reviewer accepts
