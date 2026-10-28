@@ -34,7 +34,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src import prompt as prompt_mod
+from src import a6_prompts
 from src.authority_gate import (BILLING, FRAUD, OVERRIDE_REASONS_OUT_OF_FRAUD, SCHEMA_VERSION,
                                 apply_override, current_queue, decide)
 from src.parser import parse_model_output
@@ -44,6 +44,7 @@ APP_VERSION = "tw7-intake-v1"
 DEFAULT_LOG = ROOT / "runs" / "tw7_audit_log.jsonl"
 SAMPLE = ROOT / "data" / "dev_sample_81.csv"
 REPLAY_RUNS = ["runs/20261002T213121Z_baseline.jsonl", "runs/20261002T232853Z_baseline.jsonl"]
+REPLAY_PROMPTED = "runs/20261013T122014Z_a6_prompted_eval.jsonl"  # Mingyu, prompted-v1, DGX
 DEFAULT_LOCAL_MODEL = "/mnt/nas/models/approved/llama-3.1-8b-instruct"
 
 
@@ -64,18 +65,20 @@ def load_case(args):
 # ------------------------------------------------------------------ model backends
 def call_model(backend, narrative, args):
     """Return dict(raw, model, latency_s, error). Never raises: failures become error."""
-    messages = prompt_mod.build_messages(narrative)
+    messages = a6_prompts.build_messages(args.prompt, narrative)
     t0 = time.perf_counter()
     try:
         if backend == "down":
             raise ConnectionError("simulated model-service outage (--backend down)")
         if backend == "replay":
             cid = args.case_id
-            for p in REPLAY_RUNS:
+            runs = REPLAY_RUNS if args.prompt == "baseline-v1" else [REPLAY_PROMPTED]
+            for p in runs:
                 for line in open(ROOT / p, encoding="utf-8"):
                     r = json.loads(line)
-                    if r.get("case_id") == cid and r.get("raw_text"):
-                        return dict(raw=r["raw_text"], model=f"replay:{r.get('model_returned')}:{p}",
+                    raw = r.get("raw_text") or r.get("model_text") or r.get("text")
+                    if str(r.get("case_id", r.get("id"))) == str(cid) and raw:
+                        return dict(raw=raw, model=f"replay:{r.get('model_returned') or r.get('model')}:{p}",
                                     latency_s=r.get("latency_s"), error=None)
             raise LookupError(f"no saved DGX reply for case {cid}")
         if backend == "webui":
@@ -181,6 +184,8 @@ def main(argv=None):
     src_ = ap.add_mutually_exclusive_group()
     src_.add_argument("--case-id"); src_.add_argument("--file"); src_.add_argument("--text")
     ap.add_argument("--backend", default="webui", choices=["webui", "local", "replay", "down"])
+    ap.add_argument("--prompt", default="prompted-v1", choices=["prompted-v1", "baseline-v1"],
+                    help="prompted-v1 = team choice in TW6 (Mingyu's A6); baseline-v1 = A4 prompt")
     ap.add_argument("--model-path", default=DEFAULT_LOCAL_MODEL)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--reviewer", default="")
@@ -210,7 +215,7 @@ def main(argv=None):
 
     record = {
         "app_version": APP_VERSION, "gate_version": SCHEMA_VERSION,
-        "prompt_version": prompt_mod.PROMPT_VERSION, "policy": "review_all" if args.review_all else "rule_triggers",
+        "prompt_version": args.prompt, "prompt_sha256": a6_prompts.prompt_sha256(args.prompt), "policy": "review_all" if args.review_all else "rule_triggers",
         "host": socket.gethostname(), "started_utc": started,
         "logged_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "case_id": case_id, "narrative_sha256": hashlib.sha256(narrative.encode("utf-8")).hexdigest(),
