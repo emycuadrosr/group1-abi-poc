@@ -23,6 +23,16 @@ class EndToEnd(unittest.TestCase):
         self.assertFalse(self.log.exists())
     def test_audit_failure_blocks_completion(self):
         self.assertEqual(main(["--case-id", "1836212", "--backend", "replay", "--reviewer", "t", "--accept", "--log", "/proc/none/a.jsonl"]), 3)
+    def test_review_all_outage_gives_no_route(self):
+        main(["--case-id", "1836212", "--backend", "down", "--reviewer", "t", "--accept", "--review-all", "--log", str(self.log)])
+        r = self.rows()[0]
+        self.assertIsNone(r["final_queue"]); self.assertEqual(r["final_state"], "manual_intake")
+        self.assertEqual(r["strict_gate"]["reason"], "model_service_unavailable"); self.assertTrue(r["decision"]["human_review_required"])
+    def test_strict_gate_logged_on_normal_path(self):
+        main(["--case-id", "1487055", "--backend", "replay", "--reviewer", "t", "--accept", "--log", str(self.log)])
+        r = self.rows()[0]
+        self.assertIn(r["strict_gate"]["status"], ("pending_human_confirmation", "manual_intake"))
+        self.assertFalse(r["strict_gate"]["may_execute"])
     def test_reviewer_required(self):
         with self.assertRaises(SystemExit):
             main(["--case-id", "1836212", "--backend", "replay", "--accept", "--log", str(self.log)])

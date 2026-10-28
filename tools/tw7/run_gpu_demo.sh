@@ -16,4 +16,7 @@ $PY -m src.intake_app --case-id 1487055 --backend local --reviewer "${REVIEWER:-
     --override "Card Billing Disputes" --reason customer_authorized_transaction
 # 3) exception path: model service down -> rule-only, degraded, still recorded
 $PY -m src.intake_app --case-id 1487055 --backend down --reviewer "${REVIEWER:-emy}" --stop
-echo "audit log: runs/tw7_audit_log.jsonl"; tail -n 3 runs/tw7_audit_log.jsonl | cut -c1-400
+# 4) same outage under Yufei's policy (--review-all): no suggested route, manual intake
+$PY -m src.intake_app --case-id 1487055 --backend down --reviewer "${REVIEWER:-emy}" --accept --review-all
+echo "audit log: runs/tw7_audit_log.jsonl"
+$PY -c "import json;[print(r['case_id'],r['backend'],r['policy'],r['human_action'],r['final_queue'],r['final_state'],'degraded=',r['degraded'],r['strict_gate']['status'],r['model_latency_s']) for r in map(json.loads,open('runs/tw7_audit_log.jsonl'))]"

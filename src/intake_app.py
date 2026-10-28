@@ -39,6 +39,16 @@ from src.authority_gate import (BILLING, FRAUD, OVERRIDE_REASONS_OUT_OF_FRAUD, S
                                 apply_override, current_queue, decide)
 from src.parser import parse_model_output
 
+
+def _load_yufei_gate():
+    """Yufei's A7 strict gate (candidates/yufei/a7, dfec773): consumes the raw reply unchanged."""
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "candidates" / "yufei" / "a7" / "authority_gate.py"
+    spec = importlib.util.spec_from_file_location("yufei_a7_gate", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
 ROOT = Path(__file__).resolve().parent.parent
 APP_VERSION = "tw7-intake-v1"
 DEFAULT_LOG = ROOT / "runs" / "tw7_audit_log.jsonl"
@@ -131,7 +141,8 @@ def show(case_id, narrative, d):
     if d["degraded"]:
         print("!! DEGRADED: model unavailable or invalid -> proposal is rule-only")
     print(f"RULE: fraud terms {d['rule']['fraud_terms'] or 'none'}; legal language {d['rule']['legal_language_hit']}")
-    print(f"PROPOSED QUEUE: {dd['proposed_queue']}   (authority: {dd['queue_authority']})")
+    print(f"PROPOSED QUEUE: {dd['proposed_queue'] or 'none (manual intake)'}   (authority: {dd['queue_authority']})")
+    print(f"STRICT GATE (Yufei): {d['strict_gate']['status']} / {d['strict_gate']['reason']}")
     print(f"HUMAN REVIEW REQUIRED: {dd['human_review_required']}   reasons: {dd['review_reasons'] or '-'}")
     if dd["advisory_signals"]:
         print(f"ADVISORY SIGNALS (not triggers): {dd['advisory_signals']}")
@@ -206,9 +217,19 @@ def main(argv=None):
     parsed = parse_model_output(m["raw"]).as_dict() if m["raw"] is not None else None
     d = decide(case_id, narrative, parsed)
     d["draft_record"] = (parsed or {}).get("record") if not d["degraded"] else None
-    if args.review_all and not d["decision"]["human_review_required"]:
-        d["decision"]["human_review_required"] = True
-        d["decision"]["review_reasons"].append("policy_review_all")
+    # Yufei's strict gate always runs on the raw reply, before any repair, and is logged.
+    from dataclasses import asdict
+    yg = _load_yufei_gate()
+    strict = asdict(yg.assess(m["raw"], service_error=m["error"] is not None))
+    strict.pop("draft_record", None)
+    d["strict_gate"] = strict
+    if args.review_all:  # Yufei's A7 policy as a configuration
+        if not d["decision"]["human_review_required"]:
+            d["decision"]["human_review_required"] = True
+            d["decision"]["review_reasons"].append("policy_review_all")
+        if strict["status"] == "manual_intake":  # no suggested route on failure or bad schema
+            d["decision"]["proposed_queue"] = None
+            d["decision"]["queue_authority"] = f"manual_intake:{strict['reason']}"
 
     show(case_id, narrative, d)
     action, final = human_step(d, args)
@@ -223,10 +244,11 @@ def main(argv=None):
         "model_error": m["error"], "raw_reply": m["raw"],
         "parse_status": (parsed or {}).get("parse_status"),
         "decision": final["decision"], "rule": final["rule"], "model_signals": final["model"],
-        "degraded": final["degraded"], "overrides": final["overrides"],
+        "degraded": final["degraded"], "overrides": final["overrides"], "strict_gate": final["strict_gate"],
         "human_action": action, "reviewer_id": args.reviewer.strip(),
         "final_queue": None if action == "stop" else current_queue(final),
-        "final_state": "manual_intake" if action == "stop" else "recorded_for_employee_queue",
+        "final_state": ("manual_intake" if action == "stop" or current_queue(final) is None
+                        else "recorded_for_employee_queue"),
         "executed": False,
     }
     try:
