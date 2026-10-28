@@ -1,0 +1,31 @@
+TW7 end-to-end DGX evidence, Group 1. Run by Emy (eec9753) in class, 28 Oct 2026.
+Job 281, partition ai-lab, node spark-4694, GPU NVIDIA GB10, started 2026-10-28T19:52:22Z.
+Python /opt/sps-ai-lab/venv/bin/python (torch 2.13.0+cu130, transformers 5.17.0, per probe job 279).
+Model /mnt/nas/models/approved/llama-3.1-8b-instruct, bf16, greedy, max_new_tokens 600, prompt prompted-v1.
+Code: bundle tw7_app_a9aa81c.zip (sha256 8524cecf...) plus the two in-class fixes committed as
+97744c9 (PY override per node) and a49c8ff (load without device_map; no accelerate on spark-4694).
+Unit tests on the DGX before the run: Ran 105 tests, OK (skipped=1).
+
+Audit log summary printed by tools/tw7/run_gpu_demo.sh:
+1487055 local rule_triggers accept Card Fraud & Security recorded_for_employee_queue degraded= False pending_human_confirmation 18.68
+1487055 local rule_triggers override Card Billing Disputes recorded_for_employee_queue degraded= False pending_human_confirmation 16.51
+1487055 down rule_triggers stop None manual_intake degraded= True manual_intake 0.0
+1487055 down review_all accept None manual_intake degraded= True manual_intake 0.0
+
+Model signals per record (read from runs/tw7_audit_log.jsonl on the DGX):
+local | parse ok | model: Card Billing Disputes fraud_concern False | advisory ['model_disagrees_possible_billing_dispute'] | strict pending_human_confirmation
+local | parse ok | model: Card Billing Disputes fraud_concern False | advisory ['model_disagrees_possible_billing_dispute'] | strict pending_human_confirmation
+down  | parse None | model: None fraud_concern None | advisory [] | strict manual_intake
+down  | parse None | model: None fraud_concern None | advisory [] | strict manual_intake
+
+Reading: rule hit "not mine" (forged delivery signature) -> fraud floor kept Fraud & Security; the model
+read a billing dispute and its disagreement reached the reviewer as an advisory proposal; the reviewer's
+override out of Fraud required reason code customer_authorized_transaction. Development data only;
+labels are rule-generated; one case is a smoke test, not performance.
+
+Earlier attempts in the same session (preserved as evidence):
+- Job 277 (spark-1338): pending, GPU held by shard job 173 (another user, running 10+ days).
+- Job 278 (spark-4694): /opt/sps-ai-lab/venv-train/bin/python not found on that node.
+- Job 279 (spark-4694): probe found /opt/sps-ai-lab/venv with torch 2.13.0+cu130, transformers 5.17.0.
+- Job 280 (spark-4694): model load failed ("device_map ... requires accelerate"); both model cases degraded
+  to rule-only in ~3 s and were recorded; no case blocked (real graceful-degradation event).
