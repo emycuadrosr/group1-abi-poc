@@ -1,0 +1,12 @@
+schema check runs/20261021T194601Z_tw6_prompted_eval.jsonl: parser status {'invalid': 67} -> all would be degraded unless the seven-field contract is used
+cases 81; with model output 81
+A_fraudtext_billing_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 0, 'review': 5, 'advisory_flag': 16, 'degraded': 0}
+B_fraudtext_fraud_owner {'n': 27, 'queue_fraud': 27, 'agree_course': 27, 'review': 3, 'advisory_flag': 6, 'degraded': 0}
+C_no_fraudtext_billing_owner {'n': 27, 'queue_fraud': 1, 'agree_course': 26, 'review': 8, 'advisory_flag': 0, 'degraded': 0}
+course-Fraud cases kept in Fraud: 27 / 27
+loose disagreement (commit 499e9b4 definition): {'A_fraudtext_billing_owner': 25, 'B_fraudtext_fraud_owner': 24, 'C_no_fraudtext_billing_owner': 0}
+review total, advisory trigger OFF (default): 16 / 81
+review total, advisory trigger ON: 34 / 81
+degraded: 0 / 81
+review reasons: {'legal_or_regulatory_language': 13, 'model_flagged_fraud_without_keyword': 1, 'thin_narrative': 2}
+queue authority: {'rule_fraud_floor': 54, 'rule_default': 26, 'model_added_to_fraud': 1}
