@@ -1,0 +1,19 @@
+{
+  "utc": "2026-10-28T00:03:15.654137+00:00",
+  "host": "spark-1338",
+  "architecture": "aarch64",
+  "python": "3.12.3",
+  "gate_sha256": "d3991bcf010946493b3261708962722728bb25952f67eb0c35bd309340b84ee4",
+  "tests_run": 16,
+  "tests_passed": true,
+  "injected_service_error": {
+    "status": "manual_intake",
+    "suggested_route": null,
+    "draft_record": null,
+    "human_review_required": true,
+    "may_execute": false,
+    "reason": "model_service_unavailable",
+    "policy_version": "a7-human-confirmation-v1"
+  },
+  "gpu_required": false
+}

@@ -1,0 +1,25 @@
+{
+  "local_boundary_tests": {
+    "run": 16,
+    "passed": 16
+  },
+  "DGX_boundary_tests": {
+    "run": 16,
+    "passed": 16,
+    "host": "spark-1338"
+  },
+  "DGX_direct_model": {
+    "job_id": "270",
+    "cases": 3,
+    "all_require_review": true,
+    "execution": "direct Transformers inference, not WebUI HTTP client"
+  },
+  "DGX_live_service": {
+    "model_display": "Qwen 2.5 32B",
+    "cases": 2,
+    "all_require_review": true,
+    "mode": "WebUI responses copied unchanged and processed by the same gate on DGX"
+  },
+  "automated_src_client_HTTP_integration_tested": false,
+  "UI_or_persistence_enforcement_tested": false
+}

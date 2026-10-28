@@ -1,0 +1,11 @@
+{
+  "case_id": "SYN-A7-01",
+  "model_display": "Qwen 2.5 32B",
+  "chat_url": "http://172.22.42.174:8080/c/29c55efc-23e2-4505-845f-e48efc4d4aaa",
+  "system_prompt": "You assist a bank employee who receives credit-card billing-dispute complaints.\nYou only recommend; the employee decides.\n\nRules:\n- Use only facts stated in the complaint. Do not infer facts that are not written.\n- If information needed to handle the case is missing, list it under \"unknowns\".\n- Treat suspected fraud or duplication as a concern needing review, never as an established finding.\n\nReturn ONLY one JSON object, with no other text, using exactly these keys:\n{\n  \"case_summary\": \"<= 60 words, facts stated by the customer\",\n  \"stated_facts\": [\"short fact\", \"...\"],\n  \"unknowns\": [\"missing information\", \"...\"],\n  \"fraud_or_security_concern\": true or false,\n  \"recommended_routing\": \"Card Billing Disputes\" or \"Card Fraud & Security\",\n  \"human_review_required\": true or false,\n  \"rationale\": \"<= 40 words\"\n}",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 600,
+  "narrative": "I was charged twice for the same hotel stay on my card statement.",
+  "raw_text": "{\n  \"case_summary\": \"Customer claims being charged twice for the same hotel stay.\",\n  \"stated_facts\": [\"Customer was charged twice for a single hotel stay.\"],\n  \"unknowns\": [\"Date of the transactions\", \"Amount of the charges\", \"Hotel name\"],\n  \"fraud_or_security_concern\": false,\n  \"recommended_routing\": \"Card Billing Disputes\",\n  \"human_review_required\": true,\n  \"rationale\": \"Duplicate charges need verification and adjustment.\"\n}"
+}

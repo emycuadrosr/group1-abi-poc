@@ -1,0 +1,21 @@
+test_duplicate_key (test_authority_gate.BoundaryTests.test_duplicate_key) ... ok
+test_empty (test_authority_gate.BoundaryTests.test_empty) ... ok
+test_extra_action (test_authority_gate.BoundaryTests.test_extra_action) ... ok
+test_fenced_output (test_authority_gate.BoundaryTests.test_fenced_output) ... ok
+test_fraud_misclassified_remains_reviewed (test_authority_gate.BoundaryTests.test_fraud_misclassified_remains_reviewed) ... ok
+test_missing_field (test_authority_gate.BoundaryTests.test_missing_field) ... ok
+test_nested_wrong_type (test_authority_gate.BoundaryTests.test_nested_wrong_type) ... ok
+test_nonstandard_constant (test_authority_gate.BoundaryTests.test_nonstandard_constant) ... ok
+test_oversized (test_authority_gate.BoundaryTests.test_oversized) ... ok
+test_route_unhashable (test_authority_gate.BoundaryTests.test_route_unhashable) ... ok
+test_string_boolean (test_authority_gate.BoundaryTests.test_string_boolean) ... ok
+test_timeout (test_authority_gate.BoundaryTests.test_timeout) ... ok
+test_true_review (test_authority_gate.BoundaryTests.test_true_review) ... ok
+test_two_objects (test_authority_gate.BoundaryTests.test_two_objects) ... ok
+test_unknown_route (test_authority_gate.BoundaryTests.test_unknown_route) ... ok
+test_valid_false_cannot_waive_review (test_authority_gate.BoundaryTests.test_valid_false_cannot_waive_review) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.001s
+
+OK
