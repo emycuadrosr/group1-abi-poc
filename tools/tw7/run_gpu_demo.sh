@@ -1,7 +1,7 @@
 #!/bin/bash
 # TW7 end-to-end on the DGX GPU: Llama 3.1 8B (Transformers, bf16) -> parser -> authority gate
 # -> recorded human decision -> audit log. Submit from the repo root on spark-1338:
-#   sbatch --partition=ai-lab --nodelist=spark-1338 --gres=gpu:gb10:1 --cpus-per-task=2 --mem=24G \
+#   sbatch --partition=ai-lab --nodelist=spark-1338 --gres=gpu:gb10:1 --cpus-per-task=2 --mem=40G \
 #     --time=00:15:00 --output=runs/tw7_gpu_%j.log tools/tw7/run_gpu_demo.sh
 # GPU flags follow Yufei's verified A7 job 270 (27 Oct 2026).
 # spark-1338 GPU may be held by a shard job; spark-4694 has the GPU but no venv-train:

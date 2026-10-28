@@ -106,7 +106,7 @@ def call_model(backend, narrative, args):
             tok = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
             model = AutoModelForCausalLM.from_pretrained(
                 args.model_path, local_files_only=True, dtype=torch.bfloat16,
-                device_map={"": "cuda:0"}, attn_implementation="eager").eval()
+                attn_implementation="eager").to("cuda:0").eval()
             enc = tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
                                           return_tensors="pt", return_dict=True)
             enc = {k: v.to("cuda:0") for k, v in enc.items()}
