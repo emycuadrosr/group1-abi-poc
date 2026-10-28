@@ -1,39 +1,25 @@
 {
-  "boundary_tests": {
+  "local_boundary_tests": {
     "run": 16,
     "passed": 16
   },
-  "historical_dgx_replay": [
-    {
-      "case_id": 1,
-      "status": "manual_intake",
-      "reason": "schema_keys",
-      "may_execute": false
-    },
-    {
-      "case_id": 2,
-      "status": "manual_intake",
-      "reason": "schema_keys",
-      "may_execute": false
-    },
-    {
-      "case_id": 3,
-      "status": "manual_intake",
-      "reason": "schema_keys",
-      "may_execute": false
-    },
-    {
-      "case_id": 4,
-      "status": "manual_intake",
-      "reason": "schema_keys",
-      "may_execute": false
-    },
-    {
-      "case_id": 5,
-      "status": "manual_intake",
-      "reason": "schema_keys",
-      "may_execute": false
-    }
-  ],
-  "live_A7_DGX_test": false
+  "DGX_boundary_tests": {
+    "run": 16,
+    "passed": 16,
+    "host": "spark-1338"
+  },
+  "DGX_direct_model": {
+    "job_id": "270",
+    "cases": 3,
+    "all_require_review": true,
+    "execution": "direct Transformers inference, not WebUI HTTP client"
+  },
+  "DGX_live_service": {
+    "model_display": "Qwen 2.5 32B",
+    "cases": 2,
+    "all_require_review": true,
+    "mode": "WebUI responses copied unchanged and processed by the same gate on DGX"
+  },
+  "automated_src_client_HTTP_integration_tested": false,
+  "UI_or_persistence_enforcement_tested": false
 }

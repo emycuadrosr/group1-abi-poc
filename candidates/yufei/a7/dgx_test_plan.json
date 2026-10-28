@@ -2,17 +2,10 @@
   "model": "/mnt/nas/models/approved/llama-3.1-8b-instruct",
   "test_cases": "3 hand-written synthetic smoke cases; not evaluation data",
   "mode": "direct Transformers generation on DGX GPU, then unchanged authority gate",
-  "webui_attempt": {
-    "model": "llama-3.1-8b-instruct",
-    "temperature": 0,
-    "seed": 42,
-    "max_tokens": 600,
-    "observation": "No visible response content after over two minutes; manually stopped. No HTTP error code or backend diagnosis available.",
-    "chat_id": "38b17aa8-d601-4e80-a6e3-bcf069a23ed3"
-  },
   "files": {
     "authority_gate.py": "d3991bcf010946493b3261708962722728bb25952f67eb0c35bd309340b84ee4",
     "dgx_model_smoke.py": "762aab13d8e481d2fcb18835e2e1d675b2a23bac74171e97c877cd3a3c245097",
     "prompt.py": "4ba11453fd75d9b9b54644a7ba21de7ff10169acc4b8620fe9bf239d65f4b755"
-  }
+  },
+  "target_node": "spark-1338"
 }
