@@ -11,7 +11,9 @@ LOG=$OUT/audit.jsonl; CTL=$OUT/a8_control_log.jsonl
 echo "host=$(hostname) user=$(whoami) utc=$(date -u +%FT%TZ) python=$($PY -V 2>&1)"
 echo "commit=$(git rev-parse --short HEAD 2>/dev/null || cat A8_COMMIT 2>/dev/null)"
 echo "== tests"
-$PY -m unittest tests.test_reviewer_vigilance tests.test_intake_app 2>&1 | tail -3
+echo "-- A8 evidence: the four suites on the decision path"
+$PY -m unittest tests.test_authority_gate tests.test_parser tests.test_intake_app tests.test_reviewer_vigilance 2>&1 | tail -3
+echo "-- reference only: full suite (some older tests need data files not on every DGX copy)"
 $PY -m unittest discover -s tests -t . 2>&1 | tail -3
 app() { $PY -m src.intake_app --reviewer r_demo --log "$LOG" "$@" >/dev/null 2>&1; echo "exit=$? :: $*"; }
 echo "== scenario: rubber-stamp reviewer"
