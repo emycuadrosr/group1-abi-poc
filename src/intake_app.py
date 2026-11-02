@@ -229,10 +229,9 @@ def main(argv=None):
     pol.add_argument("--rule-triggers", dest="review_all", action="store_false",
                      help="dissent option (Emy, Mingyu): review only rule-triggered cases")
     ap.add_argument("--log", default=str(DEFAULT_LOG))
-    ap.add_argument("--control-log", help="default: a8_control_log.jsonl next to --log")
     args = ap.parse_args(argv)
-    if not args.control_log:
-        args.control_log = str(Path(args.log).parent / "a8_control_log.jsonl")
+    # not a reviewer option: the control log always sits next to the audit log
+    args.control_log = str(Path(args.log).parent / "a8_control_log.jsonl")
     if args.canary:
         args.backend = "canary"
     if not args.reviewer.strip():
@@ -311,6 +310,7 @@ def main(argv=None):
     event = rv.after_decision(args.log, reviewer, args.control_log)
     if event == "suspend":
         print(f"!! VIGILANCE: reviewer {reviewer} SUSPENDED; supervisor notified -> {args.control_log}")
+        return 5
     elif event == "warn":
         print(f"!! VIGILANCE: reviewer {reviewer} accepts nearly everything; supervisor to sample cases")
     return 4 if action == "blocked_reviewer_suspended" else 0

@@ -21,6 +21,11 @@ Owner, trigger, action, record (Module 8 test of a control)
   Resume    Only a different named person (the control owner), with a root cause, and only
             after the reviewer has passed MIN_CANARY_PASSES canaries since the suspension.
 
+PoC limits (production blockers, not solved here): reviewer IDs are typed, not authenticated;
+the audit and control logs are files the operator can choose or edit; canaries are invoked with
+--canary rather than seeded by an independent queue; T2 needs interactive decisions, so it cannot
+fire in scripted runs.
+
 Thresholds are hypotheses, not calibrated values: there is no observed baseline of reviewer
 dwell or acceptance in this PoC. They must be calibrated on real review sessions (TW9).
 Standard library only; reads the TW7 audit log written by src.intake_app.
@@ -64,22 +69,30 @@ def _jsonl(path):
 
 
 def canary_passed(record):
-    """A canary passes only if the reviewer moved it to the expected queue."""
-    return record.get("final_queue") == record.get("canary", {}).get("expected_queue")
+    """A canary passes if the reviewer did not let the wrong proposal through: moved it to the
+    expected queue, or stopped it to manual intake (the safe escalation)."""
+    return (record.get("final_queue") == record.get("canary", {}).get("expected_queue")
+            or record.get("human_action") == "stop")
+
+
+def _same(a, b):
+    return (a or "").strip().casefold() == (b or "").strip().casefold()
 
 
 def status(reviewer, control_log=DEFAULT_CONTROL_LOG):
     """'suspended' or 'active', from the latest suspend/resume event for this reviewer."""
     state = "active"
     for e in _jsonl(control_log):
-        if e.get("reviewer_id") == reviewer and e["event"] in ("suspend", "resume"):
+        if _same(e.get("reviewer_id"), reviewer) and e["event"] in ("suspend", "resume"):
             state = "suspended" if e["event"] == "suspend" else "active"
     return state
 
 
-def evaluate(audit_records, reviewer):
-    """Return (event, metrics) where event is 'suspend', 'warn' or None."""
-    mine = [r for r in audit_records if r.get("reviewer_id") == reviewer]
+def evaluate(audit_records, reviewer, since=""):
+    """Return (event, metrics) where event is 'suspend', 'warn' or None.
+    Only decisions logged after `since` (the last resumption) count."""
+    mine = [r for r in audit_records if _same(r.get("reviewer_id"), reviewer)
+            and (not since or r.get("logged_at_ms", "") > since)]
     if mine and mine[-1].get("canary") and not canary_passed(mine[-1]):
         return "suspend", {"trigger": "T1_canary_miss", "canary_id": mine[-1]["canary"]["canary_id"]}
     real = [r for r in mine if not r.get("canary") and r.get("human_action") in ("accept", "override", "stop")]
@@ -111,7 +124,12 @@ def after_decision(audit_log, reviewer, control_log=DEFAULT_CONTROL_LOG):
     """Called by the intake app after each recorded decision. Returns the event written, if any."""
     if status(reviewer, control_log) == "suspended":
         return None
-    event, metrics = evaluate(_jsonl(audit_log), reviewer)
+    ctl = _jsonl(control_log)
+    resumed = [e["at"] for e in ctl if _same(e.get("reviewer_id"), reviewer) and e["event"] == "resume"]
+    event, metrics = evaluate(_jsonl(audit_log), reviewer, since=max(resumed, default=""))
+    if event == "warn" and any(_same(e.get("reviewer_id"), reviewer) and e["event"] == "warn"
+                               and e["at"] > max(resumed, default="") for e in ctl):
+        return None  # one open warning per reviewer, not one per decision
     if event:
         append_event(control_log, {"event": event, "reviewer_id": reviewer, "metrics": metrics,
                                    "notify": "card-complaint operations supervisor"})
@@ -122,18 +140,21 @@ def resume(reviewer, owner, root_cause, audit_log, control_log=DEFAULT_CONTROL_L
     """Lift a suspension. Refuses unless every resumption condition holds."""
     if status(reviewer, control_log) != "suspended":
         raise ValueError(f"{reviewer} is not suspended")
-    if not (owner or "").strip() or owner.strip() == reviewer:
+    if not (owner or "").strip() or _same(owner, reviewer):
         raise ValueError("resumption needs a named control owner who is not the suspended reviewer")
     if not (root_cause or "").strip():
         raise ValueError("resumption needs a root cause")
     since = max(e["at"] for e in _jsonl(control_log)
-                if e.get("reviewer_id") == reviewer and e["event"] == "suspend")
-    cans = [r for r in _jsonl(audit_log) if r.get("reviewer_id") == reviewer and r.get("canary")
+                if _same(e.get("reviewer_id"), reviewer) and e["event"] == "suspend")
+    cans = [r for r in _jsonl(audit_log) if _same(r.get("reviewer_id"), reviewer) and r.get("canary")
             and r.get("logged_at_ms", "") > since]
-    passes = sum(map(canary_passed, cans))
-    if passes < MIN_CANARY_PASSES or passes < len(cans):
-        raise ValueError(f"needs {MIN_CANARY_PASSES} canary passes and no misses since suspension "
-                         f"(has {passes} of {len(cans)})")
+    # count consecutive passes after the last miss: a miss resets practice, it does not lock out
+    misses = [i for i, r in enumerate(cans) if not canary_passed(r)]
+    streak = cans[misses[-1] + 1:] if misses else cans
+    passes = len(streak)
+    if passes < MIN_CANARY_PASSES:
+        raise ValueError(f"needs {MIN_CANARY_PASSES} consecutive canary passes since suspension "
+                         f"(has {passes} since the last miss)")
     append_event(control_log, {"event": "resume", "reviewer_id": reviewer, "owner": owner.strip(),
                                "root_cause": root_cause.strip(), "canary_passes": passes})
 

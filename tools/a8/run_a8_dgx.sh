@@ -18,7 +18,7 @@ $PY -m unittest discover -s tests -t . 2>&1 | tail -3
 app() { $PY -m src.intake_app --reviewer r_demo --log "$LOG" "$@" >/dev/null 2>&1; echo "exit=$? :: $*"; }
 echo "== scenario: rubber-stamp reviewer"
 for c in 1487055 1502800 1451462; do app --case-id $c --backend replay --accept; done
-app --canary CAN-01 --accept                     # canary miss -> suspend (T1)
+app --canary CAN-01 --accept                     # canary miss -> suspend (T1), exit=5
 app --case-id 2217258 --backend replay --accept  # expect exit=4, manual intake for supervisor
 $PY -m src.reviewer_vigilance --audit-log "$LOG" --control-log "$CTL" --reviewer r_demo --resume-by r_demo --root-cause x; echo "self-resume exit=$?"
 $PY -m src.reviewer_vigilance --audit-log "$LOG" --control-log "$CTL" --reviewer r_demo --resume-by supervisor --root-cause "accepted without reading"; echo "resume-before-practice exit=$?"

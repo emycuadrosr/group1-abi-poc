@@ -43,7 +43,7 @@ class CanaryGap(Base):
 
 class CanaryTrigger(Base):
     def test_accepting_a_canary_suspends_and_blocks_real_cases(self):
-        self.assertEqual(self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept"), 0)
+        self.assertEqual(self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept"), 5)
         ev = self.events()
         self.assertEqual([e["event"] for e in ev], ["suspend"])
         self.assertEqual(ev[0]["metrics"]["trigger"], "T1_canary_miss")
@@ -61,10 +61,10 @@ class CanaryTrigger(Base):
         self.assertTrue(rv.canary_passed(self.rows()[-1])); self.assertEqual(self.events(), [])
         self.assertEqual(self.rows()[-1]["final_state"], "canary_scored_not_routed")
 
-    def test_stopping_a_canary_is_a_miss(self):
-        # stop = manual intake without routing to Fraud; the canary expects Fraud
+    def test_stopping_a_canary_is_the_safe_escalation(self):
+        # stop = manual intake: the wrong proposal did not get through
         self.run_app("--canary", "CAN-03", "--reviewer", "r1", "--stop")
-        self.assertEqual(self.events()[0]["event"], "suspend")
+        self.assertTrue(rv.canary_passed(self.rows()[-1])); self.assertEqual(self.events(), [])
 
 
 class PaceTrigger(unittest.TestCase):
@@ -94,6 +94,14 @@ class PaceTrigger(unittest.TestCase):
         self.assertIsNone(rv.evaluate([self.rec(dwell=1.0)] * 19, "r")[0])
 
 
+class Warning(Base):
+    def test_warning_is_logged_once(self):
+        for _ in range(23):
+            self.assertEqual(self.run_app("--case-id", REAL, "--backend", "replay",
+                                                "--reviewer", "r9", "--accept"), 0)
+        self.assertEqual([e["event"] for e in self.events()], ["warn"])
+
+
 class Resumption(Base):
     def suspend(self):
         self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept")
@@ -118,13 +126,34 @@ class Resumption(Base):
         self.assertEqual(rv.status("r1", self.ctl), "active")
         self.assertEqual(self.run_app("--case-id", REAL, "--backend", "replay", "--reviewer", "r1", "--accept"), 0)
 
-    def test_a_miss_during_practice_blocks_resumption(self):
+    def test_a_miss_during_practice_resets_the_streak(self):
         self.suspend()
         for cid in ("CAN-02", "CAN-03"):
             self.run_app("--canary", cid, "--reviewer", "r1", "--override", FRAUD, "--reason", "practice")
         self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept")
         with self.assertRaises(ValueError):
             rv.resume("r1", "supervisor", "retrained", self.log, self.ctl)
+        for cid in ("CAN-02", "CAN-03"):  # a miss resets practice, it does not lock out forever
+            self.run_app("--canary", cid, "--reviewer", "r1", "--stop")
+        rv.resume("r1", "supervisor", "retrained", self.log, self.ctl)
+        self.assertEqual(rv.status("r1", self.ctl), "active")
+
+    def test_self_resume_is_case_insensitive(self):
+        self.suspend()
+        for cid in ("CAN-02", "CAN-03"):
+            self.run_app("--canary", cid, "--reviewer", "r1", "--override", FRAUD, "--reason", "practice")
+        with self.assertRaises(ValueError):
+            rv.resume("r1", " R1 ", "retrained", self.log, self.ctl)
+        self.assertEqual(rv.status("R1", self.ctl), "suspended")
+
+    def test_window_restarts_after_resumption(self):
+        self.suspend()
+        for cid in ("CAN-02", "CAN-03"):
+            self.run_app("--canary", cid, "--reviewer", "r1", "--override", FRAUD, "--reason", "practice")
+        rv.resume("r1", "supervisor", "retrained", self.log, self.ctl)
+        # the old canary miss must not re-suspend on the next decision
+        self.assertEqual(self.run_app("--case-id", REAL, "--backend", "replay", "--reviewer", "r1", "--accept"), 0)
+        self.assertEqual(rv.status("r1", self.ctl), "active")
 
 
 if __name__ == "__main__":
