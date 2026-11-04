@@ -21,7 +21,8 @@ def write_audit(path, record):
             or not isinstance(record.get("reviewer_id"), str)
             or not record["reviewer_id"].strip()
             or not record.get("case_id")
-            or record.get("human_action") not in {"accept", "override", "stop"}
+            # TW8 integration: Emy's A8 vigilance control records a blocked case (suspended reviewer)
+            or record.get("human_action") not in {"accept", "override", "stop", "blocked_reviewer_suspended"}
             or record.get("executed") is not False):
         raise AuditBlocked("missing decision context or prohibited execution")
     event = dict(record, audit_control_version=VERSION)
