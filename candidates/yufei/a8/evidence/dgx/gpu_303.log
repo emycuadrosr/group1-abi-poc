@@ -1,0 +1,50 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 16921.43it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+{
+  "utc_start": "2026-11-04T12:18:26.135453+00:00",
+  "host": "spark-4694",
+  "python": "3.12.3",
+  "architecture": "aarch64",
+  "job_id": "303",
+  "source_sha256": {
+    "src/intake_app.py": "68e5ea0a4fa332faf573df8db97b733a27344943d02644b883f14fd867b9e114",
+    "candidates/yufei/a8/durable_audit.py": "3794505ed049ab42e1fbfef86b4e717fa64aa699d550f2ec0673eb206fc53e9d",
+    "candidates/yufei/a8/test_durable_audit.py": "7d109119f3dcb67b7b04455f382228834f324b062c1054f113cfd01479eca38c"
+  },
+  "synthetic_only": true,
+  "physical_power_loss_tested": false,
+  "unit_tests": {
+    "run": 14,
+    "failures": 0,
+    "errors": 0,
+    "success": true
+  },
+  "fresh_model": {
+    "returncode": 0,
+    "model": "local:/mnt/nas/models/approved/llama-3.1-8b-instruct:NVIDIA GB10",
+    "prompt": "prompted-v1",
+    "parse_status": "ok",
+    "strict_status": "pending_human_confirmation",
+    "policy": "review_all",
+    "state": "recorded_for_employee_queue",
+    "raw_sha256": "ccabf94e7496a813bafc7028d59f796f71b75ab96e4ba9a9c9a623d135da2d07"
+  },
+  "faults": [
+    {
+      "kind": "file_sync",
+      "returncode": 3,
+      "completion_reported": false,
+      "input": "same unchanged fresh model reply",
+      "injected": true
+    },
+    {
+      "kind": "directory_sync",
+      "returncode": 3,
+      "completion_reported": false,
+      "input": "same unchanged fresh model reply",
+      "injected": true
+    }
+  ],
+  "success": true,
+  "utc_end": "2026-11-04T12:20:17.267482+00:00"
+}

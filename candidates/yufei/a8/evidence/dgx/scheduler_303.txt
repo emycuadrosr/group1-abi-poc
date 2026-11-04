@@ -1,0 +1,31 @@
+JobId=303 JobName=run_gpu.sh
+   UserId=yc8575(20001) GroupId=students(19000) MCS_label=N/A
+   Priority=1 Nice=0 Account=(null) QOS=(null)
+   JobState=COMPLETED Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:01:53 TimeLimit=00:15:00 TimeMin=N/A
+   SubmitTime=2026-11-04T12:18:24 EligibleTime=2026-11-04T12:18:24
+   AccrueTime=2026-11-04T12:18:24
+   StartTime=2026-11-04T12:18:25 EndTime=2026-11-04T12:20:18 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-04T12:18:25 Scheduler=Main
+   Partition=ai-lab AllocNode:Sid=pcc-dgx-s2:1197315
+   ReqNodeList=spark-4694 ExcNodeList=(null)
+   NodeList=spark-4694
+   BatchHost=spark-4694
+   NumNodes=1 NumCPUs=2 NumTasks=1 CPUs/Task=2 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=2,mem=40G,node=1,billing=2
+   AllocTRES=cpu=2,mem=40G,node=1,billing=2
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=2 MinMemoryNode=40G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)
+   Command=/mnt/nas/students/yc8575/assignment8/run_gpu.sh
+   WorkDir=/mnt/nas/students/yc8575/assignment8/candidate
+   StdErr=/mnt/nas/students/yc8575/assignment8/gpu_303.log
+   StdIn=/dev/null
+   StdOut=/mnt/nas/students/yc8575/assignment8/gpu_303.log
+   Power=
+   TresPerNode=gres/gpu:gb10:1
+   TresPerTask=cpu:2
+   
+

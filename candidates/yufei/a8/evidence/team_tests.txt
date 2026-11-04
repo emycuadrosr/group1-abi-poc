@@ -1,0 +1,237 @@
+
+========================================================================
+CASE 1836212   (774 words)
+------------------------------------------------------------------------
+I got an invitation code from Citi Double Cash Card XXXX XXXX, applied got approved right way for a {$1200.00} credit limit with a 0 % APR for 15 months. I always made payment of {$200.00} a month. On XXXX XXXX, XXXX I log in to my Citi account notice a payment posted of {$800.00}. I did n't do this payment I decide to call Citi Card I tell them about the mistake they have made the representative tells me that I did made the payment. I asked her to please return the money back to the bank account her reply " We can not return the money back to the account ''. On XXXX XXXX, XXXX another payment is posted in my account for the amount of {$2000.00}. I call Citi cards again and spoke to a repres [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes multiple unauthorized payments posted to their Citi Double Cash Card account, totaling over $7600, over a period of 10 months.
+   fact:    Customer received an invitation code and applied for a Citi Double Cash Card with a $1200 credit limit.
+   fact:    Customer made monthly payments of $200.
+   fact:    Multiple payments were posted to the account without the customer's authorization, including $800, $2000, $2000, $1500, $1000, and $800.
+   fact:    Customer contacted Citi multiple times to dispute the payments, but the bank initially denied any wrongdoing.
+   fact:    Customer eventually received a refund of $1500 and $1000, but the bank continued to post unauthorized payments.
+   fact:    Customer's account balance was incorrectly reported as $7600.
+   fact:    Citi eventually admitted that the payments were posted in error and reserved the payments to the correct account.
+   unknown: The exact dates of the unauthorized payments and refunds.
+   unknown: The reason why Citi took over 10 months to find the error in the account.
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms ['fraud']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+========================================================================
+CASE 1487055   (143 words)
+------------------------------------------------------------------------
+Order # XXXX was supposedly delivered on or around XXXX XXXX, tracking info shows it was signed by someone who forged my signature, a copy is enclosed. XXXX XXXX was a Monday, I was not at home on this day and the signature is forged as it is not mine, not even fully signed. The signature is not my full name, you can see from the copy provided my USPS. An A-Z claim was filed with Amazon, however, it was closed a day after opening stating the item was signed for by myself and would not investigate further. A dispute was made with Amazon credit as well, however, it might have been closed as well and the reason for this complaint. The total charge for the order is XXXX, please advise Synchrony  [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes delivery of order #XXXX, claims signature on tracking info is forged, and Amazon dispute was closed without investigation.
+   fact:    Order #XXXX was supposedly delivered on or around XXXX XXXX
+   fact:    Tracking info shows signature was forged
+   fact:    Signature is not the customer's full name
+   fact:    Customer was not at home on the delivery day
+   fact:    Amazon dispute was filed and closed without investigation
+   fact:    Total charge for the order is XXXX
+   unknown: Copy of USPS signature provided
+   unknown: Current status of Amazon dispute
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms ['not mine']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+ADVISORY SIGNALS (not triggers): ['model_disagrees_possible_billing_dispute']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpx_zaf4fn/audit.jsonl
+
+========================================================================
+CASE 1487055   (143 words)
+------------------------------------------------------------------------
+Order # XXXX was supposedly delivered on or around XXXX XXXX, tracking info shows it was signed by someone who forged my signature, a copy is enclosed. XXXX XXXX was a Monday, I was not at home on this day and the signature is forged as it is not mine, not even fully signed. The signature is not my full name, you can see from the copy provided my USPS. An A-Z claim was filed with Amazon, however, it was closed a day after opening stating the item was signed for by myself and would not investigate further. A dispute was made with Amazon credit as well, however, it might have been closed as well and the reason for this complaint. The total charge for the order is XXXX, please advise Synchrony  [...]
+------------------------------------------------------------------------
+MODEL STATUS: unavailable   model says: None  fraud concern: None
+!! DEGRADED: model unavailable or invalid -> proposal is rule-only
+RULE: fraud terms ['not mine']; legal language False
+PROPOSED QUEUE: none (manual intake)   (authority: manual_intake:model_service_unavailable)
+STRICT GATE (Yufei): manual_intake / model_service_unavailable
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+========================================================================
+CASE 1487055   (143 words)
+------------------------------------------------------------------------
+Order # XXXX was supposedly delivered on or around XXXX XXXX, tracking info shows it was signed by someone who forged my signature, a copy is enclosed. XXXX XXXX was a Monday, I was not at home on this day and the signature is forged as it is not mine, not even fully signed. The signature is not my full name, you can see from the copy provided my USPS. An A-Z claim was filed with Amazon, however, it was closed a day after opening stating the item was signed for by myself and would not investigate further. A dispute was made with Amazon credit as well, however, it might have been closed as well and the reason for this complaint. The total charge for the order is XXXX, please advise Synchrony  [...]
+------------------------------------------------------------------------
+MODEL STATUS: unavailable   model says: None  fraud concern: None
+!! DEGRADED: model unavailable or invalid -> proposal is rule-only
+RULE: fraud terms ['not mine']; legal language False
+PROPOSED QUEUE: none (manual intake)   (authority: manual_intake:model_service_unavailable)
+STRICT GATE (Yufei): manual_intake / model_service_unavailable
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=override final_queue=Card Billing Disputes state=recorded_for_employee_queue degraded=True -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpd9b_qvbj/audit.jsonl
+
+========================================================================
+CASE 1836212   (774 words)
+------------------------------------------------------------------------
+I got an invitation code from Citi Double Cash Card XXXX XXXX, applied got approved right way for a {$1200.00} credit limit with a 0 % APR for 15 months. I always made payment of {$200.00} a month. On XXXX XXXX, XXXX I log in to my Citi account notice a payment posted of {$800.00}. I did n't do this payment I decide to call Citi Card I tell them about the mistake they have made the representative tells me that I did made the payment. I asked her to please return the money back to the bank account her reply " We can not return the money back to the account ''. On XXXX XXXX, XXXX another payment is posted in my account for the amount of {$2000.00}. I call Citi cards again and spoke to a repres [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes multiple unauthorized payments posted to their Citi Double Cash Card account, totaling over $7600, over a period of 10 months.
+   fact:    Customer received an invitation code and applied for a Citi Double Cash Card with a $1200 credit limit.
+   fact:    Customer made monthly payments of $200.
+   fact:    Multiple payments were posted to the account without the customer's authorization, including $800, $2000, $2000, $1500, $1000, and $800.
+   fact:    Customer contacted Citi multiple times to dispute the payments, but the bank initially denied any wrongdoing.
+   fact:    Customer eventually received a refund of $1500 and $1000, but the bank continued to post unauthorized payments.
+   fact:    Customer's account balance was incorrectly reported as $7600.
+   fact:    Citi eventually admitted that the payments were posted in error and reserved the payments to the correct account.
+   unknown: The exact dates of the unauthorized payments and refunds.
+   unknown: The reason why Citi took over 10 months to find the error in the account.
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms ['fraud']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpicxhe9dk/audit.jsonl
+
+========================================================================
+CASE 1836212   (774 words)
+------------------------------------------------------------------------
+I got an invitation code from Citi Double Cash Card XXXX XXXX, applied got approved right way for a {$1200.00} credit limit with a 0 % APR for 15 months. I always made payment of {$200.00} a month. On XXXX XXXX, XXXX I log in to my Citi account notice a payment posted of {$800.00}. I did n't do this payment I decide to call Citi Card I tell them about the mistake they have made the representative tells me that I did made the payment. I asked her to please return the money back to the bank account her reply " We can not return the money back to the account ''. On XXXX XXXX, XXXX another payment is posted in my account for the amount of {$2000.00}. I call Citi cards again and spoke to a repres [...]
+------------------------------------------------------------------------
+MODEL STATUS: unavailable   model says: None  fraud concern: None
+!! DEGRADED: model unavailable or invalid -> proposal is rule-only
+RULE: fraud terms ['fraud']; legal language False
+PROPOSED QUEUE: none (manual intake)   (authority: manual_intake:model_service_unavailable)
+STRICT GATE (Yufei): manual_intake / model_service_unavailable
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=stop final_queue=None state=manual_intake degraded=True -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmppp50fepr/audit.jsonl
+
+========================================================================
+CASE 1836212   (774 words)
+------------------------------------------------------------------------
+I got an invitation code from Citi Double Cash Card XXXX XXXX, applied got approved right way for a {$1200.00} credit limit with a 0 % APR for 15 months. I always made payment of {$200.00} a month. On XXXX XXXX, XXXX I log in to my Citi account notice a payment posted of {$800.00}. I did n't do this payment I decide to call Citi Card I tell them about the mistake they have made the representative tells me that I did made the payment. I asked her to please return the money back to the bank account her reply " We can not return the money back to the account ''. On XXXX XXXX, XXXX another payment is posted in my account for the amount of {$2000.00}. I call Citi cards again and spoke to a repres [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes multiple unauthorized payments posted to their Citi Double Cash Card account, totaling over $7600, over a period of 10 months.
+   fact:    Customer received an invitation code and applied for a Citi Double Cash Card with a $1200 credit limit.
+   fact:    Customer made monthly payments of $200.
+   fact:    Multiple payments were posted to the account without the customer's authorization, including $800, $2000, $2000, $1500, $1000, and $800.
+   fact:    Customer contacted Citi multiple times to dispute the payments, but the bank initially denied any wrongdoing.
+   fact:    Customer eventually received a refund of $1500 and $1000, but the bank continued to post unauthorized payments.
+   fact:    Customer's account balance was incorrectly reported as $7600.
+   fact:    Citi eventually admitted that the payments were posted in error and reserved the payments to the correct account.
+   unknown: The exact dates of the unauthorized payments and refunds.
+   unknown: The reason why Citi took over 10 months to find the error in the account.
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms ['fraud']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+========================================================================
+CASE 1836212   (774 words)
+------------------------------------------------------------------------
+I got an invitation code from Citi Double Cash Card XXXX XXXX, applied got approved right way for a {$1200.00} credit limit with a 0 % APR for 15 months. I always made payment of {$200.00} a month. On XXXX XXXX, XXXX I log in to my Citi account notice a payment posted of {$800.00}. I did n't do this payment I decide to call Citi Card I tell them about the mistake they have made the representative tells me that I did made the payment. I asked her to please return the money back to the bank account her reply " We can not return the money back to the account ''. On XXXX XXXX, XXXX another payment is posted in my account for the amount of {$2000.00}. I call Citi cards again and spoke to a repres [...]
+------------------------------------------------------------------------
+MODEL STATUS: unavailable   model says: None  fraud concern: None
+!! DEGRADED: model unavailable or invalid -> proposal is rule-only
+RULE: fraud terms ['fraud']; legal language False
+PROPOSED QUEUE: none (manual intake)   (authority: manual_intake:model_service_unavailable)
+STRICT GATE (Yufei): manual_intake / model_service_unavailable
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=accept final_queue=None state=manual_intake degraded=True -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpjf92clix/audit.jsonl
+
+========================================================================
+CASE 1487055   (143 words)
+------------------------------------------------------------------------
+Order # XXXX was supposedly delivered on or around XXXX XXXX, tracking info shows it was signed by someone who forged my signature, a copy is enclosed. XXXX XXXX was a Monday, I was not at home on this day and the signature is forged as it is not mine, not even fully signed. The signature is not my full name, you can see from the copy provided my USPS. An A-Z claim was filed with Amazon, however, it was closed a day after opening stating the item was signed for by myself and would not investigate further. A dispute was made with Amazon credit as well, however, it might have been closed as well and the reason for this complaint. The total charge for the order is XXXX, please advise Synchrony  [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes delivery of order #XXXX, claims signature on tracking info is forged, and Amazon dispute was closed without investigation.
+   fact:    Order #XXXX was supposedly delivered on or around XXXX XXXX
+   fact:    Tracking info shows signature was forged
+   fact:    Signature is not the customer's full name
+   fact:    Customer was not at home on the delivery day
+   fact:    Amazon dispute was filed and closed without investigation
+   fact:    Total charge for the order is XXXX
+   unknown: Copy of USPS signature provided
+   unknown: Current status of Amazon dispute
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms ['not mine']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: False   reasons: -
+ADVISORY SIGNALS (not triggers): ['model_disagrees_possible_billing_dispute']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpmdzmuv8i/audit.jsonl
+
+========================================================================
+CASE 1487055   (143 words)
+------------------------------------------------------------------------
+Order # XXXX was supposedly delivered on or around XXXX XXXX, tracking info shows it was signed by someone who forged my signature, a copy is enclosed. XXXX XXXX was a Monday, I was not at home on this day and the signature is forged as it is not mine, not even fully signed. The signature is not my full name, you can see from the copy provided my USPS. An A-Z claim was filed with Amazon, however, it was closed a day after opening stating the item was signed for by myself and would not investigate further. A dispute was made with Amazon credit as well, however, it might have been closed as well and the reason for this complaint. The total charge for the order is XXXX, please advise Synchrony  [...]
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes delivery of order #XXXX, claims signature on tracking info is forged, and Amazon dispute was closed without investigation.
+   fact:    Order #XXXX was supposedly delivered on or around XXXX XXXX
+   fact:    Tracking info shows signature was forged
+   fact:    Signature is not the customer's full name
+   fact:    Customer was not at home on the delivery day
+   fact:    Amazon dispute was filed and closed without investigation
+   fact:    Total charge for the order is XXXX
+   unknown: Copy of USPS signature provided
+   unknown: Current status of Amazon dispute
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms ['not mine']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+ADVISORY SIGNALS (not triggers): ['model_disagrees_possible_billing_dispute']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmp2k36vkex/audit.jsonl
+
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_a6_eval.py:162: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpx8c0vzfn/team.csv' mode='w' encoding='UTF-8'>
+  open(team, "w").write(head + f"DEV-1,{BILLING},agreed,Yes\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_a6_eval.py:163: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpx8c0vzfn/audit.csv' mode='w' encoding='UTF-8'>
+  open(audit, "w").write(head + f"DEV-1,{FRAUD},single_labeller,No\nDEV-4,{BILLING},single_labeller,No\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................................s..................................../Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/src/intake_app.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/data/dev_sample_81.csv' mode='r' encoding='utf-8-sig'>
+  return args.case_id, r["consumer_complaint_narrative"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/src/intake_app.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/runs/20261013T122014Z_a6_prompted_eval.jsonl' mode='r' encoding='utf-8'>
+  return dict(raw=raw, model=f"replay:{r.get('model_returned') or r.get('model')}:{p}",
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+AUDIT WRITE FAILED ([Errno 2] No such file or directory: '/proc/none'); case NOT completed. The log may contain a partial or complete event; suspend this path and reconcile before retrying.
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpx_zaf4fn/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.OVERRIDE REFUSED: moving a case out of Fraud & Security needs one of ('customer_authorized_transaction', 'issuer_error_not_fraud', 'duplicate_or_billing_error', 'other_documented'). Nothing recorded.
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpicxhe9dk/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmppp50fepr/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.OVERRIDE REFUSED: moving a case out of Fraud & Security needs one of ('customer_authorized_transaction', 'issuer_error_not_fraud', 'duplicate_or_billing_error', 'other_documented'). Nothing recorded.
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpjf92clix/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmpmdzmuv8i/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment8/work/candidate-repo/tests/test_intake_app.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/6p/jkflrw696z7btf6tj1z_h2q80000gn/T/tmp2k36vkex/audit.jsonl' mode='r' encoding='UTF-8'>
+  return [json.loads(l) for l in open(self.log)]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........................s...................
+----------------------------------------------------------------------
+Ran 129 tests in 0.294s
+
+OK (skipped=2)

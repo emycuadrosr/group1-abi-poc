@@ -199,12 +199,8 @@ def _human_step(d, args):
 
 # ------------------------------------------------------------------ audit log
 def write_audit(path, record):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    line = json.dumps(record, ensure_ascii=False)
-    with open(path, "a", encoding="utf-8") as fh:
-        fh.write(line + "\n")
-        fh.flush()
+    from candidates.yufei.a8.durable_audit import write_audit as durable_write
+    durable_write(path, record)
 
 
 def main(argv=None):
@@ -300,7 +296,7 @@ def main(argv=None):
     try:
         write_audit(args.log, record)
     except OSError as exc:
-        print(f"AUDIT WRITE FAILED ({exc}); case NOT completed. Nothing was recorded.", file=sys.stderr)
+        print(f"AUDIT WRITE FAILED ({exc}); case NOT completed. The log may contain a partial or complete event; suspend this path and reconcile before retrying.", file=sys.stderr)
         return 3
     # a canary must look like any other case on screen; the truth is only in the audit log
     shown_state = "recorded_for_employee_queue" if args.canary and record["final_queue"] else (
