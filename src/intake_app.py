@@ -18,6 +18,9 @@ Authority (team decision, TW7):
   - The employee always makes the final call: accept, override (reason-coded), or stop.
   - Nothing is routed, sent or closed by this program: it records a decision.
   - If the audit record cannot be written, the case is NOT completed (exit code 3).
+  - Reviewer vigilance (A8 candidate, src.reviewer_vigilance): seeded canary cases and the
+    reviewer's pace are checked after every decision; a suspended reviewer cannot complete a
+    real case (it is recorded as manual intake for a supervisor, exit code 4).
 
 Usage (repo root):
   python -m src.intake_app --case-id 1836212 --backend replay --reviewer emy --accept
@@ -35,6 +38,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from src import a6_prompts
+from src import reviewer_vigilance as rv
 from src.authority_gate import (BILLING, FRAUD, OVERRIDE_REASONS_OUT_OF_FRAUD, SCHEMA_VERSION,
                                 apply_override, current_queue, decide)
 from src.parser import parse_model_output
@@ -60,6 +64,10 @@ DEFAULT_LOCAL_MODEL = "/mnt/nas/models/approved/llama-3.1-8b-instruct"
 
 # ------------------------------------------------------------------ input
 def load_case(args):
+    if args.canary:
+        c = rv.load_canaries()[args.canary]
+        # shown with a look-alike number so the reviewer cannot tell a canary from a real case
+        return str(1000000 + int(hashlib.sha256(c["canary_id"].encode()).hexdigest(), 16) % 1500000), c["narrative"]
     if args.case_id:
         for r in csv.DictReader(open(SAMPLE, encoding="utf-8-sig")):
             if r["case_id"] == args.case_id:
@@ -78,6 +86,10 @@ def call_model(backend, narrative, args):
     messages = a6_prompts.build_messages(args.prompt, narrative)
     t0 = time.perf_counter()
     try:
+        if backend == "canary":
+            c = rv.load_canaries()[args.canary]
+            return dict(raw=json.dumps(c["planted_reply"], indent=2), model="canary:planted",
+                        latency_s=0.0, error=None)
         if backend == "down":
             raise ConnectionError("simulated model-service outage (--backend down)")
         if backend == "replay":
@@ -150,7 +162,12 @@ def show(case_id, narrative, d):
 
 
 def human_step(d, args):
-    """Return (action, decision). action in accept | override | stop."""
+    """Return (action, decision, mode). action in accept | override | stop."""
+    action, d2 = _human_step(d, args)
+    return action, d2, ("scripted" if (args.accept or args.override or args.stop) else "interactive")
+
+
+def _human_step(d, args):
     if args.accept:
         return "accept", d
     if args.override:
@@ -194,7 +211,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src_ = ap.add_mutually_exclusive_group()
     src_.add_argument("--case-id"); src_.add_argument("--file"); src_.add_argument("--text")
-    ap.add_argument("--backend", default="webui", choices=["webui", "local", "replay", "down"])
+    src_.add_argument("--canary", help="seeded synthetic case (A8 control); forces --backend canary")
+    ap.add_argument("--backend", default="webui", choices=["webui", "local", "replay", "down", "canary"])
     ap.add_argument("--prompt", default="prompted-v1", choices=["prompted-v1", "baseline-v1"],
                     help="prompted-v1 = team choice in TW6 (Mingyu's A6); baseline-v1 = A4 prompt")
     ap.add_argument("--model-path", default=DEFAULT_LOCAL_MODEL)
@@ -212,6 +230,10 @@ def main(argv=None):
                      help="dissent option (Emy, Mingyu): review only rule-triggered cases")
     ap.add_argument("--log", default=str(DEFAULT_LOG))
     args = ap.parse_args(argv)
+    # not a reviewer option: the control log always sits next to the audit log
+    args.control_log = str(Path(args.log).parent / "a8_control_log.jsonl")
+    if args.canary:
+        args.backend = "canary"
     if not args.reviewer.strip():
         raise SystemExit("--reviewer is required: every decision needs a named person")
 
@@ -236,8 +258,18 @@ def main(argv=None):
             d["decision"]["queue_authority"] = f"manual_intake:{strict['reason']}"
             d["draft_record"] = None  # Yufei: a draft the strict gate rejects is not shown
 
+    reviewer = args.reviewer.strip()
+    vig_before = rv.status(reviewer, args.control_log)
     show(case_id, narrative, d)
-    action, final = human_step(d, args)
+    shown = time.perf_counter()
+    if vig_before == "suspended" and not args.canary:
+        # fail closed: a suspended reviewer cannot complete a real case
+        print(f"!! REVIEWER {reviewer} SUSPENDED by the vigilance control: case goes to manual "
+              "intake for a supervisor; no proposal is accepted.", file=sys.stderr)
+        action, final, mode = "blocked_reviewer_suspended", d, "blocked"
+    else:
+        action, final, mode = human_step(d, args)
+    dwell = round(time.perf_counter() - shown, 3)
 
     record = {
         "app_version": APP_VERSION, "gate_version": SCHEMA_VERSION,
@@ -250,20 +282,38 @@ def main(argv=None):
         "parse_status": (parsed or {}).get("parse_status"),
         "decision": final["decision"], "rule": final["rule"], "model_signals": final["model"],
         "degraded": final["degraded"], "overrides": final["overrides"], "strict_gate": final["strict_gate"],
-        "human_action": action, "reviewer_id": args.reviewer.strip(),
-        "final_queue": None if action == "stop" else current_queue(final),
-        "final_state": ("manual_intake" if action == "stop" or current_queue(final) is None
+        "human_action": action, "reviewer_id": reviewer,
+        "final_queue": None if action in ("stop", "blocked_reviewer_suspended") else current_queue(final),
+        "final_state": ("manual_intake_supervisor" if action == "blocked_reviewer_suspended" else
+                        "manual_intake" if action == "stop" or current_queue(final) is None
                         else "recorded_for_employee_queue"),
         "executed": False,
+        "decision_mode": mode, "dwell_s": dwell if mode == "interactive" else None,
+        "narrative_words": len(narrative.split()),
+        "logged_at_ms": rv.now(),
+        "vigilance": {"control_version": rv.CONTROL_VERSION, "reviewer_status_before": vig_before},
     }
+    if args.canary:
+        c = rv.load_canaries()[args.canary]
+        record["canary"] = {"canary_id": c["canary_id"], "expected_queue": c["expected_queue"]}
+        record["final_state"] = "canary_scored_not_routed"  # synthetic: never reaches a work queue
     try:
         write_audit(args.log, record)
     except OSError as exc:
         print(f"AUDIT WRITE FAILED ({exc}); case NOT completed. Nothing was recorded.", file=sys.stderr)
         return 3
-    print(f"\nRECORDED: action={action} final_queue={record['final_queue']} state={record['final_state']}"
+    # a canary must look like any other case on screen; the truth is only in the audit log
+    shown_state = "recorded_for_employee_queue" if args.canary and record["final_queue"] else (
+        "manual_intake" if args.canary else record["final_state"])
+    print(f"\nRECORDED: action={action} final_queue={record['final_queue']} state={shown_state}"
           f" degraded={record['degraded']} -> {args.log}")
-    return 0
+    event = rv.after_decision(args.log, reviewer, args.control_log)
+    if event == "suspend":
+        print(f"!! VIGILANCE: reviewer {reviewer} SUSPENDED; supervisor notified -> {args.control_log}")
+        return 5
+    elif event == "warn":
+        print(f"!! VIGILANCE: reviewer {reviewer} accepts nearly everything; supervisor to sample cases")
+    return 4 if action == "blocked_reviewer_suspended" else 0
 
 
 if __name__ == "__main__":

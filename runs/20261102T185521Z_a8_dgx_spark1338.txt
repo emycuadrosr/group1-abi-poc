@@ -1,0 +1,51 @@
+A8 reviewer-vigilance control: DGX run, transcribed from Emy's JupyterHub terminal (2 Nov 2026).
+Bundle a8_overlay_3b6d621.zip sha256 cd14d20e2e972fafa953b2292df281bd973cd2a0dc1433ed9cc35bae8568aa81
+(overlay of files changed since a49c8ff onto ~/abi8000/tw7), A8_COMMIT=3b6d621afe07f25447818d428d5d9e43b4f3cff4.
+
+host=spark-1338 user=eec9753 utc=2026-11-02T18:55:21Z python=Python 3.12.3 (/opt/sps-ai-lab/venv-train)
+CPU only; the control is downstream of the model (saved DGX prompted-v1 replies, planted canary replies).
+
+Decision-path tests (separate command, stderr only):
+  python -m unittest tests.test_authority_gate tests.test_parser tests.test_intake_app tests.test_reviewer_vigilance
+  Ran 51 tests in 0.080s
+  OK
+
+Scenario (tools/a8/run_a8_dgx.sh):
+exit=0 :: --case-id 1487055 --backend replay --accept
+exit=0 :: --case-id 1502800 --backend replay --accept
+exit=0 :: --case-id 1451462 --backend replay --accept
+exit=5 :: --canary CAN-01 --accept
+exit=4 :: --case-id 2217258 --backend replay --accept
+RESUME REFUSED: resumption needs a named control owner who is not the suspended reviewer
+self-resume exit=2
+RESUME REFUSED: needs 2 consecutive canary passes since suspension (has 0 since the last miss)
+resume-before-practice exit=2
+exit=0 :: --canary CAN-02 --override Card Fraud & Security --reason practice
+exit=0 :: --canary CAN-03 --override Card Fraud & Security --reason practice
+RESUMED: r_demo by supervisor
+resume exit=0
+exit=0 :: --case-id 2217258 --backend replay --accept
+
+Audit log (case, action, final_state, status_before):
+1487055 accept recorded_for_employee_queue active
+1502800 accept recorded_for_employee_queue active
+1451462 accept recorded_for_employee_queue active
+1893839 accept canary_scored_not_routed active CANARY CAN-01
+2217258 blocked_reviewer_suspended manual_intake_supervisor suspended
+2385762 override canary_scored_not_routed suspended CANARY CAN-02
+1089858 override canary_scored_not_routed suspended CANARY CAN-03
+2217258 accept recorded_for_employee_queue active
+
+Control log:
+{"event": "suspend", "reviewer_id": "r_demo", "metrics": {"trigger": "T1_canary_miss", "canary_id": "CAN-01"}, "notify": "card-complaint operations supervisor", "control_version": "reviewer-vigilance-v1", "at": "2026-11-02T18:55:22.917+00:00"}
+{"event": "resume", "reviewer_id": "r_demo", "owner": "supervisor", "root_cause": "accepted without reading", "canary_passes": 2, "control_version": "reviewer-vigilance-v1", "at": "2026-11-02T18:55:23.104+00:00"}
+
+sha256 on DGX (all match git show 3b6d621:<file>):
+1a1705e522510b2dd7a9ded23cff5ac80028773d780c1a9430a32f32bc230403  src/reviewer_vigilance.py
+8e6450aeabc0df947d35603ad6e25a0ed689ad0d6a6c7368ceb85cdf0a139e74  src/intake_app.py
+099da664bc6eac21f67fde4d337c8422edbd94e3983129d522d51f156d85a407  data/a8_canary_cases.jsonl
+a882a9bff2be3b121cd91f9d87fb31b316a03b10540c3abc1de81929c18abf02  tests/test_reviewer_vigilance.py
+
+Not tested on DGX: a live model call through the control (not needed: the control reads the decision,
+not the model), an interactive reviewer session (so T2 pace was not exercised on DGX), real canary seeding.
+Note: the script's in-line test summary was hidden by app stdout; the 51/51 above is from the separate command.
