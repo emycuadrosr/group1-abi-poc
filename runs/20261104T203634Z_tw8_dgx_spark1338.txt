@@ -1,0 +1,48 @@
+TW8 controlled prototype: DGX run, transcribed from Emy's JupyterHub terminal (4 Nov 2026, in class).
+Overlay tw8_overlay_92b0ff7.zip sha256 be886bb4353dbb8b571a96337434950f91fef156753d954128770127f5d3b91e
+applied onto ~/abi8000/tw7 (which already held the A8 overlay 3b6d621). A8_COMMIT=92b0ff7590431bd1be560461dc55c337b57a5702.
+host=spark-1338 user=eec9753 utc=2026-11-04T20:36:34Z python=Python 3.12.3 (/opt/sps-ai-lab/venv-train), CPU.
+
+Controls exercised together (team/tw8-controlled):
+  Emy A8   reviewer vigilance (canary + pace, fail-closed suspension, two-person resume)
+  Yufei A8 durable audit completion (fail closed if the audit event cannot be written whole)
+  plus TW7 fraud floor and Yufei's A7 strict gate already on the branch.
+
+Tests (separate command, stderr only), both OK:
+  tests.test_authority_gate tests.test_parser tests.test_intake_app tests.test_reviewer_vigilance  -> OK (51 locally)
+  candidates.yufei.a8.test_durable_audit                                                          -> OK (14 locally)
+
+Scenario (tools/a8/run_a8_dgx.sh):
+exit=0 :: --case-id 1487055 --backend replay --accept
+exit=0 :: --case-id 1502800 --backend replay --accept
+exit=0 :: --case-id 1451462 --backend replay --accept
+exit=5 :: --canary CAN-01 --accept
+exit=4 :: --case-id 2217258 --backend replay --accept
+self-resume exit=2
+resume-before-practice exit=2
+exit=0 :: --canary CAN-02 --override Card Fraud & Security --reason practice
+exit=0 :: --canary CAN-03 --override Card Fraud & Security --reason practice
+resume exit=0
+exit=0 :: --case-id 2217258 --backend replay --accept
+
+Audit log (written through Yufei's durable audit):
+1487055 accept recorded_for_employee_queue active
+1502800 accept recorded_for_employee_queue active
+1451462 accept recorded_for_employee_queue active
+1893839 accept canary_scored_not_routed active CANARY CAN-01
+2217258 blocked_reviewer_suspended manual_intake_supervisor suspended
+2385762 override canary_scored_not_routed suspended CANARY CAN-02
+1089858 override canary_scored_not_routed suspended CANARY CAN-03
+2217258 accept recorded_for_employee_queue active
+
+Integration finding: before 92b0ff7 the blocked case was refused by the durable-audit allow-list
+(exit 3, no record). On the DGX at 92b0ff7 it is recorded (exit 4). Two controls that each passed
+alone failed together; found by running them on one branch.
+
+sha256 on DGX (match 92b0ff7):
+bf56b42019d9e4cfe1b859823954ba69b851700e84042095d6aedf3f8fac3479  src/intake_app.py
+59d0e1573982c14c2beaa771ebd7c7791edfb02b2983b22240c0df86814ebde2  candidates/yufei/a8/durable_audit.py
+1a1705e522510b2dd7a9ded23cff5ac80028773d780c1a9430a32f32bc230403  src/reviewer_vigilance.py
+
+Not tested on DGX today: a live model call through the controls (scenario uses saved DGX replies),
+an interactive reviewer session, Mingyu's A8 (not in the repo).
