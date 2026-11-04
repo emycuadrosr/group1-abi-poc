@@ -1,0 +1,39 @@
+{
+  "dgx_source_hashes_match_local": true,
+  "dgx_job": "303",
+  "checks": {
+    "unit_tests": {
+      "run": 14,
+      "failures": 0,
+      "errors": 0,
+      "success": true
+    },
+    "fresh_model": {
+      "returncode": 0,
+      "model": "local:/mnt/nas/models/approved/llama-3.1-8b-instruct:NVIDIA GB10",
+      "prompt": "prompted-v1",
+      "parse_status": "ok",
+      "strict_status": "pending_human_confirmation",
+      "policy": "review_all",
+      "state": "recorded_for_employee_queue",
+      "raw_sha256": "ccabf94e7496a813bafc7028d59f796f71b75ab96e4ba9a9c9a623d135da2d07"
+    },
+    "faults": [
+      {
+        "kind": "file_sync",
+        "returncode": 3,
+        "completion_reported": false,
+        "input": "same unchanged fresh model reply",
+        "injected": true
+      },
+      {
+        "kind": "directory_sync",
+        "returncode": 3,
+        "completion_reported": false,
+        "input": "same unchanged fresh model reply",
+        "injected": true
+      }
+    ]
+  },
+  "physical_power_loss_tested": false
+}

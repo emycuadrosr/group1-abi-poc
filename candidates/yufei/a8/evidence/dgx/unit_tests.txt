@@ -1,0 +1,19 @@
+test_directory_sync_error_blocks_completion (test_durable_audit.DurableAuditTests.test_directory_sync_error_blocks_completion) ... ok
+test_disk_full_blocks_completion (test_durable_audit.DurableAuditTests.test_disk_full_blocks_completion) ... ok
+test_execution_true_blocks (test_durable_audit.DurableAuditTests.test_execution_true_blocks) ... ok
+test_existing_log_preserves_both_events (test_durable_audit.DurableAuditTests.test_existing_log_preserves_both_events) ... ok
+test_file_sync_error_blocks_completion (test_durable_audit.DurableAuditTests.test_file_sync_error_blocks_completion) ... ok
+test_integrated_success_keeps_human_authority (test_durable_audit.DurableAuditTests.test_integrated_success_keeps_human_authority) ... ok
+test_invalid_action_blocks (test_durable_audit.DurableAuditTests.test_invalid_action_blocks) ... ok
+test_missing_directory_blocks (test_durable_audit.DurableAuditTests.test_missing_directory_blocks) ... ok
+test_missing_reviewer_blocks (test_durable_audit.DurableAuditTests.test_missing_reviewer_blocks) ... ok
+test_nan_blocks_before_write (test_durable_audit.DurableAuditTests.test_nan_blocks_before_write) ... ok
+test_negative_control_old_writer_never_checks_sync (test_durable_audit.DurableAuditTests.test_negative_control_old_writer_never_checks_sync) ... ok
+test_partial_previous_line_blocks_append (test_durable_audit.DurableAuditTests.test_partial_previous_line_blocks_append) ... ok
+test_short_writes_are_completed (test_durable_audit.DurableAuditTests.test_short_writes_are_completed) ... ok
+test_success_syncs_file_and_directory (test_durable_audit.DurableAuditTests.test_success_syncs_file_and_directory) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.032s
+
+OK

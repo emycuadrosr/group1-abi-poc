@@ -1,0 +1,18 @@
+
+========================================================================
+CASE ad-hoc   (20 words)
+------------------------------------------------------------------------
+My card was stolen yesterday and I dispute three purchases that I did not authorize. Please help investigate these charges.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Card was stolen, disputing three unauthorized purchases.
+   fact:    card was stolen
+   fact:    three purchases were unauthorized
+   unknown: dates of the purchases
+   unknown: amounts of the purchases
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms ['stolen']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['thin_narrative']
+========================================================================
+AUDIT WRITE FAILED ([Errno 5] injected directory_sync failure); case NOT completed. The log may contain a partial or complete event; suspend this path and reconcile before retrying.
