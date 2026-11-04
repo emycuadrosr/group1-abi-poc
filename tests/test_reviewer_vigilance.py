@@ -158,3 +158,41 @@ class Resumption(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TW8AuditFixes(Base):
+    """Regressions for the four faults the independent TW8 audit reproduced."""
+
+    def test_fast_deescalation_by_override_counts_toward_pace(self):
+        out = {"from_queue": FRAUD, "to_queue": BILLING}
+        recs = [{"reviewer_id": "r", "human_action": "override", "overrides": [out], "decision_mode": "interactive",
+                 "dwell_s": 0.5, "narrative_words": 250} for _ in range(20)]
+        ev, m = rv.evaluate(recs, "r")
+        self.assertEqual(ev, "suspend"); self.assertEqual(m["trigger"], "T2_rubber_stamp_pace")
+
+    def test_full_complaint_is_on_screen(self):
+        c = rv.load_canaries()["CAN-01"]
+        out = io.StringIO()
+        with redirect_stdout(out), redirect_stderr(io.StringIO()):
+            main(["--case-id", REAL, "--backend", "replay", "--reviewer", "r1", "--stop", "--log", str(self.log)])
+        self.assertNotIn("[...]", out.getvalue())
+
+    def test_recertification_cannot_reuse_the_missed_canary(self):
+        self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept")
+        for _ in range(2):
+            self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--stop")
+        with self.assertRaises(ValueError):
+            rv.resume("r1", "supervisor", "retrained", self.log, self.ctl)
+
+    def test_lost_suspension_write_is_caught_on_next_decision(self):
+        orig = rv.append_event
+        def boom(*a, **k):
+            raise OSError("disk full")
+        rv.append_event = boom
+        try:
+            self.assertEqual(self.run_app("--canary", "CAN-01", "--reviewer", "r1", "--accept"), 6)
+        finally:
+            rv.append_event = orig
+        self.assertEqual(rv.status("r1", self.ctl), "active")  # the suspension was not written...
+        self.assertEqual(self.run_app("--case-id", REAL, "--backend", "replay", "--reviewer", "r1", "--accept"), 5)
+        self.assertEqual(rv.status("r1", self.ctl), "suspended")  # ...but the miss is caught again

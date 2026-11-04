@@ -141,7 +141,8 @@ def show(case_id, narrative, d):
     print("\n" + "=" * 72)
     print(f"CASE {case_id}   ({len(narrative.split())} words)")
     print("-" * 72)
-    print(narrative[:700] + (" [...]" if len(narrative) > 700 else ""))
+    # TW8 audit: the reviewer must see the whole complaint (58 of 81 dev narratives exceed 700 chars)
+    print(narrative)
     print("-" * 72)
     if rec:
         print("MODEL DRAFT (advisory):", rec.get("case_summary", ""))
@@ -303,7 +304,12 @@ def main(argv=None):
         "manual_intake" if args.canary else record["final_state"])
     print(f"\nRECORDED: action={action} final_queue={record['final_queue']} state={shown_state}"
           f" degraded={record['degraded']} -> {args.log}")
-    event = rv.after_decision(args.log, reviewer, args.control_log)
+    try:
+        event = rv.after_decision(args.log, reviewer, args.control_log)
+    except OSError as exc:  # TW8: a suspension that cannot be written must not be forgotten
+        print(f"!! VIGILANCE CONTROL LOG WRITE FAILED ({exc}); treat {reviewer} as suspended "
+              "and reconcile before the next case.", file=sys.stderr)
+        return 6
     if event == "suspend":
         print(f"!! VIGILANCE: reviewer {reviewer} SUSPENDED; supervisor notified -> {args.control_log}")
         return 5

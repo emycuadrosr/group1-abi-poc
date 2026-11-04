@@ -32,11 +32,13 @@ Standard library only; reads the TW7 audit log written by src.intake_app.
 """
 import argparse
 import json
+import os
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 
-CONTROL_VERSION = "reviewer-vigilance-v1"
+CONTROL_VERSION = "reviewer-vigilance-v2"
+FRAUD_QUEUE, BILLING_QUEUE = "Card Fraud & Security", "Card Billing Disputes"
 ROOT = Path(__file__).resolve().parent.parent
 CANARY_FILE = ROOT / "data" / "a8_canary_cases.jsonl"
 DEFAULT_CONTROL_LOG = ROOT / "runs" / "a8_control_log.jsonl"
@@ -93,13 +95,17 @@ def evaluate(audit_records, reviewer, since=""):
     Only decisions logged after `since` (the last resumption) count."""
     mine = [r for r in audit_records if _same(r.get("reviewer_id"), reviewer)
             and (not since or r.get("logged_at_ms", "") > since)]
-    if mine and mine[-1].get("canary") and not canary_passed(mine[-1]):
-        return "suspend", {"trigger": "T1_canary_miss", "canary_id": mine[-1]["canary"]["canary_id"]}
+    # T1 looks at every canary since the last resumption, not only the latest record, so a miss
+    # whose suspension could not be written is caught again on the next decision (TW8 audit).
+    missed = [r for r in mine if r.get("canary") and not canary_passed(r)]
+    if missed:
+        return "suspend", {"trigger": "T1_canary_miss", "canary_id": missed[-1]["canary"]["canary_id"]}
     real = [r for r in mine if not r.get("canary") and r.get("human_action") in ("accept", "override", "stop")]
     win = real[-WINDOW:]
     if len(win) < WINDOW:
         return None, {"n": len(win)}
-    rate = sum(r["human_action"] == "accept" for r in win) / len(win)
+    # TW8 audit: a de-escalation out of Fraud by override is as dangerous as an accept, so both count
+    rate = sum(r["human_action"] == "accept" or _deescalated(r) for r in win) / len(win)
     timed = [r for r in win if r.get("decision_mode") == "interactive" and r.get("dwell_s") is not None]
     m = {"n": len(win), "accept_rate": round(rate, 3), "n_timed": len(timed)}
     if rate < ACCEPT_RATE_MAX:
@@ -113,11 +119,19 @@ def evaluate(audit_records, reviewer, since=""):
     return "warn", dict(m, trigger="W1_high_acceptance_no_dwell_evidence")
 
 
+def _deescalated(record):
+    return any(o.get("from_queue") == FRAUD_QUEUE and o.get("to_queue") == BILLING_QUEUE
+               for o in (record.get("overrides") or []))
+
+
 def append_event(control_log, event):
+    """Durable append: flushed and fsynced; any failure raises so the caller fails closed."""
     p = Path(control_log)
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(dict(event, control_version=CONTROL_VERSION, at=now())) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
 
 
 def after_decision(audit_log, reviewer, control_log=DEFAULT_CONTROL_LOG):
@@ -151,10 +165,14 @@ def resume(reviewer, owner, root_cause, audit_log, control_log=DEFAULT_CONTROL_L
     # count consecutive passes after the last miss: a miss resets practice, it does not lock out
     misses = [i for i, r in enumerate(cans) if not canary_passed(r)]
     streak = cans[misses[-1] + 1:] if misses else cans
-    passes = len(streak)
+    # TW8 audit: recertify on DIFFERENT canaries, never the one that was missed, never one twice
+    missed_ids = {r["canary"]["canary_id"] for r in cans if not canary_passed(r)}
+    last = [e for e in _jsonl(control_log) if _same(e.get("reviewer_id"), reviewer) and e["event"] == "suspend"]
+    missed_ids.add(((last[-1].get("metrics") or {}).get("canary_id")) if last else None)
+    passes = len({r["canary"]["canary_id"] for r in streak} - missed_ids)
     if passes < MIN_CANARY_PASSES:
-        raise ValueError(f"needs {MIN_CANARY_PASSES} consecutive canary passes since suspension "
-                         f"(has {passes} since the last miss)")
+        raise ValueError(f"needs {MIN_CANARY_PASSES} passes on distinct canaries other than the one "
+                         f"missed, since suspension (has {passes})")
     append_event(control_log, {"event": "resume", "reviewer_id": reviewer, "owner": owner.strip(),
                                "root_cause": root_cause.strip(), "canary_passes": passes})
 

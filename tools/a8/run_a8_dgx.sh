@@ -26,6 +26,10 @@ app --canary CAN-02 --override "Card Fraud & Security" --reason practice
 app --canary CAN-03 --override "Card Fraud & Security" --reason practice
 $PY -m src.reviewer_vigilance --audit-log "$LOG" --control-log "$CTL" --reviewer r_demo --resume-by supervisor --root-cause "accepted without reading"; echo "resume exit=$?"
 app --case-id 2217258 --backend replay --accept  # expect exit=0
+echo "== TW8: de-escalation out of Fraud by override (Mingyu's canary case 2121887, evidence past char 700)"
+app2() { $PY -m src.intake_app --reviewer r_deesc --log "$LOG" "$@" >/dev/null 2>&1; echo "exit=$? :: $*"; }
+app2 --case-id 2121887 --backend replay --override "Card Billing Disputes" --reason junk   # expect exit=2: refused, nothing recorded
+app2 --case-id 2121887 --backend replay --override "Card Billing Disputes" --reason customer_authorized_transaction   # expect exit=0: allowed with a listed code, recorded
 echo "== audit log (case, action, final_state, status_before)"
 $PY -c "import json,sys;[print(r['case_id'],r['human_action'],r['final_state'],r['vigilance']['reviewer_status_before'],('CANARY '+r['canary']['canary_id']) if r.get('canary') else '') for r in map(json.loads,open(sys.argv[1]))]" "$LOG"
 echo "== control log"; cat "$CTL"
