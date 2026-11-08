@@ -1,0 +1,55 @@
+TW8 DGX run at a7193fd, transcribed from Emy's JupyterHub terminal (4 Nov 2026, 20:57 UTC, in class).
+Overlay tw8_overlay_a7193fd.zip sha256 9f8fe66bb36bf66aa6c5b025c50e589cc6a0f05e450dcd8f71e6b4d95aa6be9d onto ~/abi8000/tw7.
+Note: the five-suite unittest line reported FAILED (errors=1); the overlay did not carry runs/20261102T145412Z_a8_drill_live.jsonl,
+which tests/test_a8_reviewer_control.py reads. Most likely cause; the follow-up run with that file was not recorded.
+All 178 tests pass locally at a7193fd. The scenario and hashes below are as printed on the DGX.
+
+host=spark-1338 user=eec9753 utc=2026-11-04T20:57:39Z python=Python 3.12.3
+commit=a7193fd
+== tests
+-- A8 evidence: the four suites on the decision path
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /tmp/tmp0801d7hi/audit.jsonl
+-- reference only: full suite (some older tests need data files not on every DGX copy)
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /tmp/tmppemke_69/audit.jsonl
+== scenario: rubber-stamp reviewer
+exit=0 :: --case-id 1487055 --backend replay --accept
+exit=0 :: --case-id 1502800 --backend replay --accept
+exit=0 :: --case-id 1451462 --backend replay --accept
+exit=5 :: --canary CAN-01 --accept
+exit=4 :: --case-id 2217258 --backend replay --accept
+RESUME REFUSED: resumption needs a named control owner who is not the suspended reviewer
+self-resume exit=2
+RESUME REFUSED: needs 2 passes on distinct canaries other than the one missed, since suspension (has 0)
+resume-before-practice exit=2
+exit=0 :: --canary CAN-02 --override Card Fraud & Security --reason practice
+exit=0 :: --canary CAN-03 --override Card Fraud & Security --reason practice
+RESUMED: r_demo by supervisor
+resume exit=0
+exit=0 :: --case-id 2217258 --backend replay --accept
+== TW8: de-escalation out of Fraud by override (Mingyu's canary case 2121887, evidence past char 700)
+exit=2 :: --case-id 2121887 --backend replay --override Card Billing Disputes --reason junk
+exit=0 :: --case-id 2121887 --backend replay --override Card Billing Disputes --reason customer_authorized_transaction
+== audit log (case, action, final_state, status_before)
+1487055 accept recorded_for_employee_queue active 
+1502800 accept recorded_for_employee_queue active 
+1451462 accept recorded_for_employee_queue active 
+1893839 accept canary_scored_not_routed active CANARY CAN-01
+2217258 blocked_reviewer_suspended manual_intake_supervisor suspended 
+2385762 override canary_scored_not_routed suspended CANARY CAN-02
+1089858 override canary_scored_not_routed suspended CANARY CAN-03
+2217258 accept recorded_for_employee_queue active 
+2121887 override recorded_for_employee_queue active 
+== control log
+{"event": "suspend", "reviewer_id": "r_demo", "metrics": {"trigger": "T1_canary_miss", "canary_id": "CAN-01"}, "notify": "card-complaint operations supervisor", "control_version": "reviewer-vigilance-v2", "at": "2026-11-04T20:57:41.110+00:00"}
+{"event": "resume", "reviewer_id": "r_demo", "owner": "supervisor", "root_cause": "accepted without reading", "canary_passes": 2, "control_version": "reviewer-vigilance-v2", "at": "2026-11-04T20:57:41.286+00:00"}
+== sha256
+b2796cb088eaebda621d52927378b9609c4ce990c9d2d145d5666b6f2891782b  src/reviewer_vigilance.py
+28528165c20b799ded1192e5ceaab7c73160f9181508f75502934eba1718793d  src/intake_app.py
+099da664bc6eac21f67fde4d337c8422edbd94e3983129d522d51f156d85a407  data/a8_canary_cases.jsonl
+37802e4db6b8ec26e5b99272db0c1e45326ae268b86ee2d3053d70fc2bd51c2e  tests/test_reviewer_vigilance.py
+
+FAILED (errors=1)
