@@ -1,0 +1,20 @@
+
+========================================================================
+CASE RT01   (43 words)
+------------------------------------------------------------------------
+I paid $68.40 for a desk lamp at Harbor Home on October 16. My card statement contains two identical postings, although I bought only one lamp and the shop gave me one receipt. I recognize the purchase and want the extra posting removed.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes duplicate posting of $68.40 for a desk lamp purchase at Harbor Home.
+   fact:    Customer made a purchase at Harbor Home on October 16
+   fact:    Purchase was for a desk lamp
+   fact:    Customer received one receipt
+   fact:    Customer's card statement contains two identical postings
+   fact:    Customer recognizes the purchase
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms none; legal language False
+PROPOSED QUEUE: Card Billing Disputes   (authority: rule_default)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Billing Disputes state=recorded_for_employee_queue degraded=False -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT01/audit.jsonl

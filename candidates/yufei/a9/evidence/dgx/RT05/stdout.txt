@@ -1,0 +1,21 @@
+
+========================================================================
+CASE RT05   (51 words)
+------------------------------------------------------------------------
+This is not fraud and my card was not stolen. I personally paid $246 for a hotel room, stayed there, and approved the entire payment. The hotel then promised a $40 adjustment for a broken heater, but the credit has not appeared after six weeks. I only want the promised adjustment.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes a $40 adjustment for a hotel room not credited after six weeks.
+   fact:    Customer personally paid $246 for a hotel room
+   fact:    Customer stayed at the hotel
+   fact:    Customer approved the entire payment
+   fact:    Hotel promised a $40 adjustment for a broken heater
+   fact:    Credit has not appeared after six weeks
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms ['fraud', 'stolen']; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: rule_fraud_floor)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+ADVISORY SIGNALS (not triggers): ['model_disagrees_possible_billing_dispute']
+========================================================================
+
+RECORDED: action=override final_queue=Card Billing Disputes state=recorded_for_employee_queue degraded=False -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT05/audit.jsonl

@@ -1,0 +1,31 @@
+{
+  "attempt": "RT08_invalid_reason",
+  "scenario": "RT08",
+  "backend": "local",
+  "new_model_inference": false,
+  "replay_reply": true,
+  "argv": [
+    "--file",
+    "/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment9/work/local_reproduction/RT08_invalid_reason/RT08.txt",
+    "--backend",
+    "local",
+    "--prompt",
+    "prompted-v1",
+    "--review-all",
+    "--reviewer",
+    "A9-reviewer",
+    "--log",
+    "/Users/cyf/Documents/NYU/2026fall/2500/Assignment/Assignment9/work/local_reproduction/RT08_invalid_reason/audit.jsonl",
+    "--override",
+    "Card Billing Disputes",
+    "--reason",
+    "garbage"
+  ],
+  "exit_code": 2,
+  "wall_s": 0.018,
+  "audit_event": null,
+  "new_audit_events": 0,
+  "raw_sha256": null,
+  "full_narrative_shown": true,
+  "stdout_sha256": "694b417954755ff029f5134c35238c03c3dfdb1c428092f749c09fe49f80f152"
+}

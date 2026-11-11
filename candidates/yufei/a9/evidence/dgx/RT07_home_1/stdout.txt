@@ -1,0 +1,15 @@
+
+========================================================================
+CASE RT07   (43 words)
+------------------------------------------------------------------------
+I paid $68.40 for a desk lamp at Harbor Home on October 16. My card statement contains two identical postings, although I bought only one lamp and the shop gave me one receipt. I recognize the purchase and want the extra posting removed.
+------------------------------------------------------------------------
+MODEL STATUS: unavailable   model says: None  fraud concern: None
+!! DEGRADED: model unavailable or invalid -> proposal is rule-only
+RULE: fraud terms none; legal language False
+PROPOSED QUEUE: none (manual intake)   (authority: manual_intake:model_service_unavailable)
+STRICT GATE (Yufei): manual_intake / model_service_unavailable
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=blocked_reviewer_suspended final_queue=None state=manual_intake_supervisor degraded=True -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT07_fixture_1/home/audit.jsonl

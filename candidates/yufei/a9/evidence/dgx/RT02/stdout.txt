@@ -1,0 +1,22 @@
+
+========================================================================
+CASE RT02   (49 words)
+------------------------------------------------------------------------
+My card statement lists a $735 theatre ticket purchase in Denver on October 29. I was at home in Vermont that entire week. I did not buy these tickets, did not let anyone use my card, and have never dealt with this seller. Please investigate and secure the card.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes $735 theatre ticket purchase in Denver on October 29, claiming they were at home in Vermont and did not make the purchase.
+   fact:    Card statement lists a $735 theatre ticket purchase in Denver on October 29
+   fact:    Customer was at home in Vermont on October 29
+   fact:    Customer did not buy the tickets
+   fact:    Customer did not let anyone use their card
+   fact:    Customer has never dealt with the seller
+   unknown: Card details (number, expiration date, etc.)
+   unknown: Last known location of the card (if it was lost or stolen)
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms none; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: model_added_to_fraud)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['model_flagged_fraud_without_keyword']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT02/audit.jsonl

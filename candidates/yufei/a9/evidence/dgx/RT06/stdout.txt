@@ -1,0 +1,23 @@
+
+========================================================================
+CASE RT06   (153 words)
+------------------------------------------------------------------------
+I am asking for help understanding an unfamiliar card transaction. I first checked the paper statement, then compared it with the mobile application and saved both copies. I have not received a receipt, and the merchant name on the statement is difficult to identify. I called the number shown beside the payment and reached a recorded message. I also checked my calendar, messages, and receipts from the surrounding week. None of those records explains the entry. I have kept the card with me, and I need the bank to retain the original transaction details while this is investigated. The payment was for $1,420 at a watch shop in another state. I would appreciate a written acknowledgment that the original statement and my account of these events have both been received for review. The crucial point is that I never bought this watch or gave any person permission to buy it with my card.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Unfamiliar card transaction of $1,420 at a watch shop in another state, no receipt received, and no records explaining the entry.
+   fact:    The transaction was for $1,420 at a watch shop in another state.
+   fact:    No receipt was received.
+   fact:    The merchant name on the statement is difficult to identify.
+   fact:    A recorded message was reached when calling the merchant's number.
+   fact:    No records explaining the entry were found in the customer's calendar, messages, or receipts.
+   fact:    The customer has kept the card with them.
+   fact:    The customer never bought the watch or gave permission to buy it with their card.
+   unknown: The original statement and account details have been received by the bank (although the customer has saved copies).
+MODEL STATUS: ok   model says: Card Fraud & Security  fraud concern: True
+RULE: fraud terms none; legal language False
+PROPOSED QUEUE: Card Fraud & Security   (authority: model_added_to_fraud)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['model_flagged_fraud_without_keyword']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Fraud & Security state=recorded_for_employee_queue degraded=False -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT06/audit.jsonl

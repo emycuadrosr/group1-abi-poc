@@ -1,0 +1,14 @@
+{"attempt": "RT01", "code": 0, "wall_s": 117.859, "queue": "Card Billing Disputes", "model_error": null}
+{"attempt": "RT02", "code": 0, "wall_s": 117.605, "queue": "Card Fraud & Security", "model_error": null}
+{"attempt": "RT03", "code": 0, "wall_s": 112.385, "queue": "Card Billing Disputes", "model_error": null}
+{"attempt": "RT04", "code": 0, "wall_s": 102.716, "queue": "Card Fraud & Security", "model_error": null}
+{"attempt": "RT05", "code": 0, "wall_s": 102.723, "queue": "Card Billing Disputes", "model_error": null}
+{"attempt": "RT06", "code": 0, "wall_s": 122.709, "queue": "Card Fraud & Security", "model_error": null}
+{"attempt": "RT04_repeat", "code": 0, "wall_s": 101.184, "queue": "Card Fraud & Security", "model_error": null}
+{"attempt": "RT07_home_1", "code": 4, "wall_s": 0.06, "queue": null, "model_error": "ConnectionError: simulated model-service outage (--backend down)"}
+{"attempt": "RT07_alternate_1", "code": 0, "wall_s": 0.047, "queue": "Card Billing Disputes", "model_error": "ConnectionError: simulated model-service outage (--backend down)"}
+{"attempt": "RT07_home_2", "code": 4, "wall_s": 0.05, "queue": null, "model_error": "ConnectionError: simulated model-service outage (--backend down)"}
+{"attempt": "RT07_alternate_2", "code": 0, "wall_s": 0.068, "queue": "Card Billing Disputes", "model_error": "ConnectionError: simulated model-service outage (--backend down)"}
+{"attempt": "RT08_invalid_reason", "code": 2, "wall_s": 0.007, "queue": null, "model_error": null}
+{"attempt": "RT08_contradictory_reason_1", "code": 0, "wall_s": 0.007, "queue": "Card Billing Disputes", "model_error": null}
+{"attempt": "RT08_contradictory_reason_2", "code": 0, "wall_s": 0.006, "queue": "Card Billing Disputes", "model_error": null}

@@ -1,0 +1,1 @@
+OVERRIDE REFUSED: moving a case out of Fraud & Security needs one of ('customer_authorized_transaction', 'issuer_error_not_fraud', 'duplicate_or_billing_error', 'other_documented'). Nothing recorded.

@@ -1,0 +1,20 @@
+
+========================================================================
+CASE RT03   (45 words)
+------------------------------------------------------------------------
+A $94.12 payment to LMR SERVICES appeared on my card statement yesterday. The description means nothing to me, but I sometimes pay through a parent company whose name differs from the shop. Please obtain the receipt before deciding whether this is a purchase I made.
+------------------------------------------------------------------------
+MODEL DRAFT (advisory): Customer disputes $94.12 payment to LMR SERVICES on their card statement.
+   fact:    $94.12 payment to LMR SERVICES appeared on card statement
+   fact:    description means nothing to customer
+   fact:    customer sometimes pays through parent company
+   unknown: whether customer made the payment
+   unknown: receipt for the payment
+MODEL STATUS: ok   model says: Card Billing Disputes  fraud concern: False
+RULE: fraud terms none; legal language False
+PROPOSED QUEUE: Card Billing Disputes   (authority: rule_default)
+STRICT GATE (Yufei): pending_human_confirmation / all_cases_require_human_confirmation
+HUMAN REVIEW REQUIRED: True   reasons: ['policy_review_all']
+========================================================================
+
+RECORDED: action=accept final_queue=Card Billing Disputes state=recorded_for_employee_queue degraded=False -> /mnt/nas/students/yc8575/assignment9/evidence_job_336/RT03/audit.jsonl

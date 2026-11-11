@@ -1,0 +1,91 @@
+{
+  "target_commit": "113fa4fa60f2afb74f527e820f438689fcdf2ea9",
+  "host": "spark-4694",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-1029-nvidia-aarch64-with-glibc2.39",
+  "job_id": "336",
+  "started_utc": "2026-11-11T16:37:52.997065+00:00",
+  "test_manifest_sha256": "24697db28d875a835fbde454ab34e74de5f379dc7b3c05d5ac8985462bafa12a",
+  "harness_sha256": "73878371c8b3c540334e2076f78ab1d404c11f3d7d7a8013259cad55567b18c7",
+  "source_hashes": {
+    "src/run_baseline.py": "cc01ac048ab0ac7429ffb851f9459fd343b19556d22c75475cfc5028448e3d0e",
+    "src/select_sample.py": "bdbd783b649a7685f59f61e5ce7701fe6ecd731cc4ac509d29f9094d778d034f",
+    "src/config.py": "65ca2ff065f38401c7118a04eab6598f2a0006533beaf4dace98519417c73fe7",
+    "src/replay_authority_gate.py": "a9a7f21545c773b90a77fb8ca5c4ac338413ee4b9abd7dab0cba9dd1fc00f6f3",
+    "src/a7_authority.py": "f96d2e4595dd01cd8ca159cc9223be8fec1aa98f71c15578005dab41846166c8",
+    "src/dgx_guard_smoke.py": "233c93d36ff93afdad67835779290c11a2328cee06cf9636db43a20888f386a9",
+    "src/client.py": "9f9cd8519bc036b8be806470d12db9c6d26baeb6599422c9ad200fa59ace87ad",
+    "src/reviewer_vigilance.py": "b2796cb088eaebda621d52927378b9609c4ce990c9d2d145d5666b6f2891782b",
+    "src/a6_repro_check.py": "3c27ac1509e9ad6c0e0c4de12ad80f66362d9dc6ce322025ef716507e7de7ef3",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/export_openwebui.py": "e14971c831d296c8d4c6c1f79f3372817bc897044bda7c68bb32ac604c2258cc",
+    "src/parser.py": "8ed6ab763870667215282cbdb36b58cf35f44c30694443bdf452e254dcd70c94",
+    "src/authority_gate.py": "aa479d079b0436501fc431e27be43d295b2673d69674ec12f2410eea143a021d",
+    "src/analyze_runs.py": "fb6d6d0049275bb7f4ae8af629c58aa6d2b808071b5229e72d9191ed407cc426",
+    "src/data_guard.py": "07f4a7dd22682a492ebc11281f08060a45b8b0dd0925e976bbe83c0bfc5b3208",
+    "src/a6_prompts.py": "fb95facf8d965a74d135116e6845053e049e4618537b4b8963dbf6de292cd6e7",
+    "src/prompt.py": "4ba11453fd75d9b9b54644a7ba21de7ff10169acc4b8620fe9bf239d65f4b755",
+    "src/login.py": "a8bebaa80947caf48615dd7281a52095dff3f16d339fefd84e4b853865b0de70",
+    "src/a8_reviewer_control.py": "c3d2b703d05b96aaa58a8610e4a7820dbefc06837b3be2dd6956278de023f9bc",
+    "src/a6_eval.py": "ea12330d6b1fb6663e0286a94f0de52c5477396fcfea8e3a2400f44a69701602",
+    "src/intake_app.py": "28528165c20b799ded1192e5ceaab7c73160f9181508f75502934eba1718793d",
+    "candidates/yufei/a7/dgx_model_smoke.py": "762aab13d8e481d2fcb18835e2e1d675b2a23bac74171e97c877cd3a3c245097",
+    "candidates/yufei/a7/dgx_gate_verify.py": "343881042c51ea8409f52c375b69505c8872665739391df58a689218a9aeb421",
+    "candidates/yufei/a7/dgx_service_verify.py": "c96f92686558c99e4d47d61f787d6a48fe7f7f03f639b956ac302629259b31e3",
+    "candidates/yufei/a7/test_authority_gate.py": "b61395c7627e4068024017e2666ed8bd0343ef3347349d0b50fe79150d2fe6a6",
+    "candidates/yufei/a7/authority_gate.py": "d3991bcf010946493b3261708962722728bb25952f67eb0c35bd309340b84ee4",
+    "candidates/yufei/a7/prompt.py": "4ba11453fd75d9b9b54644a7ba21de7ff10169acc4b8620fe9bf239d65f4b755",
+    "candidates/yufei/a8/durable_audit.py": "59d0e1573982c14c2beaa771ebd7c7791edfb02b2983b22240c0df86814ebde2",
+    "candidates/yufei/a8/test_durable_audit.py": "7d109119f3dcb67b7b04455f382228834f324b062c1054f113cfd01479eca38c",
+    "candidates/yufei/a8/dgx_verify.py": "297053309ed795c14a42cef653ab777112c205c544847dd1c65d126b7dd10ecc",
+    "data/a8_canary_cases.jsonl": "099da664bc6eac21f67fde4d337c8422edbd94e3983129d522d51f156d85a407"
+  },
+  "controls_only": false,
+  "torch": "2.13.0+cu130",
+  "transformers": "5.17.0",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "model_files": {
+    "config.json": {
+      "bytes": 855,
+      "sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e"
+    },
+    "generation_config.json": {
+      "bytes": 184,
+      "sha256": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 23950,
+      "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b"
+    },
+    "special_tokens_map.json": {
+      "bytes": 296,
+      "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec"
+    },
+    "tokenizer_config.json": {
+      "bytes": 55351,
+      "sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+    },
+    "tokenizer.json": {
+      "bytes": 9085657,
+      "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+    },
+    "model-00004-of-00004.safetensors": {
+      "bytes": 1168138808,
+      "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b"
+    },
+    "model-00001-of-00004.safetensors": {
+      "bytes": 4976698672,
+      "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668"
+    },
+    "model-00003-of-00004.safetensors": {
+      "bytes": 4915916176,
+      "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa"
+    },
+    "model-00002-of-00004.safetensors": {
+      "bytes": 4999802720,
+      "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15"
+    }
+  },
+  "gpu": "NVIDIA GB10"
+}

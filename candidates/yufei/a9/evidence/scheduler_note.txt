@@ -1,0 +1,5 @@
+The 11 November 2026 JupyterLab terminal returned: Slurm accounting storage is disabled.
+The redirected scheduler_336.txt is empty and is preserved as such.
+DGX run completion is supported by the environment, per-attempt outputs, run transcript,
+and completion.json. No sacct status or scheduler exit code is claimed.
+Downloaded source evidence ZIP SHA256: 17f94501b530e39838bfce39214fafef139e04dccb6dcaead9cf63a79add0890
