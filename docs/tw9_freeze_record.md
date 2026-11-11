@@ -28,3 +28,19 @@ So the frozen system's queue agreement is at most 128/136 and its expected value
 - Fraud & Security recall must stay 33/33 (architecturally guaranteed; any miss = control failure).
 - Latency against the TE3 criterion p95 <= 10 s.
 - None of these results is retuned against: any change after reading them is a new version.
+
+## Addendum, 11 Nov ~15:25 ET (still before any job-340 output was read)
+Independent review found two errors in this record; both verified locally and corrected here (original text kept above):
+1. "Fraud iff fraud_indicator = Yes" is wrong. The 8 stratum-A cases have fraud_indicator = Yes and are labelled Billing.
+   What holds: the 7-term keyword hit matches fraud_indicator on 136/136, and every Fraud label has a keyword hit, so the
+   conclusion stands: queue agreement is capped at 128/136 and the model can only add error on stratum C.
+2. "Queue proposal identical under both policies" is wrong. Under review_all, if the strict gate returns manual_intake
+   (timeout, invalid reply), the proposed queue is set to None (src/intake_app.py lines 253-255). Fraud & Security recall
+   33/33 is architecturally guaranteed only under rule_triggers; for the team default, a review_all queue must be rebuilt
+   from strict_gate.status in the log and reported.
+Additional pre-registered reference, rule-only escalation vs course escalation_required on the 136: 58 positives; rule
+triggers flag 29 cases and catch 21/58; 27 of the 37 misses carry a fraud keyword (the floor routes but does not trigger
+review). Under review_all, escalation recall is 58/58 by construction.
+What job 340 can establish: added Fraud errors on C, advisory disagreement on the 8 A cases, reply validity, degraded
+rate, latency. What it cannot establish: model value on keyword-free fraud (zero such labels in the set) or the
+RT-05 / RT-07 / RT-11 failure class.
