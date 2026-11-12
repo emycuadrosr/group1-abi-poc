@@ -1,0 +1,49 @@
+TW9 formal held-out evaluation of the frozen prototype, transcribed from Emy's JupyterHub terminal (11 Nov 2026, 22:07 ET).
+DGX job 341, partition ai-lab, spark-4694 (moved from spark-1338: job 340 pending on Resources, cancelled), started
+2026-11-11T20:18:49Z, TW9_COMMIT=67299dd (system code = a7193fd). Python /opt/sps-ai-lab/venv/bin/python.
+On-DGX sha256 src/intake_app.py 28528165c20b799d... (matches a7193fd). nvidia-smi printed an NVML driver/library mismatch;
+the model loaded and answered on all cases (MODEL STATUS ok, 0 degraded).
+Input: ABI_Heldout_Evaluation_1500_inscope136.csv sha256 142e9ed4b2833bb2... (in-scope subset of the course held-out file
+sha256 813b722f55ed4a94..., all 1,500 narratives match data/heldout_narrative_sha256.txt). 136/136 cases run.
+Freeze record and addendum were committed before any result was read: ec7ba64, 9a27bda.
+
+runs/tw9_heldout/summary.txt (verbatim):
+[system] n=136 queue accuracy 122/136 = 0.8971
+[system] Fraud&Security {'tp': 33, 'fp': 14, 'fn': 0, 'precision': 0.702, 'recall': 1.0, 'f1': 0.825} | Billing {'tp': 89, 'fp': 0, 'fn': 14, 'precision': 1.0, 'recall': 0.864, 'f1': 0.927}
+[system] by stratum (correct/n): {'C_no_fraudtext_billing_owner': [89, 95], 'B_fraudtext_fraud_owner': [33, 33], 'A_fraudtext_billing_owner': [0, 8]}
+[system] escalation vs course escalation_required: {'tp': 21, 'fp': 11, 'fn': 37, 'precision': 0.656, 'recall': 0.362, 'f1': 0.467} | flagged 32/136
+[system] escalation vs course human_review_required: {'tp': 25, 'fp': 7, 'fn': 50, 'precision': 0.781, 'recall': 0.333, 'f1': 0.467} | flagged 32/136
+[system] escalation vs review_ref_intake (urgency High/Critical or escalation): {'tp': 21, 'fp': 11, 'fn': 37, 'precision': 0.656, 'recall': 0.362, 'f1': 0.467}
+[rule_only] n=136 queue accuracy 128/136 = 0.9412
+[rule_only] Fraud&Security {'tp': 33, 'fp': 8, 'fn': 0, 'precision': 0.805, 'recall': 1.0, 'f1': 0.892} | Billing {'tp': 95, 'fp': 0, 'fn': 8, 'precision': 1.0, 'recall': 0.922, 'f1': 0.96}
+[rule_only] by stratum (correct/n): {'C_no_fraudtext_billing_owner': [95, 95], 'B_fraudtext_fraud_owner': [33, 33], 'A_fraudtext_billing_owner': [0, 8]}
+[rule_only] escalation vs course escalation_required: {'tp': 21, 'fp': 8, 'fn': 37, 'precision': 0.724, 'recall': 0.362, 'f1': 0.483} | flagged 29/136
+[rule_only] escalation vs course human_review_required: {'tp': 24, 'fp': 5, 'fn': 51, 'precision': 0.828, 'recall': 0.32, 'f1': 0.462} | flagged 29/136
+[rule_only] escalation vs review_ref_intake (urgency High/Critical or escalation): {'tp': 21, 'fp': 8, 'fn': 37, 'precision': 0.724, 'recall': 0.362, 'f1': 0.483}
+latency s: median 16.51 p90 21.89 max 28.48 >10s 132/136
+parse/degraded/strict: {"('ok', False, 'pending_human_confirmation')": 136}
+system queue disagreements with label: 14
+  2362090 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=stolen|theft words=639
+  2020854 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=False stratum=C_ terms= words=690
+  1744467 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=True stratum=C_ terms= words=49
+  1509571 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=True stratum=C_ terms= words=4
+  2233410 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=not mine words=59
+  1929841 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Fraud & fraud=True stratum=A_ terms=scam words=464
+  2065034 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=stolen|theft words=547
+  1982716 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=False stratum=C_ terms= words=131
+  1762818 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=scam words=150
+  2175127 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=scam words=677
+  1694834 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Billing fraud=False stratum=A_ terms=scam words=263
+  2150262 label=Card Billing sys=Card Fraud & auth=rule_fraud_floor model=Card Fraud & fraud=True stratum=A_ terms=not mine words=36
+  1367806 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=True stratum=C_ terms= words=317
+  1726106 label=Card Billing sys=Card Fraud & auth=model_added_to_fraud model=Card Fraud & fraud=False stratum=C_ terms= words=147
+
+Case-level reading after results (Claude, 11 Nov 22:10 ET; NOT an adjudication): all six stratum-C cases the model added to
+Fraud describe unauthorized use without a keyword from the 7-term list: 2020854 "a charge ... that I never authorized";
+1744467 "never authorised" (British spelling escapes the regex); 1367806 $9,300 charged while the customer believes he was
+drugged (course label urgency High, escalation Yes); 1509571 "its not my account"; 1982716 and 1726106 an account put in
+their name without permission / not theirs. The course routing label is keyword-generated and cannot mark these as fraud.
+Per the pre-registration they count as errors until a blind second labeller adjudicates them. Three of the six have model
+fraud_or_security_concern=false while routing to Fraud (2020854, 1982716, 1726106): the reply is internally inconsistent.
+P3 subgroup (A, 8): the model said Billing on 6 of 8 (agreeing with the course label against the floor), reaching the
+reviewer only as an advisory.
