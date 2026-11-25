@@ -30,7 +30,8 @@ def main():
             target = {"product": r["product"], "routing": r["routing"], "fraud": r["fraud"],
                       "escalation": r["escalation"], "next_action": r["next_action"],
                       "handoff_note": ""}  # no reference notes exist in the data: the adapter learns the 5 fields
-            fh.write(json.dumps({"id": r["id"], "messages": build_messages(r["narrative"]),
+            # "split": "train" is required by src/lora/train_lora.py, which refuses any record without it
+            fh.write(json.dumps({"id": r["id"], "split": "train", "messages": build_messages(r["narrative"]),
                                  "target": json.dumps(target, ensure_ascii=False)}, ensure_ascii=False) + "\n")
     print(f"wrote {min(a.n, len(rows))} records to {a.out}")
 

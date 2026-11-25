@@ -1,0 +1,12 @@
+spark-4694
+ls: cannot access '/opt/sps-ai-lab/venv-train/bin/python': No such file or directory
+2.13.0+cu130 5.17.0 True
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'peft'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'accelerate'
+GPU 0: NVIDIA GB10 (UUID: GPU-2470310e-f623-b484-558b-258fcb9f1e05)
+               total        used        free      shared  buff/cache   available
+Mem:             121           6          61           0          55         115

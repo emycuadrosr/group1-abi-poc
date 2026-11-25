@@ -1,0 +1,10 @@
+{"step": 1, "epoch": 1, "loss": 0.6822, "lr": 2e-05, "elapsed_s": 11.9}
+{"step": 2, "epoch": 1, "loss": 0.6132, "lr": 4e-05, "elapsed_s": 20.4}
+{"step": 3, "epoch": 1, "loss": 0.6016, "lr": 6e-05, "elapsed_s": 29.0}
+{"step": 4, "epoch": 1, "loss": 0.5885, "lr": 8e-05, "elapsed_s": 38.1}
+{"step": 5, "epoch": 1, "loss": 0.7204, "lr": 0.0001, "elapsed_s": 46.1}
+{"step": 6, "epoch": 1, "loss": 0.5099, "lr": 0.00012, "elapsed_s": 54.4}
+{"step": 7, "epoch": 1, "loss": 0.4095, "lr": 0.00014, "elapsed_s": 62.8}
+{"step": 8, "epoch": 1, "loss": 0.3666, "lr": 0.00016, "elapsed_s": 71.1}
+{"step": 9, "epoch": 1, "loss": 0.2564, "lr": 0.00018, "elapsed_s": 80.3}
+{"step": 10, "epoch": 1, "loss": 0.0879, "lr": 0.0, "elapsed_s": 88.8}
