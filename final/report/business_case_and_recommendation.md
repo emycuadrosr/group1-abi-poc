@@ -36,20 +36,23 @@ Break-even: with full redo, the engine pays only if at least **35%** of drafts a
 
 ## Recommendation (proposed, the team decides)
 
-**Narrow, do not advance as built.**
+**Narrow: continue the triage, test the drafting cheaply, do not build an MVP yet.**
 
-1. **What earned the right to continue:** fraud flagging and escalation triage. These improved clearly and safely over the starting model, and they are the parts a bank cares most about.
-2. **What did not:** full drafting of the complaint record. With only 28% of drafts fully right, routing at 40% and next action at 45%, it does not yet save money unless fixes are quick.
-3. **What we would fund next (a small, capped step, not an MVP build):**
-   - Keep a person reviewing every complaint. The engine flags and suggests; it does not decide.
-   - Measure real rework time on a small set of drafts. This is the single number that decides the business case.
-   - Fix the 2 missed fraud cases and the 8 missed escalations before anything else. Missing fraud is non-negotiable: no cost saving makes up for it.
-   - Re-test on fresh cases with LoRA (pending, Mingyu) and on attack cases (pending, Yufei).
-4. **What would change our mind:**
-   - Advance if fully correct drafts reach about 35% or more and rework is measured as a partial fix, with zero missed fraud.
-   - Pause if rework turns out to be a full redo and accuracy does not improve.
+1. **Continue: fraud flagging and escalation triage.** We justify this by **risk, not cost**. Triage alone saves very little staff time (deciding the route takes seconds; the TW10 estimate was about 10 seconds). Its value is catching fraud and urgent complaints that could otherwise wait in the queue. It improved clearly over the plain model (escalation +28 points, fraud 24 of 26), and it adds a check on top of the human review; it does not replace one.
+2. **Not proven: full drafting of the complaint record.** Only 28% of drafts were fully right (routing 40%, next action 45%). Whether drafting saves money depends on one number we have not measured: how long a person takes to fix a wrong draft. A full redo loses money on the DGX; a quick fix would save about $2 per complaint.
+3. **Fund a small, capped step to get that number:**
+   - A person still reviews every complaint. The engine flags and suggests; it never decides.
+   - Measure real fix time on a small set of drafts.
+   - Fix the 2 missed fraud cases and the 8 missed escalations first. Missing fraud is non-negotiable: no saving makes up for it.
+   - Re-test on fresh cases with LoRA (Mingyu) and on attack cases (Yufei).
+4. **What would change the decision:**
+   - Advance drafting if fully correct drafts reach about 35% or more, fixes are measured as quick, and no fraud is missed.
+   - Drop drafting and keep triage only if fixes turn out to be a full redo.
+   - Pause everything if triage cannot reach zero missed fraud even with the rule and human review.
 
-**Bottom line:** the patent was an opportunity, not proof. Our evidence shows the triage part is worth continuing; the full drafting part is not yet proven to pay.
+**Alternatives we considered.** *Advance* rests on an assumed fix time, not a measured one. *Pause* would throw away the triage gains and would not produce the missing number. *Pivot* does not apply: the problem stayed the same; what changed is which part of the solution showed value. **Possible dissent:** pause, because a system that misses 2 of 26 fraud cases should not continue. Our answer: in the next step a person reviews every complaint, so the engine only adds a check.
+
+**Bottom line:** the patent was an opportunity, not proof. Our evidence supports continuing triage for risk reasons and spending a little to find out whether drafting pays.
 
 ## Pending inputs that can change this section
 
