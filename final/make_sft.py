@@ -5,7 +5,9 @@ Usage:
     python3 final/make_sft.py --n 2000 --out final/data/sft_small.jsonl     (small batch)
 Each record: {"id", "messages": [system, user], "target": <answer JSON as text>}.
 The same prompt as run_model.py, so the adapter learns the exact task the baseline is tested on.
-Train cases exclude the 136 held-out cases and every Test_1000 case.
+Train cases exclude every case that is also in the 136-case held-out set (34 overlaps), every Test_1000 case,
+and two rows whose narrative text duplicates a Test_1000 narrative. The prompt omits the handoff note
+(no reference notes exist), and each record carries "split": "train" as src/lora/train_lora.py requires.
 """
 import argparse, csv, json, random, sys
 from pathlib import Path
@@ -30,8 +32,7 @@ def main():
             target = {"product": r["product"], "routing": r["routing"], "fraud": r["fraud"],
                       "escalation": r["escalation"], "next_action": r["next_action"],
                       "handoff_note": ""}  # no reference notes exist in the data: the adapter learns the 5 fields
-            # "split": "train" is required by src/lora/train_lora.py, which refuses any record without it
-            fh.write(json.dumps({"id": r["id"], "split": "train", "messages": build_messages(r["narrative"]),
+            fh.write(json.dumps({"id": r["id"], "split": "train", "messages": build_messages(r["narrative"], with_note=False),
                                  "target": json.dumps(target, ensure_ascii=False)}, ensure_ascii=False) + "\n")
     print(f"wrote {min(a.n, len(rows))} records to {a.out}")
 
