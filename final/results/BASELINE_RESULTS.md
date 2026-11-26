@@ -21,4 +21,4 @@ Model-as-is rows are in score_summary.csv. With Qwen the fraud floor raises frau
 
 Reading: Qwen 32B doubles routing and cuts false fraud alarms; both models over-escalate (Qwen escalates 80 cases, labels say 35), worse than always answering No.
 Labels are synthetic course labels (Test_1000: deterministic rules), not bank decisions.
-Raw per-case results files (baseline_*.jsonl) still to be added from the DGX.
+Raw per-case results: baseline_llama-3.1-8b-instruct.jsonl and baseline_qwen2.5-32b-instruct-fp8.jsonl (100 distinct cases each, 0 errors). Scores recomputed from them outside the DGX match score_summary.csv exactly.
