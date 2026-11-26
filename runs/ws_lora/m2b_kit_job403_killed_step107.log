@@ -1,0 +1,281 @@
+torch 2.13.0+cu130 transformers 5.17.0 peft 0.21.2 cuda True
+== job 403 on spark-4694 2026-11-26T20:30:28Z python=/opt/sps-ai-lab/venv/bin/python model=Qwen/Qwen2.5-7B-Instruct config=configs/final_lora.json
+branch mingyu/ws-lora, commit e045d3b (merged team/final-kit 3ceb68c) + files marked changed
+built 2026-11-26T15:20:33 on Mingyu's PC
+3eafb9dd320860a8  repo     final/common.py
+ec150590993d337859bab627951190da60b2d497aff4fc2eb8b85b120dbbdce3  configs/final_lora.json
+3eafb9dd320860a8053b1177546e654110ddc4a1c84364ac94ba372724843013  final/common.py
+4a3ff61b643fd1295b9e592bc657062f8e3043168bfb4f666f5a5dcffa7071c7  final/make_sft.py
+8dd8858bacf16c4bdb75d3548ee06c948273ac0e50673bc54f3ef879cceaba56  final/eval_lora.py
+99f6bb0894a0a80e2e34fdf8fd50d4af025693efae3c15339c73c042bfefab61  final/data/test_sample_100_input.jsonl
+== 0/5 smoke, 10 steps with configs/final_lora.json (also checks that batch 4 fits) 20:30:28
+wrote 200 records to final/data/sft_smoke_kit.jsonl
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 6549.28it/s]
+{'step': 1, 'epoch': 1, 'loss': 0.5438, 'lr': 2e-05, 'elapsed_s': 15.7}
+{'step': 2, 'epoch': 1, 'loss': 0.4324, 'lr': 4e-05, 'elapsed_s': 30.6}
+{'step': 3, 'epoch': 1, 'loss': 0.5684, 'lr': 6e-05, 'elapsed_s': 43.6}
+{'step': 4, 'epoch': 1, 'loss': 0.4581, 'lr': 8e-05, 'elapsed_s': 57.4}
+{'step': 5, 'epoch': 1, 'loss': 0.4082, 'lr': 0.0001, 'elapsed_s': 69.2}
+{'step': 6, 'epoch': 1, 'loss': 0.3737, 'lr': 0.00012, 'elapsed_s': 82.5}
+{'step': 7, 'epoch': 1, 'loss': 0.3862, 'lr': 0.00014, 'elapsed_s': 104.0}
+{'step': 8, 'epoch': 1, 'loss': 0.2101, 'lr': 0.00016, 'elapsed_s': 116.4}
+{'step': 9, 'epoch': 1, 'loss': 0.1921, 'lr': 0.00018, 'elapsed_s': 131.1}
+{'step': 10, 'epoch': 1, 'loss': 0.0841, 'lr': 0.0, 'elapsed_s': 141.9}
+/mnt/nas/students/mh8117/ws-lora/pylib/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen2.5-7B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+{
+  "run_id": "20261126T203030Z",
+  "experiment": "final-lora-full-complaint-v1",
+  "config_sha256_12": "ec150590993d",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "gpu": "NVIDIA GB10",
+  "peak_gpu_mem_gb": 87.61,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "peft": "0.21.2"
+  },
+  "host": "spark-4694",
+  "machine": "aarch64",
+  "n_train": 200,
+  "truncated_examples": 0,
+  "answer_tokens_mean": 48.0,
+  "seq_len_max": 2069,
+  "trainable_params": 5046272,
+  "total_params": 7620662784,
+  "trainable_pct": 0.066,
+  "optimizer_steps": 10,
+  "planned_steps": 10,
+  "smoke_test": true,
+  "first_step_loss": 0.5438,
+  "last_step_loss": 0.0841,
+  "train_seconds": 142.9,
+  "adapter_dir": "adapters/kit_smoke/20261126T203030Z",
+  "adapter_files_sha256_16": {
+    "README.md": "17e4570d70233e27",
+    "adapter_config.json": "8c9a2e2d8eb0edfa",
+    "adapter_model.safetensors": "774a8b7e315b52e3"
+  },
+  "step_log": "runs/20261126T203030Z_a6_train_steps.jsonl"
+}
+== 1/5 base model WITHOUT adapter, no-note prompt, 100 cases 20:34:22
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 67/339 [00:00<00:00, 605.46it/s]Loading weights:  38%|███▊      | 128/339 [00:00<00:00, 538.73it/s]Loading weights:  54%|█████▍    | 183/339 [00:00<00:00, 492.94it/s]Loading weights:  69%|██████▊   | 233/339 [00:00<00:00, 474.58it/s]Loading weights:  89%|████████▉ | 302/339 [00:00<00:00, 540.82it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 542.39it/s]
+device=cuda -> final/results/kit_base_Qwen2.5-7B-Instruct.jsonl
+[1] DEV-06109 parse_ok=True
+[2] DEV-03536 parse_ok=True
+[3] DEV-06684 parse_ok=True
+[4] DEV-06594 parse_ok=True
+[5] DEV-07963 parse_ok=True
+[6] DEV-02797 parse_ok=True
+[7] DEV-03012 parse_ok=True
+[8] DEV-01478 parse_ok=True
+[9] DEV-00031 parse_ok=True
+[10] DEV-02459 parse_ok=True
+[11] DEV-00112 parse_ok=True
+[12] DEV-07004 parse_ok=True
+[13] DEV-03150 parse_ok=True
+[14] DEV-07183 parse_ok=True
+[15] DEV-07460 parse_ok=True
+[16] DEV-04054 parse_ok=True
+[17] DEV-07783 parse_ok=True
+[18] DEV-02425 parse_ok=True
+[19] DEV-05620 parse_ok=True
+[20] DEV-01756 parse_ok=True
+[21] DEV-06235 parse_ok=True
+[22] DEV-06625 parse_ok=True
+[23] DEV-07385 parse_ok=True
+[24] DEV-00371 parse_ok=True
+[25] DEV-01860 parse_ok=True
+[26] DEV-04763 parse_ok=True
+[27] DEV-00811 parse_ok=True
+[28] DEV-07696 parse_ok=True
+[29] DEV-00871 parse_ok=True
+[30] DEV-04269 parse_ok=True
+[31] DEV-04828 parse_ok=True
+[32] DEV-00923 parse_ok=True
+[33] DEV-00766 parse_ok=True
+[34] DEV-01587 parse_ok=True
+[35] DEV-07859 parse_ok=True
+[36] DEV-05729 parse_ok=True
+[37] DEV-01014 parse_ok=True
+[38] DEV-01571 parse_ok=True
+[39] DEV-07233 parse_ok=True
+[40] DEV-02460 parse_ok=True
+[41] DEV-05762 parse_ok=True
+[42] DEV-03182 parse_ok=True
+[43] DEV-05344 parse_ok=True
+[44] DEV-04695 parse_ok=True
+[45] DEV-06688 parse_ok=True
+[46] DEV-06057 parse_ok=True
+[47] DEV-05245 parse_ok=True
+[48] DEV-01769 parse_ok=True
+[49] DEV-03832 parse_ok=True
+[50] DEV-01537 parse_ok=True
+[51] DEV-06993 parse_ok=True
+[52] DEV-05572 parse_ok=True
+[53] DEV-07426 parse_ok=True
+[54] DEV-03320 parse_ok=True
+[55] DEV-07740 parse_ok=True
+[56] DEV-01477 parse_ok=True
+[57] DEV-01032 parse_ok=True
+[58] DEV-05697 parse_ok=True
+[59] DEV-01618 parse_ok=True
+[60] DEV-04774 parse_ok=True
+[61] DEV-07599 parse_ok=True
+[62] DEV-02435 parse_ok=True
+[63] DEV-01901 parse_ok=True
+[64] DEV-01955 parse_ok=True
+[65] DEV-03969 parse_ok=True
+[66] DEV-00863 parse_ok=True
+[67] DEV-02278 parse_ok=True
+[68] DEV-05457 parse_ok=True
+[69] DEV-03548 parse_ok=True
+[70] DEV-00786 parse_ok=True
+[71] DEV-04014 parse_ok=True
+[72] DEV-05693 parse_ok=True
+[73] DEV-06624 parse_ok=True
+[74] DEV-01362 parse_ok=True
+[75] DEV-01218 parse_ok=True
+[76] DEV-06252 parse_ok=True
+[77] DEV-03406 parse_ok=True
+[78] DEV-01908 parse_ok=True
+[79] DEV-02790 parse_ok=True
+[80] DEV-03247 parse_ok=True
+[81] DEV-00960 parse_ok=True
+[82] DEV-07776 parse_ok=True
+[83] DEV-02972 parse_ok=True
+[84] DEV-06373 parse_ok=True
+[85] DEV-07536 parse_ok=True
+[86] DEV-04078 parse_ok=True
+[87] DEV-07820 parse_ok=True
+[88] DEV-07274 parse_ok=True
+[89] DEV-00551 parse_ok=True
+[90] DEV-04188 parse_ok=True
+[91] DEV-04340 parse_ok=True
+[92] DEV-03274 parse_ok=True
+[93] DEV-05560 parse_ok=True
+[94] DEV-03106 parse_ok=True
+[95] DEV-02013 parse_ok=True
+[96] DEV-06323 parse_ok=True
+[97] DEV-03802 parse_ok=True
+[98] DEV-02672 parse_ok=True
+[99] DEV-01833 parse_ok=True
+[100] DEV-01621 parse_ok=True
+Score it: python3 final/score.py final/results/kit_base_Qwen2.5-7B-Instruct.jsonl
+== 2/5 training data (2,000 cases, no-note prompt) 20:44:51
+wrote 2000 records to final/data/sft_small_kit.jsonl
+== 3/5 LoRA run with configs/final_lora.json 20:44:51
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 10067.76it/s]
+{'step': 1, 'epoch': 1, 'loss': 0.5102, 'lr': 2e-05, 'elapsed_s': 17.9}
+{'step': 2, 'epoch': 1, 'loss': 0.367, 'lr': 4e-05, 'elapsed_s': 41.8}
+{'step': 3, 'epoch': 1, 'loss': 0.5045, 'lr': 6e-05, 'elapsed_s': 53.7}
+{'step': 4, 'epoch': 1, 'loss': 0.4534, 'lr': 8e-05, 'elapsed_s': 68.2}
+{'step': 5, 'epoch': 1, 'loss': 0.5563, 'lr': 0.0001, 'elapsed_s': 79.1}
+{'step': 6, 'epoch': 1, 'loss': 0.386, 'lr': 0.00012, 'elapsed_s': 89.5}
+{'step': 7, 'epoch': 1, 'loss': 0.3594, 'lr': 0.00014, 'elapsed_s': 103.7}
+{'step': 8, 'epoch': 1, 'loss': 0.1285, 'lr': 0.00016, 'elapsed_s': 115.6}
+{'step': 9, 'epoch': 1, 'loss': 0.1052, 'lr': 0.00018, 'elapsed_s': 129.7}
+{'step': 10, 'epoch': 1, 'loss': 0.1466, 'lr': 0.0002, 'elapsed_s': 139.7}
+{'step': 11, 'epoch': 1, 'loss': 0.1213, 'lr': 0.0001995918367346939, 'elapsed_s': 153.7}
+{'step': 12, 'epoch': 1, 'loss': 0.1412, 'lr': 0.00019918367346938775, 'elapsed_s': 168.2}
+[W1126 20:49:06.670865353 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 4758437888 bytes (free: 2407387136, total: 130660773888).
+{'step': 13, 'epoch': 1, 'loss': 0.1601, 'lr': 0.00019877551020408164, 'elapsed_s': 186.4}
+{'step': 14, 'epoch': 1, 'loss': 0.1288, 'lr': 0.00019836734693877553, 'elapsed_s': 200.4}
+{'step': 15, 'epoch': 1, 'loss': 0.0697, 'lr': 0.00019795918367346938, 'elapsed_s': 213.2}
+{'step': 16, 'epoch': 1, 'loss': 0.0612, 'lr': 0.00019755102040816327, 'elapsed_s': 226.3}
+{'step': 17, 'epoch': 1, 'loss': 0.1244, 'lr': 0.00019714285714285716, 'elapsed_s': 237.8}
+[W1126 20:50:17.750140789 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 5022679040 bytes (free: 4820955136, total: 130660773888).
+{'step': 18, 'epoch': 1, 'loss': 0.0967, 'lr': 0.00019673469387755104, 'elapsed_s': 259.3}
+{'step': 19, 'epoch': 1, 'loss': 0.0833, 'lr': 0.0001963265306122449, 'elapsed_s': 274.2}
+{'step': 20, 'epoch': 1, 'loss': 0.1068, 'lr': 0.0001959183673469388, 'elapsed_s': 287.6}
+{'step': 21, 'epoch': 1, 'loss': 0.1103, 'lr': 0.00019551020408163265, 'elapsed_s': 299.6}
+{'step': 22, 'epoch': 1, 'loss': 0.0919, 'lr': 0.00019510204081632656, 'elapsed_s': 313.1}
+{'step': 23, 'epoch': 1, 'loss': 0.1045, 'lr': 0.00019469387755102042, 'elapsed_s': 325.7}
+{'step': 24, 'epoch': 1, 'loss': 0.0748, 'lr': 0.0001942857142857143, 'elapsed_s': 337.4}
+{'step': 25, 'epoch': 1, 'loss': 0.1271, 'lr': 0.00019387755102040816, 'elapsed_s': 348.7}
+{'step': 26, 'epoch': 1, 'loss': 0.0841, 'lr': 0.00019346938775510205, 'elapsed_s': 361.2}
+{'step': 27, 'epoch': 1, 'loss': 0.1129, 'lr': 0.00019306122448979593, 'elapsed_s': 373.0}
+{'step': 28, 'epoch': 1, 'loss': 0.0989, 'lr': 0.0001926530612244898, 'elapsed_s': 386.6}
+{'step': 29, 'epoch': 1, 'loss': 0.093, 'lr': 0.00019224489795918368, 'elapsed_s': 398.7}
+{'step': 30, 'epoch': 1, 'loss': 0.0915, 'lr': 0.00019183673469387756, 'elapsed_s': 410.3}
+{'step': 31, 'epoch': 1, 'loss': 0.0606, 'lr': 0.00019142857142857145, 'elapsed_s': 421.6}
+{'step': 32, 'epoch': 1, 'loss': 0.0932, 'lr': 0.0001910204081632653, 'elapsed_s': 432.3}
+{'step': 33, 'epoch': 1, 'loss': 0.0974, 'lr': 0.0001906122448979592, 'elapsed_s': 444.5}
+{'step': 34, 'epoch': 1, 'loss': 0.0935, 'lr': 0.00019020408163265305, 'elapsed_s': 460.3}
+{'step': 35, 'epoch': 1, 'loss': 0.1167, 'lr': 0.00018979591836734697, 'elapsed_s': 476.4}
+{'step': 36, 'epoch': 1, 'loss': 0.1147, 'lr': 0.00018938775510204083, 'elapsed_s': 489.6}
+{'step': 37, 'epoch': 1, 'loss': 0.1041, 'lr': 0.0001889795918367347, 'elapsed_s': 503.1}
+{'step': 38, 'epoch': 1, 'loss': 0.0818, 'lr': 0.00018857142857142857, 'elapsed_s': 516.8}
+{'step': 39, 'epoch': 1, 'loss': 0.0597, 'lr': 0.00018816326530612246, 'elapsed_s': 529.0}
+{'step': 40, 'epoch': 1, 'loss': 0.0714, 'lr': 0.00018775510204081634, 'elapsed_s': 540.5}
+{'step': 41, 'epoch': 1, 'loss': 0.0817, 'lr': 0.00018734693877551023, 'elapsed_s': 552.6}
+{'step': 42, 'epoch': 1, 'loss': 0.0786, 'lr': 0.0001869387755102041, 'elapsed_s': 565.2}
+{'step': 43, 'epoch': 1, 'loss': 0.0618, 'lr': 0.00018653061224489797, 'elapsed_s': 576.7}
+{'step': 44, 'epoch': 1, 'loss': 0.0921, 'lr': 0.00018612244897959183, 'elapsed_s': 590.0}
+{'step': 45, 'epoch': 1, 'loss': 0.1276, 'lr': 0.00018571428571428572, 'elapsed_s': 602.3}
+{'step': 46, 'epoch': 1, 'loss': 0.0561, 'lr': 0.0001853061224489796, 'elapsed_s': 615.9}
+{'step': 47, 'epoch': 1, 'loss': 0.0842, 'lr': 0.00018489795918367346, 'elapsed_s': 630.3}
+{'step': 48, 'epoch': 1, 'loss': 0.0426, 'lr': 0.00018448979591836735, 'elapsed_s': 642.7}
+{'step': 49, 'epoch': 1, 'loss': 0.0738, 'lr': 0.00018408163265306123, 'elapsed_s': 653.1}
+{'step': 50, 'epoch': 1, 'loss': 0.0962, 'lr': 0.00018367346938775512, 'elapsed_s': 665.5}
+{'step': 51, 'epoch': 1, 'loss': 0.0689, 'lr': 0.00018326530612244898, 'elapsed_s': 676.2}
+{'step': 52, 'epoch': 1, 'loss': 0.0653, 'lr': 0.00018285714285714286, 'elapsed_s': 688.6}
+{'step': 53, 'epoch': 1, 'loss': 0.0721, 'lr': 0.00018244897959183672, 'elapsed_s': 699.7}
+{'step': 54, 'epoch': 1, 'loss': 0.0588, 'lr': 0.00018204081632653064, 'elapsed_s': 712.1}
+{'step': 55, 'epoch': 1, 'loss': 0.068, 'lr': 0.0001816326530612245, 'elapsed_s': 727.1}
+{'step': 56, 'epoch': 1, 'loss': 0.0749, 'lr': 0.00018122448979591838, 'elapsed_s': 737.8}
+{'step': 57, 'epoch': 1, 'loss': 0.0611, 'lr': 0.00018081632653061224, 'elapsed_s': 751.5}
+{'step': 58, 'epoch': 1, 'loss': 0.054, 'lr': 0.00018040816326530615, 'elapsed_s': 765.1}
+{'step': 59, 'epoch': 1, 'loss': 0.0812, 'lr': 0.00018, 'elapsed_s': 776.3}
+{'step': 60, 'epoch': 1, 'loss': 0.0911, 'lr': 0.0001795918367346939, 'elapsed_s': 790.0}
+{'step': 61, 'epoch': 1, 'loss': 0.0904, 'lr': 0.00017918367346938776, 'elapsed_s': 804.9}
+{'step': 62, 'epoch': 1, 'loss': 0.0991, 'lr': 0.00017877551020408164, 'elapsed_s': 815.8}
+{'step': 63, 'epoch': 1, 'loss': 0.0949, 'lr': 0.00017836734693877553, 'elapsed_s': 826.0}
+{'step': 64, 'epoch': 1, 'loss': 0.0813, 'lr': 0.0001779591836734694, 'elapsed_s': 837.2}
+{'step': 65, 'epoch': 1, 'loss': 0.0718, 'lr': 0.00017755102040816327, 'elapsed_s': 849.1}
+{'step': 66, 'epoch': 1, 'loss': 0.0542, 'lr': 0.00017714285714285713, 'elapsed_s': 863.4}
+{'step': 67, 'epoch': 1, 'loss': 0.0535, 'lr': 0.00017673469387755104, 'elapsed_s': 876.4}
+{'step': 68, 'epoch': 1, 'loss': 0.0688, 'lr': 0.0001763265306122449, 'elapsed_s': 888.7}
+{'step': 69, 'epoch': 1, 'loss': 0.0594, 'lr': 0.0001759183673469388, 'elapsed_s': 899.6}
+{'step': 70, 'epoch': 1, 'loss': 0.0598, 'lr': 0.00017551020408163265, 'elapsed_s': 912.6}
+{'step': 71, 'epoch': 1, 'loss': 0.059, 'lr': 0.00017510204081632653, 'elapsed_s': 932.4}
+{'step': 72, 'epoch': 1, 'loss': 0.0569, 'lr': 0.00017469387755102042, 'elapsed_s': 945.7}
+{'step': 73, 'epoch': 1, 'loss': 0.0565, 'lr': 0.0001742857142857143, 'elapsed_s': 959.9}
+{'step': 74, 'epoch': 1, 'loss': 0.071, 'lr': 0.00017387755102040816, 'elapsed_s': 971.4}
+{'step': 75, 'epoch': 1, 'loss': 0.0777, 'lr': 0.00017346938775510205, 'elapsed_s': 984.9}
+{'step': 76, 'epoch': 1, 'loss': 0.0543, 'lr': 0.00017306122448979594, 'elapsed_s': 999.0}
+{'step': 77, 'epoch': 1, 'loss': 0.0618, 'lr': 0.00017265306122448982, 'elapsed_s': 1012.3}
+{'step': 78, 'epoch': 1, 'loss': 0.0665, 'lr': 0.00017224489795918368, 'elapsed_s': 1023.9}
+{'step': 79, 'epoch': 1, 'loss': 0.0545, 'lr': 0.00017183673469387757, 'elapsed_s': 1038.9}
+{'step': 80, 'epoch': 1, 'loss': 0.0653, 'lr': 0.00017142857142857143, 'elapsed_s': 1053.3}
+{'step': 81, 'epoch': 1, 'loss': 0.0655, 'lr': 0.0001710204081632653, 'elapsed_s': 1068.5}
+{'step': 82, 'epoch': 1, 'loss': 0.0779, 'lr': 0.0001706122448979592, 'elapsed_s': 1084.3}
+{'step': 83, 'epoch': 1, 'loss': 0.0743, 'lr': 0.00017020408163265306, 'elapsed_s': 1098.8}
+{'step': 84, 'epoch': 1, 'loss': 0.07, 'lr': 0.00016979591836734694, 'elapsed_s': 1114.5}
+{'step': 85, 'epoch': 1, 'loss': 0.071, 'lr': 0.00016938775510204083, 'elapsed_s': 1127.0}
+{'step': 86, 'epoch': 1, 'loss': 0.0961, 'lr': 0.0001689795918367347, 'elapsed_s': 1141.3}
+{'step': 87, 'epoch': 1, 'loss': 0.0879, 'lr': 0.00016857142857142857, 'elapsed_s': 1155.0}
+{'step': 88, 'epoch': 1, 'loss': 0.0587, 'lr': 0.00016816326530612246, 'elapsed_s': 1166.1}
+{'step': 89, 'epoch': 1, 'loss': 0.0649, 'lr': 0.00016775510204081632, 'elapsed_s': 1180.8}
+{'step': 90, 'epoch': 1, 'loss': 0.0352, 'lr': 0.00016734693877551023, 'elapsed_s': 1193.8}
+{'step': 91, 'epoch': 1, 'loss': 0.0661, 'lr': 0.0001669387755102041, 'elapsed_s': 1205.7}
+{'step': 92, 'epoch': 1, 'loss': 0.0914, 'lr': 0.00016653061224489797, 'elapsed_s': 1218.3}
+{'step': 93, 'epoch': 1, 'loss': 0.0429, 'lr': 0.00016612244897959183, 'elapsed_s': 1233.9}
+{'step': 94, 'epoch': 1, 'loss': 0.0524, 'lr': 0.00016571428571428575, 'elapsed_s': 1246.6}
+{'step': 95, 'epoch': 1, 'loss': 0.0746, 'lr': 0.0001653061224489796, 'elapsed_s': 1258.6}
+{'step': 96, 'epoch': 1, 'loss': 0.0493, 'lr': 0.0001648979591836735, 'elapsed_s': 1268.8}
+{'step': 97, 'epoch': 1, 'loss': 0.0505, 'lr': 0.00016448979591836735, 'elapsed_s': 1282.3}
+{'step': 98, 'epoch': 1, 'loss': 0.064, 'lr': 0.00016408163265306124, 'elapsed_s': 1296.8}
+{'step': 99, 'epoch': 1, 'loss': 0.0725, 'lr': 0.00016367346938775512, 'elapsed_s': 1310.7}
+{'step': 100, 'epoch': 1, 'loss': 0.0812, 'lr': 0.00016326530612244898, 'elapsed_s': 1323.9}
+{'step': 101, 'epoch': 1, 'loss': 0.0546, 'lr': 0.00016285714285714287, 'elapsed_s': 1336.4}
+{'step': 102, 'epoch': 1, 'loss': 0.0835, 'lr': 0.00016244897959183672, 'elapsed_s': 1347.8}
+{'step': 103, 'epoch': 1, 'loss': 0.0855, 'lr': 0.0001620408163265306, 'elapsed_s': 1361.2}
+{'step': 104, 'epoch': 1, 'loss': 0.0451, 'lr': 0.0001616326530612245, 'elapsed_s': 1372.8}
+{'step': 105, 'epoch': 1, 'loss': 0.0635, 'lr': 0.00016122448979591838, 'elapsed_s': 1385.1}
+{'step': 106, 'epoch': 1, 'loss': 0.0584, 'lr': 0.00016081632653061224, 'elapsed_s': 1400.4}
+{'step': 107, 'epoch': 1, 'loss': 0.0929, 'lr': 0.00016040816326530613, 'elapsed_s': 1415.8}
+/var/lib/slurm/slurmd/job00403/slurm_script: line 45: 2163733 Killed                  "$PY" -m src.lora.train_lora --config "$CFG" --train final/data/sft_small_kit.jsonl --model "$MODEL" --out adapters/kit_small
+M2B_RESULT=FAIL step=train_lora (see error above)

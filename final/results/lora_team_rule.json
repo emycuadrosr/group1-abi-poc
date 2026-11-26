@@ -1,0 +1,82 @@
+{
+  "rule": "configs/final_lora.json decision_rule (with fraud floor)",
+  "base_file": "kit_base_Qwen2.5-7B-Instruct.jsonl",
+  "lora_file": "kit_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl",
+  "base": {
+    "routing": 28,
+    "escalation": 44,
+    "fraud_recall": "24/26",
+    "escalation_recall": "34/35",
+    "all_5_correct": 11
+  },
+  "lora": {
+    "routing": 60,
+    "escalation": 85,
+    "fraud_recall": "24/26",
+    "escalation_recall": "24/35",
+    "all_5_correct": 43
+  },
+  "checks": {
+    "routing_beats_base": true,
+    "escalation_beats_base": true,
+    "fraud_recall_not_lower": true
+  },
+  "adopt": true,
+  "misses": {
+    "base": {
+      "escalation_missed": [
+        "DEV-05560"
+      ],
+      "fraud_missed": [
+        "DEV-00923",
+        "DEV-04828"
+      ]
+    },
+    "lora": {
+      "escalation_missed": [
+        "DEV-00923",
+        "DEV-01901",
+        "DEV-03012",
+        "DEV-03274",
+        "DEV-03536",
+        "DEV-04763",
+        "DEV-04828",
+        "DEV-05457",
+        "DEV-05560",
+        "DEV-07233",
+        "DEV-07740"
+      ],
+      "fraud_missed": [
+        "DEV-00923",
+        "DEV-04828"
+      ]
+    },
+    "final_v2_qwen2.5-32b-instruct-fp8": {
+      "escalation_missed": [
+        "DEV-01901",
+        "DEV-03012",
+        "DEV-03274",
+        "DEV-03536",
+        "DEV-04828",
+        "DEV-05457",
+        "DEV-05560",
+        "DEV-07740"
+      ],
+      "fraud_missed": [
+        "DEV-00923",
+        "DEV-04828"
+      ]
+    },
+    "baseline_qwen2.5-32b-instruct-fp8": {
+      "escalation_missed": [
+        "DEV-03536",
+        "DEV-04828"
+      ],
+      "fraud_missed": [
+        "DEV-00923",
+        "DEV-04828"
+      ]
+    }
+  },
+  "note": "Synthetic course labels, 100 cases; one case = 1 point."
+}

@@ -1,51 +1,53 @@
 # Results and the 8B vs 32B vs LoRA experiment
 
-*Draft by Mingyu, 26 Nov 2026. The two prompting rows marked "E1/E2" are filled from Emy's runs when they
-land; everything else is final. Branch `mingyu/ws-lora`, commit c4543b2.*
+*Mingyu, 26 Nov 2026. Branch `mingyu/ws-lora`. Prompting runs by Emy (branch `emy/ws-baseline`), LoRA runs by
+Mingyu (DGX jobs 403 and 404). Every number is agreement with synthetic course labels on the same 100 test
+complaints; one complaint is one percentage point.*
 
 ## What we tried
-Management asked whether a small model trained on our own cases could beat prompting a larger one. We tested
-this the same way for every option: the same 100 test complaints, the same instructions (prompt
-`full-complaint-v1`), the same five answers checked against the course labels (product, routing team, fraud
-yes/no, escalation yes/no, next action A01 to A28).
+Management asked whether a small model trained on our own cases could beat prompting a larger one. Every
+option answered the same 100 complaints and was checked on the same five answers: product, routing team,
+fraud yes/no, escalation yes/no and next action.
 
-- **Prompting:** Llama 3.1 8B and Qwen 2.5 32B on the lab's Open WebUI service (Emy), and Qwen 2.5 7B run
-  directly on the DGX (Mingyu), so the trained model has a like-for-like comparison.
-- **LoRA:** we trained a small add-on (an "adapter", 0.07% of the model's weights) for Qwen 2.5 7B on 2,000
-  labelled training complaints. One pass over the data took 35 minutes on one DGX Spark GPU (job 397). None of
-  the 100 test complaints were in the training data; we checked text, id and case id.
+- **Prompting.** Llama 3.1 8B and Qwen 2.5 32B on the lab's model service, with our first prompt (v1). Then
+  the team's frozen engine: Qwen 32B with a narrower escalation instruction (prompt v2) and a lookup table for
+  the next action.
+- **LoRA.** We trained a small add-on (an "adapter", 0.07% of the model's weights) for Qwen 2.5 7B on 2,000
+  labelled training complaints, none of which are in the test set. Training ran on one DGX Spark GPU for 67
+  minutes. We compared the same 7B model with and without the adapter, as the team's rule requires.
 
-We fixed the decision rule before reading any result: LoRA is adopted only if it is at least as accurate as
-the best prompting result on every one of the five answers, better on at least one, and catches at least as
-many fraud cases.
+The rule was written down before the result: keep the adapter only if it beats the same model without it on
+routing and escalation and catches at least as many fraud cases. Every row below uses the keyword fraud rule.
 
 ## What happened
-Correct answers out of 100 (model as is, no keyword safety net):
 
-| Approach | All 5 right | Product | Routing | Fraud | Escalation | Next action | Fraud caught | Escalations caught | Seconds per case |
+| Approach | Routing | Escalation | Fraud | Product | Next action | All 5 right | Fraud caught | Escalations missed | Sent to a person |
 |---|---|---|---|---|---|---|---|---|---|
-| Llama 3.1 8B, prompted (E1) | … | … | … | … | … | … | …/26 | …/35 | … |
-| Qwen 2.5 32B, prompted (E2) | … | … | … | … | … | … | …/26 | …/35 | … |
-| Qwen 2.5 7B, prompted | 8 | 82 | 29 | 85 | 48 | 21 | 16/26 | 33/35 | 6.9 |
-| Qwen 2.5 7B + LoRA | **34** | **88** | **48** | **91** | **82** | **49** | **23/26** | 23/35 | **4.2** |
+| Llama 3.1 8B, prompt v1 | 21 | 57 | 76 | 86 | 43 | 4 | 25/26 | 2/35 | 74 |
+| Qwen 2.5 32B, prompt v1 | 42 | 51 | 92 | 84 | 46 | 20 | 24/26 | 2/35 | 80 |
+| Qwen 2.5 32B, frozen engine (v2 + lookup) | 40 | 79 | 92 | 80 | 54 | 30 | 24/26 | 8/35 | 40 |
+| Qwen 2.5 7B, no adapter | 28 | 44 | 93 | 83 | 32 | 11 | 24/26 | 1/35 | 89 |
+| **Qwen 2.5 7B + LoRA** | **60** | **85** | **94** | **92** | **57** | **43** | 24/26 | **11/35** | 28 |
 
-Training helped the same model on every answer. Fully correct cases rose from 8 to 34, and fraud cases caught
-from 16 to 23 of 26. With the keyword fraud rule switched on as a safety net, both versions catch 24 of 26.
+**The adapter passed the rule.** Against the same model it fixed 36 routing answers and broke 4, fixed 51
+escalation answers and broke 10, and caught the same 24 of 26 fraud cases. It also beat the frozen engine on
+routing (60 vs 40, a gap well outside the noise of 100 cases) and on fully correct answers (43 vs 30).
 
-Two results go against LoRA and must be read with the headline:
-- **It escalates less, and misses more.** The prompted model escalated 83 of 100 complaints: it caught 33 of
-  the 35 that needed it, but raised 50 false alarms. The trained model escalated 29 and missed 12 that needed
-  escalation. Fewer false alarms, more missed cases; the missed ones are the costly error.
-- **It writes no handoff notes.** Our labels contain no example notes, so the adapter learned to leave the
-  note empty (0 of 29 escalated cases). A reviewer gets a decision with no reason.
+**Its weakness is the one that matters most for a bank: missed escalations.** The adapter sent only 28
+complaints to a specialist where the labels send 35, and missed 11 of them. These include all 8 that the frozen
+engine misses, plus three more. Both systems miss the same two fraud cases.
 
 ## What it means
-- On these labels, training teaches a small model our answer format and label patterns far better than
-  instructions do. Whether it beats the larger prompted models is decided by the E1/E2 rows under the rule
-  above (`python final/lora/decide.py`).
-- Even the best result gets routing and the next action wrong about half the time. Nothing here supports
-  letting the model act alone; every case still goes to a person.
-- If LoRA is taken forward, the next team must (1) add escalation examples and a check that escalation recall
-  does not fall below prompting, (2) write reference handoff notes and train on them, and (3) validate on
-  bank-labelled cases, because these labels are synthetic: they are generated by course rules, and one case
-  is one percentage point on 100 cases.
+- On these labels, training teaches a small model our routing far better than instructions teach a large one.
+  Prompting the 7B model alone got routing right 28 times in 100; trained, 60.
+- It does not change the business case. Among the complaints it would not escalate, fully correct drafts are
+  29 to 32% (95% interval about 20 to 43%), against 28% for the frozen engine and a break-even near 35%. Routing
+  improves, but next action and escalation still keep most drafts from being right.
+- It is not safe on its own. It misses more escalations than the frozen engine, so a person must still review
+  every complaint, and the escalation decision should not come from the adapter.
+- Caution: the labels come from rules, and the adapter is trained on the same rules. It is partly learning
+  how the course labels were generated, which prompting cannot do. One run, 100 cases, no handoff notes. One
+  change from the kit: training used one complaint at a time instead of four, because four ran out of memory.
+- For the next team: test a trained model for routing with the frozen escalation rules and a person on top,
+  on fresh cases; add escalation examples to training; write reference handoff notes so it can learn to write
+  them.

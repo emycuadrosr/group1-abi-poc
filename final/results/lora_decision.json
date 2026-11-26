@@ -1,51 +1,75 @@
 {
-  "lora_file": "lora_Qwen2.5-7B-Instruct+20261125T235804Z.jsonl",
-  "best_prompting_file": "base_local_Qwen2.5-7B-Instruct.jsonl",
+  "lora_file": "kit_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl",
+  "best_prompting_file": "baseline_qwen2.5-32b-instruct-fp8.jsonl",
   "R0_parse_ok": 100,
   "R0_pass": true,
   "per_field_vs_best": {
     "product": {
-      "lora": 88,
-      "best_prompting": 82,
-      "diff": 6
+      "lora": 92,
+      "best_prompting": 84,
+      "diff": 8
     },
     "routing": {
-      "lora": 48,
-      "best_prompting": 29,
-      "diff": 19
+      "lora": 60,
+      "best_prompting": 42,
+      "diff": 18
     },
     "fraud": {
       "lora": 91,
-      "best_prompting": 85,
-      "diff": 6
+      "best_prompting": 87,
+      "diff": 4
     },
     "escalation": {
       "lora": 82,
-      "best_prompting": 48,
-      "diff": 34
+      "best_prompting": 51,
+      "diff": 31
     },
     "next_action": {
-      "lora": 49,
-      "best_prompting": 21,
-      "diff": 28
+      "lora": 54,
+      "best_prompting": 41,
+      "diff": 13
     }
   },
   "fraud_recall": {
-    "lora": "23/26",
-    "best_prompting": "16/26"
+    "lora": "21/26",
+    "best_prompting": "19/26"
   },
   "R1_adopt_lora": true,
   "vs_each_prompting_file": {
-    "base_local_Qwen2.5-7B-Instruct.jsonl": {
+    "kit_base_Qwen2.5-7B-Instruct.jsonl": {
+      "field_diffs": {
+        "product": 9,
+        "routing": 32,
+        "fraud": 6,
+        "escalation": 38,
+        "next_action": 33
+      },
+      "fraud_recall_lora": "21/26",
+      "fraud_recall_prompting": "16/26",
+      "beats_on_rule": true
+    },
+    "baseline_llama-3.1-8b-instruct.jsonl": {
       "field_diffs": {
         "product": 6,
-        "routing": 19,
-        "fraud": 6,
-        "escalation": 34,
-        "next_action": 28
+        "routing": 39,
+        "fraud": 15,
+        "escalation": 28,
+        "next_action": 12
       },
-      "fraud_recall_lora": "23/26",
-      "fraud_recall_prompting": "16/26",
+      "fraud_recall_lora": "21/26",
+      "fraud_recall_prompting": "25/26",
+      "beats_on_rule": false
+    },
+    "baseline_qwen2.5-32b-instruct-fp8.jsonl": {
+      "field_diffs": {
+        "product": 8,
+        "routing": 18,
+        "fraud": 4,
+        "escalation": 31,
+        "next_action": 13
+      },
+      "fraud_recall_lora": "21/26",
+      "fraud_recall_prompting": "19/26",
       "beats_on_rule": true
     }
   },
