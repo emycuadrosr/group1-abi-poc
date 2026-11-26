@@ -1,0 +1,36 @@
+{
+  "experiment": "final-lora-full-complaint-v1",
+  "frozen_on": "2026-11-26",
+  "owner": "Mingyu He (kit by Emy)",
+  "question": "Does a LoRA adapter on the same base model beat that base model with prompting, per field, without lowering fraud recall?",
+  "base_model": "<local path chosen after src.lora.preflight; record it>",
+  "base_model_note": "Small ungated open-weight model used for a controlled 10-minute experiment. Open WebUI serves llama-3.1-8b-instruct for chat only; its weights are not a training checkpoint. Override with --model only if preflight finds Llama 3.1 8B weights on disk, and record it.",
+  "seed": 6,
+  "max_len": 2560,
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "train": {
+    "epochs": 2,
+    "lr": 0.0002,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "warmup_steps": 10,
+    "max_grad_norm": 1.0
+  },
+  "generate": {
+    "max_new_tokens": 200
+  },
+  "decision_rule": {
+    "rule": "Adopt the adapter only if, on final/data/test_sample_100, it beats the SAME base model without adapter on routing and escalation and does not lower fraud recall (with fraud floor). Same prompt (full-complaint-v1 without note).",
+    "scope": "Synthetic course labels; agreement with labels, not bank accuracy."
+  }
+}

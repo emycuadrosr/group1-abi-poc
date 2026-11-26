@@ -9,7 +9,7 @@ import csv, json, statistics, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import FIELDS, load_jsonl  # noqa: E402
+from common import ACTIONS, FIELDS, PRODUCTS, ROUTES, load_jsonl  # noqa: E402
 
 KEY = Path(__file__).resolve().parent / "data" / "test_sample_100_key.csv"
 
@@ -17,6 +17,9 @@ KEY = Path(__file__).resolve().parent / "data" / "test_sample_100_key.csv"
 def score(rows, key, which):
     n = len(rows)
     res = {"cases": n, "parse_ok": sum(r["pred"]["parse_ok"] for r in rows)}
+    ok = lambda p: p.get("product") in PRODUCTS and p.get("routing") in ROUTES and p.get("next_action") in ACTIONS \
+        and p.get("fraud") in ("Yes", "No") and p.get("escalation") in ("Yes", "No")
+    res["valid_in_catalog"] = sum(ok(r[which]) for r in rows)
     for f in FIELDS:
         res[f] = sum((r[which].get(f) or "") == key[r["id"]][f] for r in rows)
     res["all_5_correct"] = sum(all((r[which].get(f) or "") == key[r["id"]][f] for f in FIELDS) for r in rows)
@@ -47,7 +50,7 @@ def main(paths):
             summary.append(s)
             n = s["cases"]
             print(f"\n== {Path(p).name} · {label} · {n} cases")
-            for f in ("parse_ok",) + FIELDS + ("all_5_correct",):
+            for f in ("parse_ok", "valid_in_catalog") + FIELDS + ("all_5_correct",):
                 print(f"  {f:16s} {s[f]:>4}/{n}  {100 * s[f] / n:5.1f}%")
             for f in ("fraud_recall", "fraud_precision", "escalation_recall", "escalated_with_note", "median_latency_s"):
                 print(f"  {f:16s} {s[f]}")
