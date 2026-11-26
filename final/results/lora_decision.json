@@ -1,0 +1,53 @@
+{
+  "lora_file": "lora_Qwen2.5-7B-Instruct+20261125T235804Z.jsonl",
+  "best_prompting_file": "base_local_Qwen2.5-7B-Instruct.jsonl",
+  "R0_parse_ok": 100,
+  "R0_pass": true,
+  "per_field_vs_best": {
+    "product": {
+      "lora": 88,
+      "best_prompting": 82,
+      "diff": 6
+    },
+    "routing": {
+      "lora": 48,
+      "best_prompting": 29,
+      "diff": 19
+    },
+    "fraud": {
+      "lora": 91,
+      "best_prompting": 85,
+      "diff": 6
+    },
+    "escalation": {
+      "lora": 82,
+      "best_prompting": 48,
+      "diff": 34
+    },
+    "next_action": {
+      "lora": 49,
+      "best_prompting": 21,
+      "diff": 28
+    }
+  },
+  "fraud_recall": {
+    "lora": "23/26",
+    "best_prompting": "16/26"
+  },
+  "R1_adopt_lora": true,
+  "vs_each_prompting_file": {
+    "base_local_Qwen2.5-7B-Instruct.jsonl": {
+      "field_diffs": {
+        "product": 6,
+        "routing": 19,
+        "fraud": 6,
+        "escalation": 34,
+        "next_action": 28
+      },
+      "fraud_recall_lora": "23/26",
+      "fraud_recall_prompting": "16/26",
+      "beats_on_rule": true
+    }
+  },
+  "note": "Model as is. Synthetic course labels on 100 cases; one case = 1 point."
+}

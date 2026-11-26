@@ -34,6 +34,33 @@ Evidence: `runs/ws_lora/m1_smoke_job396.log`, `runs/20261125T233450Z_a6_train.js
 from `train_lora.py`), `runs/20261125T233450Z_a6_train_steps.jsonl`, `runs/ws_lora/m0_setup.log`,
 `runs/ws_lora/probe_spark4694_job395.log`, `final/results/smoke3_*.jsonl`.
 
-## M2
-Job 397: base model prompted locally on the 100 test cases, LoRA on `train_small_2000.csv` (1 epoch, 250 steps),
-the adapter on the same 100 cases, then `final/score.py` on both. Result: `final/results/results_lora.csv`.
+## M2 result (25-26 Nov 2026): the adapter beats the same model prompted, with one safety cost
+DGX job 397, spark-4694. Training: 2,000 cases from `train_small_2000.csv`, 1 epoch = 250 steps, loss 0.667 to
+0.065, 2,091 s (35 min), peak 34.5 GB, 0 complaints truncated. Adapter `adapters/small/20261125T235804Z`
+(safetensors sha256 prefix affb5aa34b9b93dd; weights not committed). Leak check (`final/lora/leak_check.py`): no
+test complaint is in either training file (exact text, normalised text, id or case_id).
+
+Same 100 test cases, same prompt (`full-complaint-v1`), greedy decoding, model as is:
+
+| | parse | product | routing | fraud | escalation | next action | all 5 | fraud recall | escalation recall | escalated with note | median s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen 2.5 7B, prompted | 100 | 82 | 29 | 85 | 48 | 21 | 8 | 16/26 | 33/35 | 83/83 | 6.9 |
+| Qwen 2.5 7B + LoRA | 100 | 88 | 48 | 91 | 82 | 49 | 34 | 23/26 | 23/35 | 0/29 | 4.2 |
+
+With the fraud floor: prompted all 5 = 11, fraud recall 24/26; LoRA all 5 = 35, fraud recall 24/26.
+
+What it shows:
+- Against the same base model, the adapter is better on all five fields and raises fraud recall (16 to 23 of 26).
+  Under R1 it passes against this comparator (`final/results/lora_decision.json`).
+- R1 is not final: it compares with the best prompting result, and Emy's Llama 8B and Qwen 32B runs (E1, E2) on the
+  same 100 cases are not in yet. Rerun `final/lora/decide.py` with their files added.
+- Escalation is a trade-off, not a clean win. The prompted model escalates 83 of 100 cases (catches 33 of 35, 50
+  false alarms); the adapter escalates 29 (catches 23 of 35, misses 12). Accuracy goes up, recall goes down.
+  Missed escalations are the more dangerous error, so this must be reported next to the headline.
+- The adapter writes no handoff notes (0 of 29), as expected: the training targets have empty notes.
+- Routing (48) and next action (49) are still wrong about half the time. The adapter learned the course labels'
+  patterns; whether that transfers to real bank routing cannot be shown with synthetic labels.
+
+Files: `final/results/results_lora.csv` (score.py output from the DGX), `final/results/base_local_*.jsonl`,
+`final/results/lora_*.jsonl`, `final/results/lora_decision.json`, `runs/20261125T235804Z_a6_train*.json*`,
+`runs/ws_lora/m2_train_eval_job397.log`. Error breakdown: `python final/lora/errors.py <results files>`.
