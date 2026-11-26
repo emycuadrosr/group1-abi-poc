@@ -1,0 +1,62 @@
+id,case_id,product,routing,fraud,escalation,next_action,human_review,label_status
+DEV-02143,1877470,Credit card,Card Billing Disputes,No,No,A24,No,Clear
+DEV-04407,1503760,Bank account or service,Debit Card & ATM Disputes,No,No,A27,No,Clear
+DEV-06646,2278273,Prepaid card,Prepaid Fee Review,No,No,A06,No,Clear
+DEV-07952,2283979,Bank account or service,Deposit Operations,No,No,A02,No,Clear
+DEV-01489,2384565,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Judgment Required
+DEV-02218,1807786,Bank account or service,Deposit Operations,No,No,A03,No,Clear
+DEV-07032,2348364,Bank account or service,Deposit Operations,No,No,A02,No,Judgment Required
+DEV-04997,2218181,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Clear
+DEV-04398,1603092,Bank account or service,Overdraft & Fee Review,No,No,A17,No,Clear
+DEV-00683,2248594,Credit card,Card Rewards,No,No,A06,Yes,Clear
+DEV-01225,1745721,Credit card,Card Pricing & Fees,No,No,A28,No,Judgment Required
+DEV-05832,2262476,Credit card,Card Underwriting,No,No,A25,No,Judgment Required
+DEV-00590,2207076,Credit card,Card Account Servicing,No,No,A05,No,Clear
+DEV-07409,1613832,Bank account or service,Deposit Operations,No,No,A02,No,Clear
+DEV-07088,2127481,Credit card,Card Pricing & Fees,No,No,A12,Yes,Judgment Required
+DEV-02251,2295763,Bank account or service,Deposit Operations,No,No,A03,No,Clear
+DEV-03323,1651111,Money transfers,Transfer Compliance & Disclosures,No,No,A27,No,Clear
+DEV-02820,1987403,Money transfers,Transfer Fraud & Scams,Yes,Yes,A01,Yes,Clear
+DEV-03178,2166347,Credit card,Card Billing Disputes,No,Yes,A24,Yes,Clear
+DEV-03521,1636977,Prepaid card,Prepaid Fee Review,No,Yes,A28,Yes,Clear
+DEV-07768,2172040,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Judgment Required
+DEV-01020,2048521,Bank account or service,Debit Card & ATM Disputes,Yes,Yes,A01,Yes,Judgment Required
+DEV-03878,2349055,Bank account or service,Overdraft & Fee Review,No,Yes,A03,Yes,Clear
+DEV-01017,2290570,Credit card,Card Pricing & Fees,No,No,A28,No,Clear
+DEV-05802,1823027,Bank account or service,Deposit Account Servicing,Yes,Yes,A01,Yes,Clear
+DEV-04457,1716716,Credit card,Card Underwriting,No,No,A25,No,Clear
+DEV-03914,2291582,Bank account or service,Deposit Operations,Yes,Yes,A01,Yes,Clear
+DEV-04073,2140626,Prepaid card,Prepaid Fee Review,No,No,A28,No,Clear
+DEV-05981,1391373,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Clear
+DEV-02282,1731918,Credit card,Card Billing Disputes,No,No,A24,No,Clear
+DEV-04187,1697550,Credit card,Card Pricing & Fees,No,No,A12,No,Clear
+DEV-04825,1471086,Money transfers,Transfer Operations,No,No,A23,No,Clear
+DEV-07624,2095993,Bank account or service,Overdraft & Fee Review,No,No,A17,No,Clear
+DEV-03416,2025280,Credit card,Card Billing Disputes,No,No,A24,Yes,Clear
+DEV-05340,1826645,Bank account or service,Debit Card & ATM Disputes,Yes,Yes,A01,Yes,Judgment Required
+DEV-02478,1596506,Credit card,Card Billing Disputes,No,No,A24,No,Clear
+DEV-02624,2234288,Bank account or service,Deposit Operations,Yes,Yes,A01,Yes,Clear
+DEV-05111,1360581,Bank account or service,Payments & Transfers,No,No,A26,No,Clear
+DEV-04593,1789395,Credit card,Card Account Servicing,No,No,A07,Yes,Judgment Required
+DEV-02455,1991332,Bank account or service,Deposit Operations,Yes,Yes,A01,Yes,Clear
+DEV-06549,2215074,Credit card,Card Account Servicing,No,No,A25,No,Clear
+DEV-06421,1805601,Bank account or service,Deposit Account Servicing,No,No,A03,No,Clear
+DEV-02497,1784086,Credit card,Card Underwriting,No,No,A25,No,Clear
+DEV-00782,1670730,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Clear
+DEV-00132,1497474,Bank account or service,Debit Card & ATM Disputes,No,No,A02,Yes,Clear
+DEV-00124,2024512,Credit card,Card Customer Care,No,No,A05,No,Clear
+DEV-05928,2083307,Credit card,Card Billing Disputes,No,No,A24,Yes,Judgment Required
+DEV-04949,1424237,Money transfers,Transfer Operations,No,No,A26,No,Clear
+DEV-03856,1554033,Credit card,Card Account Servicing,No,No,A04,No,Judgment Required
+DEV-05660,2015206,Credit card,Card Fraud & Security,Yes,Yes,A01,Yes,Clear
+DEV-00380,1515615,Credit card,Card Pricing & Fees,No,No,A28,No,Clear
+DEV-06294,1901857,Bank account or service,Overdraft & Fee Review,No,No,A17,No,Clear
+DEV-02736,1599769,Bank account or service,Deposit Operations,Yes,Yes,A01,Yes,Judgment Required
+DEV-01588,1564695,Bank account or service,Debit Card & ATM Disputes,No,No,A27,No,Clear
+DEV-03992,1895386,Bank account or service,Deposit Account Servicing,Yes,Yes,A01,Yes,Clear
+DEV-02677,2053814,Bank account or service,Debit Card & ATM Disputes,No,No,A27,Yes,Judgment Required
+DEV-02784,1861564,Prepaid card,Prepaid Funding Operations,No,No,A20,Yes,Clear
+DEV-01251,2125534,Bank account or service,Debit Card & ATM Disputes,Yes,Yes,A01,Yes,Judgment Required
+DEV-06254,1618783,Prepaid card,Prepaid Account Servicing,No,No,A03,No,Clear
+DEV-02830,1356161,Credit card,Card Billing Disputes,No,No,A24,Yes,Clear
+DEV-06787,1777157,Credit card,Card Billing Disputes,No,No,A24,Yes,Clear

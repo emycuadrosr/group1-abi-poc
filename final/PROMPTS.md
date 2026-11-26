@@ -55,5 +55,14 @@ Steps on the DGX terminal, from the folder holding final/ (upload final/*.py, fi
    ... --model llama-3.1-8b-instruct --input final/data/test_sample_100_input_part2.jsonl
 3. E2 Qwen 32B, same two commands with --model qwen2.5-32b-instruct-fp8
 4. Score: python3 final/score.py final/results/baseline_*.jsonl   and paste the output to Claude.
-5. E3 Sat Nov 28: decision on WhatsApp. E4: run Yufei's attack file with --input final/data/attack_cases.jsonl --tag attacks on the best model. E5: merge the three branches. E6, E7: report.
+5. Prompt v2 (narrower escalation), protocol fixed in advance:
+   a. Upload the new final/common.py, run_model.py, score.py, action_lookup.json and final/data/dev_slice_61_input.jsonl, dev_slice_61_key.csv.
+   b. DEV only (61 Test_1000 cases outside the 100-case sample): run Qwen with v1 and with v2:
+      ... --model qwen2.5-32b-instruct-fp8 --input final/data/dev_slice_61_input.jsonl --tag dev_v1 --prompt v1
+      ... --model qwen2.5-32b-instruct-fp8 --input final/data/dev_slice_61_input.jsonl --tag dev_v2 --prompt v2
+      python3 final/score.py --key final/data/dev_slice_61_key.csv final/results/dev_v1_*.jsonl final/results/dev_v2_*.jsonl
+   c. Only if v2 improves escalation on DEV without lowering fraud recall: freeze it (commit hash), then run it ONCE on the 100:
+      ... --model qwen2.5-32b-instruct-fp8 --input final/data/test_sample_100_input_part1.jsonl --tag final_v2 --prompt v2   (then part2)
+      Report v1 and v2 side by side; never tune on the 100.
+6. E3 Sat Nov 28: decision on WhatsApp. E4: run Yufei's attack file with --input final/data/attack_cases.jsonl --tag attacks on the best model. E5: merge the three branches. E6, E7: report.
 ```
