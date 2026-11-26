@@ -15,6 +15,8 @@ Google Doc "Group 1 · Final Project Work Plan (Nov 25 to Dec 2)".
 | K5 | `PROMPTS.md` | One copy-paste prompt per person |
 | | `make_sft.py`, `eval_lora.py` | LoRA training data in the `src/lora/train_lora.py` format, and evaluation of a local model or adapter |
 | | `data/attack_cases_template.jsonl` | Format for Yufei's attack cases |
+| | `data/dev_slice_61_input.jsonl`, `data/dev_slice_61_key.csv` | 61 Test_1000 cases outside the sample, for tuning prompt v2 (never tune on the 100) |
+| | `action_lookup.json` | Most common next action per (routing, fraud, escalation) in the TRAINING data; scored as "floor + action lookup" |
 
 ## Output contract (every model returns this JSON)
 

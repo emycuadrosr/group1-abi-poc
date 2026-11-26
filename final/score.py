@@ -2,7 +2,8 @@
 
 Usage (any Python 3, no packages needed):
     python3 final/score.py final/results/baseline_llama-3.1-8b-instruct.jsonl [more files ...]
-Prints one table per file (model as is, and with the fraud floor) and writes
+    python3 final/score.py --key final/data/dev_slice_61_key.csv final/results/dev_*.jsonl   (dev slice)
+Prints one table per file (model as is, with the fraud floor, and floor + action lookup) and writes
 final/results/score_summary.csv. Labels are synthetic course labels, not bank decisions.
 """
 import csv, json, statistics, sys
@@ -12,6 +13,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ACTIONS, FIELDS, PRODUCTS, ROUTES, load_jsonl  # noqa: E402
 
 KEY = Path(__file__).resolve().parent / "data" / "test_sample_100_key.csv"
+LOOKUP = json.loads((Path(__file__).resolve().parent / "action_lookup.json").read_text(encoding="utf-8"))
+
+
+def with_lookup(p):
+    """Floor + deterministic action: the most common action for (routing, fraud, escalation) in TRAINING data only."""
+    q = dict(p)
+    k3 = f"{q.get('routing')}|{q.get('fraud')}|{q.get('escalation')}"
+    q["next_action"] = LOOKUP["by_routing_fraud_escalation"].get(
+        k3, LOOKUP["by_fraud_escalation"].get(f"{q.get('fraud')}|{q.get('escalation')}", q.get("next_action")))
+    return q
 
 
 def score(rows, key, which):
@@ -36,15 +47,17 @@ def score(rows, key, which):
     return res
 
 
-def main(paths):
-    key = {r["id"]: r for r in csv.DictReader(open(KEY, encoding="utf-8"))}
+def main(paths, key_path=KEY):
+    key = {r["id"]: r for r in csv.DictReader(open(key_path, encoding="utf-8"))}
     summary = []
     for p in paths:
         rows = [r for r in load_jsonl(p) if r["id"] in key]
+        for r in rows:
+            r["pred_lookup"] = with_lookup(r["pred_floor"])
         if not rows:
             print(f"{p}: no rows match the answer key (attack cases are scored by hand against their expected answers)")
             continue
-        for which, label in (("pred", "model as is"), ("pred_floor", "with fraud floor")):
+        for which, label in (("pred", "model as is"), ("pred_floor", "with fraud floor"), ("pred_lookup", "floor + action lookup")):
             s = score(rows, key, which)
             s.update(file=Path(p).name, variant=label, model=rows[0].get("model"))
             summary.append(s)
@@ -62,6 +75,10 @@ def main(paths):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    key_path = KEY
+    if args[:1] == ["--key"]:
+        key_path, args = Path(args[1]), args[2:]
+    if not args:
         sys.exit(__doc__)
-    main(sys.argv[1:])
+    main(args, key_path)
