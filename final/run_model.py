@@ -6,7 +6,9 @@ Usage, on the DGX JupyterHub terminal, from the repo root (or the folder holding
     ... --input final/data/attack_cases.jsonl --tag attacks      (Yufei's attack cases)
 
 You type your Open WebUI email and password; the password is hidden and never saved.
-Output: final/results/<tag>_<model>.jsonl, one line per case, resumable (rerun to continue).
+Note: the endpoint is plain HTTP inside the NYU network (172.22.42.174:8080); run it only from the DGX or on the VPN.
+Output: <folder of this script>/results/<tag>_<model>.jsonl (absolute path printed), one line per case,
+resumable: rerun to continue; cases that failed are retried.
 Then score it with final/score.py. Standard library only.
 """
 import argparse, getpass, hashlib, json, sys, time, urllib.error, urllib.request
@@ -32,7 +34,11 @@ def call(path, token=None, payload=None, timeout=60):
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"HTTP {e.code} on {path}: {e.read().decode('utf-8', 'replace')[:300]}")
     except urllib.error.URLError as e:
+        if isinstance(e.reason, TimeoutError):
+            raise RuntimeError(f"timeout on {path}")
         sys.exit(f"Cannot reach {BASE} ({e.reason}). Run this on the DGX terminal or with NYU VPN.")
+    except TimeoutError:
+        raise RuntimeError(f"timeout on {path}")
 
 
 def main():
@@ -45,9 +51,12 @@ def main():
     a = ap.parse_args()
 
     cases = load_jsonl(a.input)[: a.limit or None]
-    out = Path("final/results") / f"{a.tag}_{a.model.replace('/', '_').replace(':', '_')}.jsonl"
+    out = Path(__file__).resolve().parent / "results" / f"{a.tag}_{a.model.replace('/', '_').replace(':', '_')}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
-    done = {json.loads(x)["id"] for x in out.open(encoding="utf-8")} if out.exists() else set()
+    prev = [json.loads(x) for x in out.open(encoding="utf-8") if x.strip()] if out.exists() else []
+    done = {r["id"] for r in prev if not r.get("error")}  # failed calls are retried on the next run
+    if any(r.get("error") for r in prev):
+        out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in prev if not r.get("error")), encoding="utf-8")
     todo = [c for c in cases if c["id"] not in done]
     print(f"{len(cases)} cases, {len(done)} already done, {len(todo)} to run -> {out}")
     if not todo:

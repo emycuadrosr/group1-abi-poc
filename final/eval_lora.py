@@ -1,6 +1,7 @@
 """Run a local base model, with or without a LoRA adapter, on the test sample.
 
 Writes the same results format as run_model.py, so final/score.py scores it the same way.
+Compare the SAME base model with and without the adapter (the LoRA decision rule).
 Usage (DGX, GPU job via sbatch, training Python):
     /opt/sps-ai-lab/venv-train/bin/python final/eval_lora.py --model /path/to/base --tag base_local
     /opt/sps-ai-lab/venv-train/bin/python final/eval_lora.py --model /path/to/base --adapter adapters/<run> --tag lora
@@ -20,6 +21,7 @@ def main():
     ap.add_argument("--input", default="final/data/test_sample_100_input.jsonl")
     ap.add_argument("--tag", default="lora")
     ap.add_argument("--max-new-tokens", type=int, default=350)
+    ap.add_argument("--with-note", action="store_true", help="ask for the handoff note (default off, as in LoRA training)")
     a = ap.parse_args()
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -35,7 +37,7 @@ def main():
     print(f"device={dev} -> {out}")
     with out.open("w", encoding="utf-8") as fh:
         for i, c in enumerate(load_jsonl(a.input), 1):
-            text = tok.apply_chat_template(build_messages(c["narrative"]), tokenize=False, add_generation_prompt=True)
+            text = tok.apply_chat_template(build_messages(c["narrative"], with_note=a.with_note), tokenize=False, add_generation_prompt=True)
             ids = tok(text, return_tensors="pt").to(dev)
             t0 = time.perf_counter()
             with torch.no_grad():
