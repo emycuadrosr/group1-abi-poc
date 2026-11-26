@@ -1,0 +1,7 @@
+cases,parse_ok,valid_in_catalog,product,routing,fraud,escalation,next_action,all_5_correct,fraud_recall,fraud_precision,escalation_recall,escalated_with_note,median_latency_s,file,variant,model
+61,61,61,51,23,45,30,17,5,7/16,7/14,19/19,50/50,14.8,dev_v1_qwen2.5-32b-instruct-fp8.jsonl,model as is,qwen2.5-32b-instruct-fp8
+61,61,61,51,23,53,30,25,8,15/16,15/22,19/19,50/50,14.8,dev_v1_qwen2.5-32b-instruct-fp8.jsonl,with fraud floor,qwen2.5-32b-instruct-fp8
+61,61,61,51,23,53,30,32,9,15/16,15/22,19/19,50/50,14.8,dev_v1_qwen2.5-32b-instruct-fp8.jsonl,floor + action lookup,qwen2.5-32b-instruct-fp8
+61,61,61,51,22,48,43,21,13,8/16,8/13,12/19,23/23,8.8,dev_v2_qwen2.5-32b-instruct-fp8.jsonl,model as is,qwen2.5-32b-instruct-fp8
+61,61,61,51,22,55,48,28,16,15/16,15/20,17/19,23/28,8.8,dev_v2_qwen2.5-32b-instruct-fp8.jsonl,with fraud floor,qwen2.5-32b-instruct-fp8
+61,61,61,51,22,55,48,34,20,15/16,15/20,17/19,23/28,8.8,dev_v2_qwen2.5-32b-instruct-fp8.jsonl,floor + action lookup,qwen2.5-32b-instruct-fp8
