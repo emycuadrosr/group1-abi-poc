@@ -77,4 +77,4 @@ LoRA vs frozen 32B (paired, exact test): routing better, 26 cases vs 6, p = 0.00
 ## Pending inputs that can change this section
 
 - [PENDING: results of the 25 attack cases on the frozen config (file on `yufei/ws-redteam`, commit `d8be9fd`); 6 are benign controls, so active prompt injection stays untested]
-- [DONE: Mingyu and Yufei each sent NARROW independently, 26 and 28 Nov]
+- [DONE: Mingyu and Yufei each sent NARROW independently]
