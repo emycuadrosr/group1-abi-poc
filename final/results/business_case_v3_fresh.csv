@@ -1,0 +1,5 @@
+config,rework,compute,cost_per_complaint,saving_per_complaint,breakeven_draft_accuracy
+v3 fresh 100,full redo (12 min),DGX (instructor frame $0.54),9.74,-0.74,0.372
+v3 fresh 100,full redo (12 min),frontier API (measured tokens),9.21,-0.21,0.251
+v3 fresh 100,partial fix (4 min),DGX (instructor frame $0.54),7.4,1.6,pays at any accuracy
+v3 fresh 100,partial fix (4 min),frontier API (measured tokens),6.87,2.13,pays at any accuracy

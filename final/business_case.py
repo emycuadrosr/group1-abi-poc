@@ -96,3 +96,29 @@ print(f"drafts fully correct (non-escalated) {p_ok:.1%} [{lo:.1%}, {hi:.1%}]")
 print(f"median tokens {tin} in / {tout} out; API cost/complaint ${COMPUTE['frontier API (measured tokens)']:.4f}")
 for r in rows:
     print(r)
+
+
+# ---------- v3 on the fresh 100 (presented configuration, pre-registered test) ----------
+from v3 import rules as _rules, combine as _combine
+fk = {r["id"]: r for r in csv.DictReader(open(os.path.join(HERE, "data/fresh_100_key.csv")))}
+ftxt = {json.loads(l)["id"]: json.loads(l)["narrative"] for l in open(os.path.join(HERE, "data/fresh_100_input.jsonl"))}
+fq = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(HERE, "results/fresh_qwen2.5-32b-instruct-fp8.jsonl"))}
+fl = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(HERE, "results/fresh_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl"))}
+V3 = {i: _rules(_combine(fq[i]["pred"], fl[i]["pred"]), ftxt[i], fq[i]["pred"]["fraud"]) for i in fk}
+v3_non = [i for i in fk if V3[i]["escalation"] == "No"]
+v3_es = 1 - len(v3_non) / len(fk)
+v3_p = sum(all(V3[i][f] == fk[i][f] for f in FIELDS) for i in v3_non) / len(v3_non)
+v3_rows = []
+for rname, rw in REWORK.items():
+    for cname, c in COMPUTE.items():
+        cost = RATE * minutes(v3_p, rw, v3_es) + c
+        budget = MANUAL - c / RATE
+        be = 1 - ((budget - v3_es * MANUAL) / (1 - v3_es) - VERIFY) / rw
+        v3_rows.append({"config": "v3 fresh 100", "rework": rname, "compute": cname, "cost_per_complaint": round(cost, 2),
+                        "saving_per_complaint": round(base - cost, 2),
+                        "breakeven_draft_accuracy": "pays at any accuracy" if be <= 0 else round(be, 3)})
+with open(os.path.join(HERE, "results/business_case_v3_fresh.csv"), "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(v3_rows[0])); w.writeheader(); w.writerows(v3_rows)
+print(f"\nv3 fresh: escalated share {v3_es:.0%}, drafts fully correct {v3_p:.1%} ({len(v3_non)} not escalated)")
+for r in v3_rows:
+    print(r)
