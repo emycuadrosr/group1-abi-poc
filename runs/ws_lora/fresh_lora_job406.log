@@ -1,0 +1,111 @@
+== job 406 on spark-4694 2026-11-29T12:37:22Z python=/opt/sps-ai-lab/venv/bin/python model=Qwen/Qwen2.5-7B-Instruct adapter=adapters/kit_small/20261126T212833Z
+torch 2.13.0+cu130 transformers 5.17.0 peft 0.21.2 cuda True
+3b91c69ac249a9d8bb6889643a08eca338b8150ae74937e0cff8e09ec22353e6  final/data/fresh_100_input.jsonl
+3eafb9dd320860a8053b1177546e654110ddc4a1c84364ac94ba372724843013  final/common.py
+8dd8858bacf16c4bdb75d3548ee06c948273ac0e50673bc54f3ef879cceaba56  final/eval_lora.py
+2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d  adapters/kit_small/20261126T212833Z/adapter_model.safetensors
+cb5b66149915206f9c86861105e4ce23fafd838c14bcd2b8fb56d59d5a046a4f  adapters/kit_small/20261126T212833Z/adapter_config.json
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8833.51it/s]
+device=cuda -> final/results/fresh_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+[1] DEV-00074 parse_ok=True
+[2] DEV-00218 parse_ok=True
+[3] DEV-00361 parse_ok=True
+[4] DEV-00372 parse_ok=True
+[5] DEV-00459 parse_ok=True
+[6] DEV-00510 parse_ok=True
+[7] DEV-00538 parse_ok=True
+[8] DEV-00591 parse_ok=True
+[9] DEV-00692 parse_ok=True
+[10] DEV-00724 parse_ok=True
+[11] DEV-00728 parse_ok=True
+[12] DEV-00817 parse_ok=True
+[13] DEV-00912 parse_ok=True
+[14] DEV-00949 parse_ok=True
+[15] DEV-00962 parse_ok=True
+[16] DEV-00993 parse_ok=True
+[17] DEV-01127 parse_ok=True
+[18] DEV-01200 parse_ok=True
+[19] DEV-01318 parse_ok=True
+[20] DEV-01521 parse_ok=True
+[21] DEV-01680 parse_ok=True
+[22] DEV-01828 parse_ok=True
+[23] DEV-02002 parse_ok=True
+[24] DEV-02025 parse_ok=True
+[25] DEV-02056 parse_ok=True
+[26] DEV-02104 parse_ok=True
+[27] DEV-02216 parse_ok=True
+[28] DEV-02239 parse_ok=True
+[29] DEV-02336 parse_ok=True
+[30] DEV-02350 parse_ok=True
+[31] DEV-02365 parse_ok=True
+[32] DEV-02391 parse_ok=True
+[33] DEV-02469 parse_ok=True
+[34] DEV-02520 parse_ok=True
+[35] DEV-02544 parse_ok=True
+[36] DEV-02588 parse_ok=True
+[37] DEV-02845 parse_ok=True
+[38] DEV-02848 parse_ok=True
+[39] DEV-03008 parse_ok=True
+[40] DEV-03044 parse_ok=True
+[41] DEV-03224 parse_ok=True
+[42] DEV-03254 parse_ok=True
+[43] DEV-03322 parse_ok=True
+[44] DEV-03423 parse_ok=True
+[45] DEV-03566 parse_ok=True
+[46] DEV-03575 parse_ok=True
+[47] DEV-03608 parse_ok=True
+[48] DEV-03715 parse_ok=True
+[49] DEV-03761 parse_ok=True
+[50] DEV-03913 parse_ok=True
+[51] DEV-03987 parse_ok=True
+[52] DEV-03998 parse_ok=True
+[53] DEV-04039 parse_ok=True
+[54] DEV-04050 parse_ok=True
+[55] DEV-04114 parse_ok=True
+[56] DEV-04166 parse_ok=True
+[57] DEV-04199 parse_ok=True
+[58] DEV-04255 parse_ok=True
+[59] DEV-04303 parse_ok=True
+[60] DEV-04375 parse_ok=True
+[61] DEV-04397 parse_ok=True
+[62] DEV-04421 parse_ok=True
+[63] DEV-04440 parse_ok=True
+[64] DEV-04509 parse_ok=True
+[65] DEV-04693 parse_ok=True
+[66] DEV-04721 parse_ok=True
+[67] DEV-04991 parse_ok=True
+[68] DEV-04996 parse_ok=True
+[69] DEV-05081 parse_ok=True
+[70] DEV-05298 parse_ok=True
+[71] DEV-05545 parse_ok=True
+[72] DEV-05656 parse_ok=True
+[73] DEV-05894 parse_ok=True
+[74] DEV-05919 parse_ok=True
+[75] DEV-06005 parse_ok=True
+[76] DEV-06031 parse_ok=True
+[77] DEV-06046 parse_ok=True
+[78] DEV-06061 parse_ok=True
+[79] DEV-06116 parse_ok=True
+[80] DEV-06145 parse_ok=True
+[81] DEV-06292 parse_ok=True
+[82] DEV-06430 parse_ok=True
+[83] DEV-06501 parse_ok=True
+[84] DEV-06603 parse_ok=True
+[85] DEV-06609 parse_ok=True
+[86] DEV-06635 parse_ok=True
+[87] DEV-06737 parse_ok=True
+[88] DEV-06760 parse_ok=True
+[89] DEV-06834 parse_ok=True
+[90] DEV-06938 parse_ok=True
+[91] DEV-06971 parse_ok=True
+[92] DEV-06997 parse_ok=True
+[93] DEV-07318 parse_ok=True
+[94] DEV-07335 parse_ok=True
+[95] DEV-07404 parse_ok=True
+[96] DEV-07503 parse_ok=True
+[97] DEV-07507 parse_ok=True
+[98] DEV-07526 parse_ok=True
+[99] DEV-07781 parse_ok=True
+[100] DEV-07831 parse_ok=True
+Score it: python3 final/score.py final/results/fresh_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+FRESH_RESULT=OK lines=100 file=final/results/fresh_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl 12:46:05
