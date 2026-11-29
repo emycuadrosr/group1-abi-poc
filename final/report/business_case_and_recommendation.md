@@ -44,7 +44,8 @@ Break-even: with full redo, the engine pays only if at least **35%** of drafts a
    - A person still reviews every complaint. The engine flags and suggests; it never decides.
    - Measure real fix time on a small set of drafts.
    - Fix the 2 missed fraud cases and the 8 missed escalations first. Missing fraud is non-negotiable: no saving makes up for it.
-   - Re-test on fresh cases with LoRA (Mingyu) and on attack cases (Yufei).
+   - In the drafting test, try LoRA for routing only, with the 32B (or a person) still deciding escalation, and train it to write handoff notes.
+   - Run the attack cases (Yufei) on the frozen engine.
 4. **What would change the decision:**
    - Advance drafting if fully correct drafts reach about 35% or more, fixes are measured as quick, and no fraud is missed.
    - Drop drafting and keep triage only if fixes turn out to be a full redo.
@@ -54,8 +55,26 @@ Break-even: with full redo, the engine pays only if at least **35%** of drafts a
 
 **Bottom line:** the patent was an opportunity, not proof. Our evidence supports continuing triage for risk reasons and spending a little to find out whether drafting pays.
 
+## LoRA check (Mingyu, branch `mingyu/ws-lora`, commit `75ff6b3`)
+
+Same base model (Qwen 2.5 7B) with and without a LoRA adapter, trained on 2,000 training complaints (no overlap with the 100 test cases: checked by text, normalised text, id and case_id), run on the DGX GPU. Rescored independently from the raw outputs; all numbers reproduce.
+
+| On the same 100 cases, with fraud rule | Qwen 7B plain | Qwen 7B + LoRA | Frozen Qwen 32B (v2) |
+|---|---|---|---|
+| Routing | 28% | **60%** | 40% |
+| All 5 fields correct | 11% | **43%** | 30% |
+| Fraud caught | 24 of 26 | 24 of 26 | 24 of 26 |
+| Escalations caught | 34 of 35 | **24 of 35** | 27 of 35 |
+| Handoff notes on escalated cases | none | **none** | 37 of 40 |
+| Drafts fully correct, not escalated | 3 of 11 | 23 of 72 (32%) | 17 of 60 (28%) |
+
+LoRA vs frozen 32B (paired, exact test): routing better, 26 cases vs 6, p = 0.0005; all 5 fields better, 18 vs 5, p = 0.01.
+
+**Plain reading:** training a small model taught it routing, the weakest field, and it beats the larger untrained model there. But it is less careful: it catches fewer escalations (misses all 8 that v2 missed plus 3 more) and writes no handoff notes, because it was trained without them. Drafts are still under the 35% break-even (32%, about $0.09 short on the DGX with a full redo).
+
+**What this changes:** it strengthens "narrow". Routing can be learned, which makes the drafting test worth paying for. It does not make LoRA ready: a model that misses more escalations cannot go in front of the triage.
+
 ## Pending inputs that can change this section
 
-- [PENDING: Yufei attack-case results on the frozen config]
-- [PENDING: Mingyu LoRA results, same base model with and without adapter]
-- [CONFIRM: team agrees on "narrow" before Dec 2]
+- [PENDING: results of the 25 attack cases on the frozen config (file on `yufei/ws-redteam`, commit `d8be9fd`); 6 are benign controls, so active prompt injection stays untested]
+- [DONE: Mingyu and Yufei each sent NARROW independently, 26 and 28 Nov]
