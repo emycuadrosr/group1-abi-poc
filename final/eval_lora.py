@@ -27,7 +27,11 @@ def main():
     from transformers import AutoModelForCausalLM, AutoTokenizer
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=torch.bfloat16 if dev == "cuda" else torch.float32).to(dev)
+    dtype = torch.bfloat16 if dev == "cuda" else torch.float32
+    try:   # transformers >= 4.56 uses `dtype`; older versions use `torch_dtype` (same fallback as src/lora/train_lora.py)
+        model = AutoModelForCausalLM.from_pretrained(a.model, dtype=dtype).to(dev)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(a.model, torch_dtype=dtype).to(dev)
     if a.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, a.adapter)

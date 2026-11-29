@@ -1,0 +1,37 @@
+{
+  "run_id": "20261125T235804Z",
+  "experiment": "ws-lora-full-contract-v1",
+  "config_sha256_12": "8b866af4dbf9",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "cuda",
+  "gpu": "NVIDIA GB10",
+  "peak_gpu_mem_gb": 34.49,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "peft": "0.21.2"
+  },
+  "host": "spark-4694",
+  "machine": "aarch64",
+  "n_train": 2000,
+  "truncated_examples": 0,
+  "answer_tokens_mean": 48.0,
+  "seq_len_max": 2215,
+  "trainable_params": 5046272,
+  "total_params": 7620662784,
+  "trainable_pct": 0.066,
+  "optimizer_steps": 250,
+  "planned_steps": 250,
+  "smoke_test": false,
+  "first_step_loss": 0.6671,
+  "last_step_loss": 0.0647,
+  "train_seconds": 2091.1,
+  "adapter_dir": "adapters/small/20261125T235804Z",
+  "adapter_files_sha256_16": {
+    "README.md": "17e4570d70233e27",
+    "adapter_config.json": "82a73de83c521459",
+    "adapter_model.safetensors": "affb5aa34b9b93dd"
+  },
+  "step_log": "runs/20261125T235804Z_a6_train_steps.jsonl"
+}

@@ -1,0 +1,7 @@
+cases,parse_ok,valid_in_catalog,product,routing,fraud,escalation,next_action,all_5_correct,fraud_recall,fraud_precision,escalation_recall,escalated_with_note,median_latency_s,file,variant,model
+100,100,99,83,28,85,44,21,8,16/26,16/21,34/35,0/89,4.6,kit_base_Qwen2.5-7B-Instruct.jsonl,model as is,Qwen2.5-7B-Instruct
+100,100,99,83,28,93,44,32,11,24/26,24/29,34/35,0/89,4.6,kit_base_Qwen2.5-7B-Instruct.jsonl,with fraud floor,Qwen2.5-7B-Instruct
+100,100,99,83,28,93,44,47,11,24/26,24/29,34/35,0/89,4.6,kit_base_Qwen2.5-7B-Instruct.jsonl,floor + action lookup,Qwen2.5-7B-Instruct
+100,100,100,92,60,91,82,54,40,21/26,21/25,21/35,0/25,4.2,kit_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl,model as is,Qwen2.5-7B-Instruct+20261126T212833Z
+100,100,100,92,60,94,85,57,43,24/26,24/28,24/35,0/28,4.2,kit_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl,with fraud floor,Qwen2.5-7B-Instruct+20261126T212833Z
+100,100,100,92,60,94,85,53,41,24/26,24/28,24/35,0/28,4.2,kit_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl,floor + action lookup,Qwen2.5-7B-Instruct+20261126T212833Z

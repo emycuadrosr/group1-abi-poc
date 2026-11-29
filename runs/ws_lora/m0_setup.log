@@ -1,0 +1,70 @@
+== bundle
+branch mingyu/ws-lora, base commit 8adbf7d (team/final-kit 8adbf7d) + files marked changed
+built 2026-11-25T18:00:18 on Mingyu's PC
+b7406277a71e5a42  repo     final/common.py
+70ee389e9852e30e  repo     final/catalog.json
+12ebaf0179b4c0dc  changed  final/make_sft.py
+95fc58df7efb4f74  changed  final/eval_lora.py
+c8b7c8ee73f5eee7  repo     final/score.py
+897b69a06a4ec777  repo     final/run_model.py
+97ed489c1fef3a2a  repo     final/README.md
+6c058adbe57f7fc7  repo     final/data/train_smoke_200.csv
+524eb8d7864beeff  repo     final/data/train_small_2000.csv
+99f6bb0894a0a80e  repo     final/data/test_sample_100_input.jsonl
+9c959c4d1bc6df63  repo     final/data/test_sample_100_key.csv
+1c9e93aff59ddf79  repo     final/data/SHA256SUMS.txt
+e3b0c44298fc1c14  repo     src/__init__.py
+e3b0c44298fc1c14  repo     src/lora/__init__.py
+7fe916c2883b0c31  repo     src/lora/preflight.py
+8d486801bfbea3f3  repo     src/lora/train_lora.py
+8b866af4dbf9e9f1  changed  configs/ws_lora.json
+4d068f69f487534b  changed  final/lora/setup.sh
+554772896d53e4d0  changed  final/lora/m1_smoke.sbatch
+2732b22c9bdb3fec  changed  final/lora/m2_train_eval.sbatch
+== sha256
+train_smoke_200.csv: OK
+train_small_2000.csv: OK
+test_sample_100_key.csv: OK
+== where
+mh8117
+spark-1338
+Wed Nov 25 11:29:34 PM UTC 2026
+172.22.42.141:/ai-lab  1.1T  382G  705G  36% /mnt/nas
+home fs: nfs
+== pythons
+/opt/sps-ai-lab/venv-train/bin/python 3.12.3 {'torch': True, 'transformers': True, 'peft': True, 'huggingface_hub': True}
+/opt/sps-ai-lab/venv/bin/python 3.12.3 {'torch': True, 'transformers': True, 'peft': False, 'huggingface_hub': True}
+== slurm
+PARTITION avail=AVAIL timelimit=TIMELIMIT nodes=NODES state=STATE NODELIST gres=GRES
+ai-lab* avail=up timelimit=infinite nodes=1 state=mix spark-1338 gres=gpu:gb10:1,shard:gb10:2
+ai-lab* avail=up timelimit=infinite nodes=1 state=idle spark-4694 gres=gpu:gb10:1
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+               394    ai-lab   sbatch   mh8117  R       9:55      1 spark-1338
+== preflight (this node has no GPU; the GPU check is repeated inside the sbatch job)
+{
+  "ts": "20261125T232934Z",
+  "host": "spark-1338",
+  "machine": "aarch64",
+  "python": "3.12.3",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.19.0",
+  "peft": "0.21.2",
+  "accelerate": "1.15.0",
+  "cuda_available": false,
+  "home_disk_free_gb": 756.1,
+  "huggingface_reachable": true,
+  "pypi_reachable": true,
+  "hf_token_set": false,
+  "local_model_dirs": [],
+  "verdict": {
+    "gpu_torch": false,
+    "transformers_peft": true,
+    "model_source": true,
+    "ready": false
+  }
+}
+wrote runs/20261125T232934Z_a6_preflight.json
+== hf cache
+== starting background download of Qwen/Qwen2.5-7B-Instruct
+download pid 704207
+SETUP_DONE

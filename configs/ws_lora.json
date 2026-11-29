@@ -1,0 +1,38 @@
+{
+  "experiment": "ws-lora-full-contract-v1",
+  "frozen_on": "2026-11-25",
+  "owner": "Mingyu He",
+  "question": "Does a short LoRA run on 2,000 course-labelled cases beat prompting on the five contract fields (product, routing, fraud, escalation, next_action) without lowering fraud recall?",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_model_note": "Chosen 2026-11-25 (Mingyu): ungated, closest in size to the Llama 3.1 8B prompting baseline, same family as the Qwen 2.5 32B baseline. Open WebUI models are served for chat only; their weights are not a training checkpoint. If preflight finds larger local weights, override with --model and record it.",
+  "seed": 20261125,
+  "max_len": 2560,
+  "max_len_note": "The full-complaint-v1 system prompt is about 5,600 characters (roughly 1,500 tokens); 2,560 keeps most complaints whole. Longer complaints are shortened by train_lora.py, never the instruction or the answer.",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "train": {
+    "epochs": 1,
+    "lr": 0.0002,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "warmup_steps": 10,
+    "max_grad_norm": 1.0
+  },
+  "data": {
+    "smoke": "final/data/sft_smoke.jsonl from train_smoke_200.csv (make_sft.py --n 200), 10 optimizer steps",
+    "small": "final/data/sft_small.jsonl from train_small_2000.csv (make_sft.py --n 2000), 1 epoch = 250 optimizer steps",
+    "test": "final/data/test_sample_100_input.jsonl, scored with final/score.py against test_sample_100_key.csv; never used for training"
+  },
+  "decision_rule": {
+    "fixed_before_results": "2026-11-25, before any LoRA output on the test sample was read.",
+    "R0_parse": "The adapter's answers parse as JSON on at least 95 of 100 test cases; otherwise the run is not interpretable.",
+    "R1_adopt": "LoRA is adopted only if, model as is, it is at least as accurate as the best prompting result (Llama 8B and Qwen 32B via Open WebUI, and the same Qwen 7B base prompted locally) on each of the five fields and strictly better on at least one, and its fraud recall is not lower than that prompting result.",
+    "R2_report": "Whatever the outcome, report base vs adapter vs prompting in one table, model as is and with the fraud floor, with model id, branch and commit.",
+    "known_limit": "Training targets carry an empty handoff_note (no reference notes exist), so the adapter is expected to write no notes; escalated_with_note is reported but not part of R1.",
+    "scope": "Labels are synthetic course labels: results are agreement with those labels on 100 cases, not bank accuracy."
+  }
+}
