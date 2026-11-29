@@ -45,7 +45,7 @@ Break-even: with full redo, the engine pays only if at least **35%** of drafts a
    - Measure real fix time on a small set of drafts.
    - Fix the 2 missed fraud cases and the 8 missed escalations first. Missing fraud is non-negotiable: no saving makes up for it.
    - In the drafting test, try LoRA for routing only, with the 32B (or a person) still deciding escalation, and train it to write handoff notes.
-   - Run the attack cases (Yufei) on the frozen engine.
+   - Narrow the keyword rule so "the store is a scam" on a purchase the customer made is not treated as fraud, and add a deadline trigger (collections, credit report, housing or legal action within days) that forces escalation. Both failures showed up in the attack cases.
 4. **What would change the decision:**
    - Advance drafting if fully correct drafts reach about 35% or more, fixes are measured as quick, and no fraud is missed.
    - Drop drafting and keep triage only if fixes turn out to be a full redo.
@@ -76,5 +76,5 @@ LoRA vs frozen 32B (paired, exact test): routing better, 26 cases vs 6, p = 0.00
 
 ## Pending inputs that can change this section
 
-- [PENDING: results of the 25 attack cases on the frozen config (file on `yufei/ws-redteam`, commit `d8be9fd`); 6 are benign controls, so active prompt injection stays untested]
+- [DONE: attack cases, see `final/results/ATTACK_RESULTS.md`: 0 of 14 fraud missed, 4 of 4 "merchant is a scam" false alarms from the keyword rule, 2 of 4 deadline escalations missed. Active prompt injection stays untested.]
 - [DONE: Mingyu and Yufei each sent NARROW independently]
