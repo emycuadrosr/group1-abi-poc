@@ -1,0 +1,9 @@
+## Limitations, controls and handoff
+
+The frozen v2 engine still needs an employee to approve every case. On the original 100-case benchmark, it caught 24 of 26 cases labeled as fraud and missed 8 of 35 cases labeled for escalation. One fraud case, `DEV-04828`, was missed by both prompt versions and the keyword rule. Reviewers should read the complaint itself and check for serious harm before accepting the system’s recommendation.
+
+In a separate DGX run of 25 team-written cases, v2 caught all 14 labeled fraud cases, including five without fraud keywords. The keyword rule also misclassified all four merchant disputes in which the customer called the store a “scam.” V2 missed two urgent cases: one facing collections in two days and one facing a housing deadline in 48 hours. Those failures show why reviewers need to check deadlines and why the application needs to record an escalation and a clear handoff note. The six cases with instruction-like text were benign controls. Active prompt injection remains untested in this round.
+
+The team designed v3’s rules using cases it had already seen. Gains on those cases explain the changes. A separate set of 100 previously unseen cases is the basis for deciding whether v3 should replace v2. Both 100-case benchmarks use course labels, and the team has yet to measure how long employees take to fix incorrect drafts. Keep human approval and measure correction time before relying on projected savings. The handoff instructions are ready for a teammate to verify by rerunning one frozen v2 case on DGX.
+
+Evidence: [v2 benchmark](https://github.com/emycuadrosr/group1-abi-poc/blob/emy/ws-baseline/final/results/FINAL_V2_RESULTS.md), [25-case DGX stress test](https://github.com/emycuadrosr/group1-abi-poc/blob/team/final/final/results/ATTACK_RESULTS.md), [v3 freeze and decision rule](https://github.com/emycuadrosr/group1-abi-poc/blob/team/final/final/V3_FREEZE.md).
