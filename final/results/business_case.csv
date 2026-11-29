@@ -1,0 +1,5 @@
+rework,compute,cost_per_complaint,people_only,saving_per_complaint,saving_per_year_240k,breakeven_draft_accuracy
+full redo (12 min),DGX (instructor frame $0.54),9.36,9.0,-0.36,-86400,0.35
+full redo (12 min),frontier API (measured tokens),8.82,9.0,0.18,42422,0.251
+partial fix (4 min),DGX (instructor frame $0.54),6.78,9.0,2.22,532800,pays at any accuracy
+partial fix (4 min),frontier API (measured tokens),6.24,9.0,2.76,661622,pays at any accuracy
