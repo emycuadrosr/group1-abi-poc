@@ -147,9 +147,13 @@ Followed this runbook in a new folder (`~/v3_runbook_dryrun`) filled only from t
   `venv-train`, which is why step 2 now says where to run it). Step 2b: snapshot `a09a3545...` present.
 - Step 3: job 412 on spark-4694 started 1 s after submit; adapter sha256 check OK; model load plus one case took
   88 s (the case itself 5.1 s); 95 s from submit to output. LoRA fields identical to the frozen run.
-- Step 4 was not rerun by the author (it needs a personal Open WebUI login); the frozen 32B row stood in for it.
-  The same runner and prompt v2 reproduced exactly in Emy's rerun of Yufei's runbook (`Y3_RERUN_RECORD.md`).
-- Step 5: `RESULT: REPRODUCED`, handoff note identical; `v3.py` on the one case: v3 all 5 = 1, v2 routing = 0.
+- Step 4 (30 Nov 01:23 UTC): run with the author's own Open WebUI login from his laptop over NYU VPN, against the
+  same endpoint (`run_model.py` supports this; on the DGX the command is the same), in a folder exported from
+  `team/final` and checked with the same SHA256SUMS. 32B answer identical to the frozen run on all 5 fields, same
+  handoff note word for word, 15.5 s.
+- Step 5 with both live parts: `RESULT: REPRODUCED` (`check_v3_case_full.txt`); `v3.py` on the one case: v3 all 5
+  = 1, v2 routing = 0 (`v3_py_full.txt`). So the whole chain reproduced: LoRA on the DGX GPU, 32B through Open
+  WebUI, rules in `v3.py`.
 - Still untested by anyone but the author: reading the shared adapter from another account. Its folder is
   `drwxr-xr-x` with files `-rw-r--r--`, and the home folder allows traverse only (`drwx-----x`).
 

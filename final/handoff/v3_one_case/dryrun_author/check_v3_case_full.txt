@@ -1,0 +1,24 @@
+LoRA row: model Qwen2.5-7B-Instruct+20261126T212833Z, prompt full-complaint-v1, parse_ok True, 5.11 s
+  LoRA  product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  LoRA  routing      rerun: Prepaid Fraud & Security     frozen: Prepaid Fraud & Security     same
+  LoRA  fraud        rerun: Yes                          frozen: Yes                          same
+  LoRA  escalation   rerun: Yes                          frozen: Yes                          same
+  LoRA  next_action  rerun: A01                          frozen: A01                          same
+32B row: model qwen2.5-32b-instruct-fp8, prompt full-complaint-v2, parse_ok True, 15.46 s
+  32B   product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  32B   routing      rerun: Prepaid Funding Operations   frozen: Prepaid Funding Operations   same
+  32B   fraud        rerun: Yes                          frozen: Yes                          same
+  32B   escalation   rerun: Yes                          frozen: Yes                          same
+  32B   next_action  rerun: A01                          frozen: A01                          same
+v3 answer (LoRA: product, routing, action; 32B: fraud, escalation, note; then the rules):
+  v3    product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  v3    routing      rerun: Prepaid Fraud & Security     frozen: Prepaid Fraud & Security     same
+  v3    fraud        rerun: Yes                          frozen: Yes                          same
+  v3    escalation   rerun: Yes                          frozen: Yes                          same
+  v3    next_action  rerun: A01                          frozen: A01                          same
+  rules fired: rerun [] frozen []
+  handoff note: identical
+  note text: Customer reports unauthorized transfer to an inactive prepaid card they never ordered. Must check if the card was issued to a different address and confirm the customer's identity. Escalate due to potential fraud and immediate need to secure funds.
+
+RESULT: REPRODUCED - v3 answer identical to the frozen fresh run on all 5 fields
+check exit 0 
