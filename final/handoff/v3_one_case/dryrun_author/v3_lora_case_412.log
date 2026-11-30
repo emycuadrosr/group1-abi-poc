@@ -1,0 +1,12 @@
+== job 412 on spark-4694, started 2026-11-30T00:52:50Z, python /opt/sps-ai-lab/venv/bin/python
+torch 2.13.0+cu130 transformers 5.17.0 peft 0.21.2 cuda True
+adapter /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z sha256 OK (2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d)
+3cbfa971f19d82e8574a369ef8aec3917587a7bd1926fcd23a2bb78e9704c76a  final/handoff/v3_one_case/case_DEV-06938_input.jsonl
+3eafb9dd320860a8053b1177546e654110ddc4a1c84364ac94ba372724843013  final/common.py
+8dd8858bacf16c4bdb75d3548ee06c948273ac0e50673bc54f3ef879cceaba56  final/eval_lora.py
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9781.30it/s]
+device=cuda -> final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+[1] DEV-06938 parse_ok=True
+Score it: python3 final/score.py final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+load + inference took 88 s
+LORA_CASE_RESULT=OK file=final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl finished 2026-11-30T00:54:21Z

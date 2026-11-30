@@ -1,0 +1,5 @@
+variant,cases,product,routing,fraud,escalation,next_action,all_5,fraud_recall,escalation_recall,sent_to_person,drafts_ok_not_escalated,escalated_with_note
+v2 (frozen: floor + lookup),1,1,0,1,1,1,0,1/1,1/1,1,0/0,1/1
+v2 + rules,1,1,0,1,1,1,0,1/1,1/1,1,0/0,1/1
+LoRA alone (floor),1,1,1,1,1,1,1,1/1,1/1,1,0/0,0/1
+v3: LoRA + 32B + rules,1,1,1,1,1,1,1,1/1,1/1,1,0/0,1/1

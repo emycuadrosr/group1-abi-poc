@@ -1,0 +1,90 @@
+== who/where: mh8117 on spark-4694 (aarch64), HOME=/mnt/nas/students/mh8117, 2026-11-30T00:52:46Z
+ls: cannot access '/opt/sps-ai-lab/venv-train/bin/python': No such file or directory
+/opt/sps-ai-lab/venv/bin/python
+== permissions before
+== permissions after
+drwx-----x mh8117 /mnt/nas/students/mh8117
+drwxr-xr-x mh8117 /mnt/nas/students/mh8117/share
+drwxr-xr-x mh8117 /mnt/nas/students/mh8117/share/v3_adapter
+drwxr-xr-x mh8117 /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z
+-rw-r--r-- mh8117 /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_config.json
+-rw-r--r-- mh8117 /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors
+-rw-r--r-- mh8117 /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/README.md
+2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d  /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors
+== step 1: sha256 check
+final/common.py: OK
+final/catalog.json: OK
+final/score.py: OK
+final/action_lookup.json: OK
+final/run_model.py: OK
+final/eval_lora.py: OK
+final/v3.py: OK
+final/handoff/v3_one_case/case_DEV-06938_input.jsonl: OK
+final/handoff/v3_one_case/case_DEV-06938_key.csv: OK
+final/handoff/v3_one_case/expected_DEV-06938.json: OK
+final/handoff/v3_one_case/check_v3_case.py: OK
+final/handoff/v3_one_case/lora_one_case.sbatch: OK
+== step 2a: pylib, run on spark-1338 like a JupyterHub terminal (this SSH host has no venv-train)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: /opt/sps-ai-lab/venv-train/bin/python -m pip install --upgrade pip
+spark-1338
+accelerate
+accelerate-1.15.0.dist-info
+bin
+peft
+peft-0.21.2.dist-info
+psutil
+psutil-7.2.2.dist-info
+pyyaml-6.0.4.dist-info
+_yaml
+yaml
+pip via srun exit 0
+== step 2b: base model snapshot
+/mnt/nas/students/mh8117/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28
+== step 3: LoRA part
+submitted 412 at 00:52:49
+job 412 left the queue after 95 s
+== job 412 on spark-4694, started 2026-11-30T00:52:50Z, python /opt/sps-ai-lab/venv/bin/python
+torch 2.13.0+cu130 transformers 5.17.0 peft 0.21.2 cuda True
+adapter /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z sha256 OK (2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d)
+3cbfa971f19d82e8574a369ef8aec3917587a7bd1926fcd23a2bb78e9704c76a  final/handoff/v3_one_case/case_DEV-06938_input.jsonl
+3eafb9dd320860a8053b1177546e654110ddc4a1c84364ac94ba372724843013  final/common.py
+8dd8858bacf16c4bdb75d3548ee06c948273ac0e50673bc54f3ef879cceaba56  final/eval_lora.py
+
+device=cuda -> final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+[1] DEV-06938 parse_ok=True
+Score it: python3 final/score.py final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl
+load + inference took 88 s
+LORA_CASE_RESULT=OK file=final/results/runbook_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl finished 2026-11-30T00:54:21Z
+== step 5: check and combine (32B part: frozen row as stand-in, see runbook record)
+check exit 0
+LoRA row: model Qwen2.5-7B-Instruct+20261126T212833Z, prompt full-complaint-v1, parse_ok True, 5.11 s
+  LoRA  product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  LoRA  routing      rerun: Prepaid Fraud & Security     frozen: Prepaid Fraud & Security     same
+  LoRA  fraud        rerun: Yes                          frozen: Yes                          same
+  LoRA  escalation   rerun: Yes                          frozen: Yes                          same
+  LoRA  next_action  rerun: A01                          frozen: A01                          same
+32B row: model qwen2.5-32b-instruct-fp8, prompt full-complaint-v2, parse_ok True, 15.61 s
+  32B   product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  32B   routing      rerun: Prepaid Funding Operations   frozen: Prepaid Funding Operations   same
+  32B   fraud        rerun: Yes                          frozen: Yes                          same
+  32B   escalation   rerun: Yes                          frozen: Yes                          same
+  32B   next_action  rerun: A01                          frozen: A01                          same
+v3 answer (LoRA: product, routing, action; 32B: fraud, escalation, note; then the rules):
+  v3    product      rerun: Prepaid card                 frozen: Prepaid card                 same
+  v3    routing      rerun: Prepaid Fraud & Security     frozen: Prepaid Fraud & Security     same
+  v3    fraud        rerun: Yes                          frozen: Yes                          same
+  v3    escalation   rerun: Yes                          frozen: Yes                          same
+  v3    next_action  rerun: A01                          frozen: A01                          same
+  rules fired: rerun [] frozen []
+  handoff note: identical
+  note text: Customer reports unauthorized transfer to an inactive prepaid card they never ordered. Must check if the card was issued to a different address and confirm the customer's identity. Escalate due to potential fraud and immediate need to secure funds.
+
+RESULT: REPRODUCED - v3 answer identical to the frozen fresh run on all 5 fields
+v3.py exit 0
+{'variant': 'v2 (frozen: floor + lookup)', 'cases': 1, 'product': 1, 'routing': 0, 'fraud': 1, 'escalation': 1, 'next_action': 1, 'all_5': 0, 'fraud_recall': '1/1', 'escalation_recall': '1/1', 'sent_to_person': 1, 'drafts_ok_not_escalated': '0/0', 'escalated_with_note': '1/1'}
+{'variant': 'v2 + rules', 'cases': 1, 'product': 1, 'routing': 0, 'fraud': 1, 'escalation': 1, 'next_action': 1, 'all_5': 0, 'fraud_recall': '1/1', 'escalation_recall': '1/1', 'sent_to_person': 1, 'drafts_ok_not_escalated': '0/0', 'escalated_with_note': '1/1'}
+{'variant': 'LoRA alone (floor)', 'cases': 1, 'product': 1, 'routing': 1, 'fraud': 1, 'escalation': 1, 'next_action': 1, 'all_5': 1, 'fraud_recall': '1/1', 'escalation_recall': '1/1', 'sent_to_person': 1, 'drafts_ok_not_escalated': '0/0', 'escalated_with_note': '0/1'}
+{'variant': 'v3: LoRA + 32B + rules', 'cases': 1, 'product': 1, 'routing': 1, 'fraud': 1, 'escalation': 1, 'next_action': 1, 'all_5': 1, 'fraud_recall': '1/1', 'escalation_recall': '1/1', 'sent_to_person': 1, 'drafts_ok_not_escalated': '0/0', 'escalated_with_note': '1/1'}
+total wall time from submit: 95 s

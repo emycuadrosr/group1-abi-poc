@@ -1,0 +1,52 @@
+{
+  "case_id": "DEV-06938",
+  "narrative_sha256": "cc37664dd0549d6f2398713276b7c937086c10375da9f36962728de0852f4ad5",
+  "source": {
+    "input": "final/data/fresh_100_input.jsonl (team/final f0b2ce4)",
+    "lora_run": "final/results/fresh_lora_Qwen2.5-7B-Instruct+20261126T212833Z.jsonl (DGX job 406, team/final 973234c)",
+    "qwen_run": "final/results/fresh_qwen2.5-32b-instruct-fp8.jsonl (Emy, team/final f0b2ce4)",
+    "v3": "final/v3.py rules(combine(qwen pred, lora pred)) as frozen in a20b8bc"
+  },
+  "lora_pred": {
+    "product": "Prepaid card",
+    "routing": "Prepaid Fraud & Security",
+    "fraud": "Yes",
+    "escalation": "Yes",
+    "next_action": "A01"
+  },
+  "lora_meta": {
+    "model": "Qwen2.5-7B-Instruct+20261126T212833Z",
+    "prompt_version": "full-complaint-v1",
+    "latency_s": 4.32
+  },
+  "qwen_pred": {
+    "product": "Prepaid card",
+    "routing": "Prepaid Funding Operations",
+    "fraud": "Yes",
+    "escalation": "Yes",
+    "next_action": "A01",
+    "handoff_note": "Customer reports unauthorized transfer to an inactive prepaid card they never ordered. Must check if the card was issued to a different address and confirm the customer's identity. Escalate due to potential fraud and immediate need to secure funds."
+  },
+  "qwen_meta": {
+    "model": "qwen2.5-32b-instruct-fp8",
+    "prompt_version": "full-complaint-v2",
+    "latency_s": 15.61
+  },
+  "v3_answer": {
+    "product": "Prepaid card",
+    "routing": "Prepaid Fraud & Security",
+    "fraud": "Yes",
+    "escalation": "Yes",
+    "next_action": "A01",
+    "handoff_note": "Customer reports unauthorized transfer to an inactive prepaid card they never ordered. Must check if the card was issued to a different address and confirm the customer's identity. Escalate due to potential fraud and immediate need to secure funds.",
+    "rules_fired": []
+  },
+  "course_label": {
+    "product": "Prepaid card",
+    "routing": "Prepaid Fraud & Security",
+    "fraud": "Yes",
+    "escalation": "Yes",
+    "next_action": "A01"
+  },
+  "note": "Chosen for illustration after the fresh run: v3 gets all 5 fields right here, the LoRA fixes the routing that v2 got wrong, and the 32B flags fraud without any fraud keyword. Labels are synthetic."
+}

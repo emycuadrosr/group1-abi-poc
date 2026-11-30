@@ -2,7 +2,12 @@
 
 *Written 26 Nov 2026, before reading Yufei's position or attack results (positions kept independent, as Emy asked).*
 
-## Position: NARROW
+## Reconfirmed after the v3 fresh results (29 Nov 2026): NARROW
+v3 met its pre-registered rule on 100 fresh cases (all 5 right 25 vs 17, escalations caught 29 of 38 vs 28, fraud
+25 of 27 for both), so present v3 for triage with a person on every complaint; but only 10 of 49 non-escalated
+drafts were fully right (20%, against a break-even near 37%), so drafting is still unproven and no MVP yet.
+
+## Position on 26 Nov: NARROW
 LoRA shows routing can be learned (60 vs 40 for the frozen engine), but it misses more escalations (11 of 35)
 and fully correct drafts stay near 30%, below the ~35% break-even. So: keep the fraud and escalation triage
 with a person on every complaint, test drafting with a small capped step, and build no MVP yet.

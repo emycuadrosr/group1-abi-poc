@@ -1,0 +1,2 @@
+id,case_id,product,routing,fraud,escalation,next_action,human_review,label_status
+DEV-06938,2049114,Prepaid card,Prepaid Fraud & Security,Yes,Yes,A01,Yes,Clear
