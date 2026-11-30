@@ -1,13 +1,31 @@
-# Group 1 · ABI PoC
+# Group 1 · Bank complaint engine PoC (ABI, NYU SPS, Fall 2026)
 
-NYU SPS MASY1-GC 2500 Advanced Business Informatics, Fall 2026.
+NYU SPS MASY1-GC 2500 Advanced Business Informatics · Emy Cuadros Rayme, Mingyu He, Yufei Cai.
 
-Employee-facing intake support for credit-card billing disputes: structured case record,
-routing recommendation (Card Billing Disputes vs Card Fraud & Security), human-review flag.
-The employee decides; the system recommends.
+**What this is.** A feasibility study, not a production system. For each bank complaint the engine suggests five
+things: product (4), routing team (26), fraud yes/no, escalation yes/no and next action (A01 to A28), plus a handoff
+note when it escalates. **A person approves every case.** It runs on the course NVIDIA DGX Spark.
 
-Branch rule: individual work lives in personal/candidate branches (`<name>/<topic>`).
-Nothing is merged into `main` before the team workshop decides.
+**Start here (final deliverable):**
+- Recommendation and business case: [`final/report/business_case_and_recommendation.md`](final/report/business_case_and_recommendation.md)
+- Presented configuration (v3) and its pre-registered test: [`final/V3_FREEZE.md`](final/V3_FREEZE.md), results [`final/results/V3_FRESH_RESULTS.md`](final/results/V3_FRESH_RESULTS.md)
+- Limitations: [`final/report_limitations.md`](final/report_limitations.md); attack cases: [`final/results/ATTACK_RESULTS.md`](final/results/ATTACK_RESULTS.md)
+- How to rerun on the DGX: [`final/README.md`](final/README.md), [`final/handoff/`](final/handoff/)
+- Model comparison (8B vs 32B vs LoRA): [`final/lora/M3_results_section.md`](final/lora/M3_results_section.md)
+
+**Scope change since Gate 1.** Gate 1 (Sep 17) scoped the PoC to credit-card billing disputes with two routing
+choices (Card Billing Disputes vs Card Fraud & Security). On Oct 28 and Nov 4 the instructor set the final test as
+the whole complaint (product, fraud, escalation and resolution across all products, scored on `Test_1000`), and the
+TW10 investment analysis (Nov 18) showed that routing billing disputes alone does not pay in any scenario. The
+team therefore widened the scope to the whole complaint (decided Nov 21 to 25). The folders `src/`, `tests/`,
+`candidates/`, `redteam/` and `run_demo.py` hold the earlier two-queue work (Assignments 4 to 9, TW5 to TW9) and are
+kept as history; the final engine lives in `final/`.
+
+**Labels are synthetic and rule-generated**, so every score is agreement with those rules, not bank performance.
+
+---
+
+## History: earlier two-queue PoC (Assignments 4 to 9)
 
 ## Data guard (merged from mingyu/a5-data-guard)
 

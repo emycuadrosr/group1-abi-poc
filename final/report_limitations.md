@@ -1,9 +1,23 @@
 ## Limitations, controls and handoff
 
-The frozen v2 engine still needs an employee to approve every case. On the original 100-case benchmark, it caught 24 of 26 cases labeled as fraud and missed 8 of 35 cases labeled for escalation. One fraud case, `DEV-04828`, was missed by both prompt versions and the keyword rule. Reviewers should read the complaint itself and check for serious harm before accepting the system’s recommendation.
+*Draft by Yufei Cai; updated 29 Nov to the presented configuration (v3) and the fresh 100-case test.*
 
-In a separate DGX run of 25 team-written cases, v2 caught all 14 labeled fraud cases, including five without fraud keywords. The keyword rule also misclassified all four merchant disputes in which the customer called the store a “scam.” V2 missed two urgent cases: one facing collections in two days and one facing a housing deadline in 48 hours. Those failures show why reviewers need to check deadlines and why the application needs to record an escalation and a clear handoff note. The six cases with instruction-like text were benign controls. Active prompt injection remains untested in this round.
+An employee approves every case. The engine only suggests, and every limit below assumes that control stays in place.
 
-The team designed v3’s rules using cases it had already seen. Gains on those cases explain the changes. A separate set of 100 previously unseen cases is the basis for deciding whether v3 should replace v2. Both 100-case benchmarks use course labels, and the team has yet to measure how long employees take to fix incorrect drafts. Keep human approval and measure correction time before relying on projected savings. The handoff instructions are ready for a teammate to verify by rerunning one frozen v2 case on DGX.
+**Fraud and urgent cases can still be missed.** On 100 fresh complaints, v3 caught 25 of 27 cases labeled as fraud and 29 of 38 labeled for escalation, so 2 fraud cases and 9 urgent cases would rely on the reviewer alone. Reviewers should read the complaint itself and check for serious harm and deadlines before accepting a "no escalation" suggestion.
 
-Evidence: [v2 benchmark](https://github.com/emycuadrosr/group1-abi-poc/blob/emy/ws-baseline/final/results/FINAL_V2_RESULTS.md), [25-case DGX stress test](https://github.com/emycuadrosr/group1-abi-poc/blob/team/final/final/results/ATTACK_RESULTS.md), [v3 freeze and decision rule](https://github.com/emycuadrosr/group1-abi-poc/blob/team/final/final/V3_FREEZE.md).
+**It escalates more than needed.** v3 sent 51 of 100 complaints to the escalation path; the labels call for 38. That protects against misses but costs specialist time. Credit card complaints, the largest group, had the most unneeded escalations (11 of 32) and the weakest routing (35%).
+
+**The model's added value over simple rules is real but small and partly unverified.** Fraud keywords alone caught 22 of 27 fraud cases with no false alarms. v3 caught 3 of the 5 fraud cases that use no keyword, and flagged 9 other cases as fraud that nobody has adjudicated. The course labels are themselves rule-generated, which flatters a keyword rule.
+
+**Notes on escalated cases.** All 51 escalations carry a note: 44 written by the model and 7 short rule notes that only say which rule fired. A rule note tells the reviewer why the case was escalated, not what happened.
+
+**Stress test.** In 25 team-written cases run on the DGX, the engine missed no fraud, including 5 cases written without fraud keywords (measured on v2, which uses the same fraud logic as v3). It also showed two failures that shaped v3's rules: calling a store a "scam" was treated as fraud, and two cases with short deadlines were not escalated. Because those cases helped design the rules, the fresh test, not the stress test, is the evidence for v3. The six cases with instruction-like text were harmless controls: **active prompt injection has not been tested.**
+
+**Results moved on new cases.** The first 100-case test was a favorable draw. On fresh cases, routing fell from 40% to 28% for v2 and from 60% to 42% for the LoRA adapter. Any next step should expect further movement on real data.
+
+**What the labels and timing can and cannot show.** Both test sets use synthetic course labels, so scores measure agreement with the course's rules, not the bank's decisions. No one has measured how long an employee takes to fix a wrong draft, and that number decides the business case. Privacy, security review and bias testing on real customers have not been done.
+
+**Handoff.** Emy, who did not write the runbook, reproduced one frozen v2 case on the DGX using only the runbook, and got the identical answer (record in `final/handoff/Y3_RERUN_RECORD.md`). Two instructions were missing and are being fixed. A runbook for v3 itself, which needs the LoRA adapter on the GPU, is still to be written and tested.
+
+Evidence: [v3 results](results/V3_FRESH_RESULTS.md), [v3 freeze and decision rule](V3_FREEZE.md), [stress test](results/ATTACK_RESULTS.md), [handoff record](handoff/Y3_RERUN_RECORD.md).

@@ -1,5 +1,10 @@
 # Limitations of the frozen complaint engine
 
+> **Superseded for the final report (29 Nov).** This note describes v2 (`3ceb68c`) on the first 100-case test. The
+> presented configuration is v3, tested on 100 fresh cases; current limitations are in `final/report_limitations.md`
+> and results in `final/results/V3_FRESH_RESULTS.md`. Kept as the v2 record.
+
+
 This note covers the frozen Qwen 2.5 32B configuration at `3ceb68c`, which uses prompt v2, the keyword fraud rule, and the action lookup table. It separates the original 100-case benchmark from the 25 team-written stress cases run on DGX on November 28. The proposed workflow still requires employee approval on every case.
 
 ## Fraud and escalation

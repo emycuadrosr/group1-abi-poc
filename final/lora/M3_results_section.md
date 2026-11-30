@@ -1,5 +1,11 @@
 # Results and the 8B vs 32B vs LoRA experiment
 
+> **Update, 29 Nov (fresh test).** These numbers are from the first 100-case test, the same cases the adapter was
+> adopted on. On 100 fresh cases the adapter alone scored routing 42% (not 60%) and all 5 fields 30% (not 43%), and
+> the presented configuration (v3) uses it only for product, routing and action. The break-even is now about 37%.
+> See `final/results/V3_FRESH_RESULTS.md`.
+
+
 *Mingyu, 26 Nov 2026. Branch `mingyu/ws-lora`. Prompting runs by Emy (branch `emy/ws-baseline`), LoRA runs by
 Mingyu (DGX jobs 403 and 404). Every number is agreement with synthetic course labels on the same 100 test
 complaints; one complaint is one percentage point.*

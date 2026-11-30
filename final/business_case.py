@@ -84,7 +84,7 @@ for rname, rw in REWORK.items():
             "breakeven_draft_accuracy": "pays at any accuracy" if breakeven(rw, c) <= 0 else round(breakeven(rw, c), 3),
         })
 
-out = os.path.join(HERE, "results/business_case.csv")
+out = os.path.join(HERE, "results/business_case_v2_first100.csv")
 with open(out, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
