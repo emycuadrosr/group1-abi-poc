@@ -3,7 +3,8 @@
 > **Update, 29 Nov (fresh test).** These numbers are from the first 100-case test, the same cases the adapter was
 > adopted on. On 100 fresh cases the adapter alone scored routing 42% (not 60%) and all 5 fields 30% (not 43%), and
 > the presented configuration (v3) uses it only for product, routing and action. The break-even is now about 37%.
-> See `final/results/V3_FRESH_RESULTS.md`.
+> On fresh cases the adapter alone also caught fewer escalations (23 of 38) and fraud cases (23 of 27) than the
+> 32B, which is why v3 takes those fields from the 32B. See `final/results/V3_FRESH_RESULTS.md`.
 
 
 *Mingyu, 26 Nov 2026. Branch `mingyu/ws-lora`. Prompting runs by Emy (branch `emy/ws-baseline`), LoRA runs by
