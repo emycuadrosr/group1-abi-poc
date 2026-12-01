@@ -53,7 +53,7 @@ Break-even for drafting with a full redo: at least **37%** of drafts fully corre
 
 ## Recommendation: NARROW
 
-All three members recommended NARROW separately (Mingyu and Yufei in writing on 28 Nov, on the v2 results); all three to reconfirm on the v3 fresh results before Dec 9.
+All three members recommended NARROW separately on the v2 results (28 Nov) and reconfirmed it on the v3 fresh results (29 Nov to 1 Dec).
 
 1. **Continue: fraud flagging and escalation triage, with a person on every complaint,** justified by **risk, not cost**.
 2. **Not proven: drafting the full complaint record.** It depends on one unmeasured number: how long a person takes to fix a draft.
@@ -70,7 +70,7 @@ All three members recommended NARROW separately (Mingyu and Yufei in writing on 
 
 **Cost (assumptions, to confirm with the bank):** staff comparison and timing about 1,100 minutes ($825); fraud-team review of the model's extra fraud flags about 450 minutes ($340); analyst and engineer time 60 hours at $75 ($4,500); DGX compute ($270). **About $5,900**, plus the bank's privacy and security review [CONFIRM: internal cost].
 
-**Entry criteria (before it starts):** privacy and security approval to process complaint text on the DGX; v3 rerun by someone other than its authors from a runbook; a prompt-injection test showing injected text cannot remove a fraud flag; staff briefed.
+**Entry criteria (before it starts):** privacy and security approval to process complaint text on the DGX; v3 rerun by someone other than its authors from a runbook (done once in the PoC: Emy, 1 Dec, reproduced on all 5 fields; to repeat on the bank's environment); a prompt-injection test showing injected text cannot remove a fraud flag; staff briefed.
 
 **Exit criteria (at 4 weeks):**
 - *Advance drafting* if at least 37% of drafts are fully correct, median fix time is 4 minutes or less, and no fraud that staff or keywords caught was missed.
