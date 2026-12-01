@@ -73,6 +73,13 @@ sha256 2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d
 
 The job checks this sha256 itself and stops if it differs.
 
+The folder must be readable by the `students` group, because classmates are in that group and Linux checks the
+group bits for them, not the "others" bits. The owner set this up on 30 Nov with `chmod g+x /mnt/nas/students/mh8117`
+(traverse only, no listing) and `chmod -R g+rX /mnt/nas/students/mh8117/share`. To check from your account:
+`namei -l /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors` should show
+`drwx--x--x` on `mh8117`, `drwxr-xr-x` on every folder after it and `-rw-r--r--` on the file. If you see
+`Permission denied`, ask Mingyu to rerun those two commands.
+
 ## 3. LoRA part (GPU job)
 
 ```bash
@@ -154,8 +161,11 @@ Followed this runbook in a new folder (`~/v3_runbook_dryrun`) filled only from t
 - Step 5 with both live parts: `RESULT: REPRODUCED` (`check_v3_case_full.txt`); `v3.py` on the one case: v3 all 5
   = 1, v2 routing = 0 (`v3_py_full.txt`). So the whole chain reproduced: LoRA on the DGX GPU, 32B through Open
   WebUI, rules in `v3.py`.
-- Still untested by anyone but the author: reading the shared adapter from another account. Its folder is
-  `drwxr-xr-x` with files `-rw-r--r--`, and the home folder allows traverse only (`drwx-----x`).
+- Gap found by Emy's rerun (30 Nov): she got `Permission denied` at the adapter. The home folder allowed traverse
+  for "others" (`drwx-----x`) but not for the `students` group she is in, and Linux uses the group bits for group
+  members. Fixed the same day with `chmod g+x` on the home and `chmod -R g+rX` on `share/`; `namei -l` now shows
+  `drwx--x--x` on the home and readable folders and file after it (adapter sha256 unchanged, 2f666d0b...).
+  Step 2c now says the folder must be readable by the `students` group.
 
 ## Independent rerun record
 Status: **Awaiting independent DGX rerun**.

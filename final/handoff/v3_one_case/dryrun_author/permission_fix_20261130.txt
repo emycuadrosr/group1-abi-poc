@@ -1,0 +1,26 @@
+== host spark-4694, user mh8117, groups: students
+== before
+drwx-----x mh8117 students /mnt/nas/students/mh8117
+drwxr-xr-x mh8117 students /mnt/nas/students/mh8117/share
+drwxr-xr-x mh8117 students /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z
+== after
+drwx--x--x mh8117 students /mnt/nas/students/mh8117
+drwxr-xr-x mh8117 students /mnt/nas/students/mh8117/share
+drwxr-xr-x mh8117 students /mnt/nas/students/mh8117/share/v3_adapter
+drwxr-xr-x mh8117 students /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z
+-rw-r--r-- mh8117 students /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_config.json
+-rw-r--r-- mh8117 students /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors
+-rw-r--r-- mh8117 students /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/README.md
+== path as a students-group member sees it
+f: /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors
+drwxr-xr-x root   root     /
+drwxr-xr-x root   root     mnt
+drwxrwxrwx root   root     nas
+drwxrws--- root   students students
+drwx--x--x mh8117 students mh8117
+drwxr-xr-x mh8117 students share
+drwxr-xr-x mh8117 students v3_adapter
+drwxr-xr-x mh8117 students 20261126T212833Z
+-rw-r--r-- mh8117 students adapter_model.safetensors
+2f666d0b01a2c411612b5c22ada82fc5be5253299886c7b7336b1d2db786f44d  /mnt/nas/students/mh8117/share/v3_adapter/20261126T212833Z/adapter_model.safetensors
+FIX_DONE
