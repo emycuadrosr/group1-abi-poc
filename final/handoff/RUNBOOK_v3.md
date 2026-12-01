@@ -168,10 +168,18 @@ Followed this runbook in a new folder (`~/v3_runbook_dryrun`) filled only from t
   Step 2c now says the folder must be readable by the `students` group.
 
 ## Independent rerun record
-Status: **Awaiting independent DGX rerun**.
-- Teammate and date:
-- DGX host, job id, sha256 check:
-- LoRA part (fields, latency):
-- 32B part (fields, latency):
-- check_v3_case.py result:
+Status: **Done. Reproduced on all 5 fields.**
+- Teammate and date: Emy Cuadros Rayme (did not build v3), 30 Nov to 1 Dec 2026; LoRA job finished 2026-12-01 22:06 UTC.
+- DGX host, job id, sha256 check: JupyterHub terminal on spark-1338; LoRA Slurm job 435 on the GPU. Files came from a
+  tarball of the 12 files (no git on the DGX); `sha256sum -c` 12 of 12 OK. Shared adapter sha256 `2f666d0b01a2…` matches.
+- LoRA part (fields, latency): Prepaid card / Prepaid Fraud & Security / Yes / Yes / A01, identical to the frozen run;
+  case 7.4 s, load plus inference 178 s (author: 88 s).
+- 32B part (fields, latency): Prepaid card / Prepaid Funding Operations / Yes / Yes / A01, identical to the frozen run;
+  15.9 s. Handoff note present, same facts, worded differently in two phrases ("verify the transfer details" and
+  "inability to access funds"); the shared service is not deterministic for free text.
+- check_v3_case.py result: `RESULT: REPRODUCED - v3 answer identical to the frozen fresh run on all 5 fields`; rules fired: none, as frozen.
 - Missing or unclear instructions:
+  1. Step 2c (fixed in `50c3bb7`): the shared adapter was not readable from another student account. Teammates are
+     in the same `students` group, so Linux applied the group bits (`---`), not the "others" bits. Found with
+     `namei -l`; fixed by the author with `chmod g+x` on the home folder and `chmod -R g+rX` on `share/`.
+  2. Load time on the GPU can be about twice the author's figure; plan the demo slot accordingly.
