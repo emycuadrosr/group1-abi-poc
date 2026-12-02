@@ -60,3 +60,27 @@ v2 on all 200 cases (first test + fresh, both run frozen): fraud 49/53, escalati
 drafts fully correct 29/113 (26%). The first sample was a favorable draw.
 
 Limits: synthetic, rule-generated labels; 100 cases per sample; no human timing test; active prompt injection untested.
+
+## Frontier model comparison (Claude, in a chat, 2 Dec)
+
+Same 100 fresh complaints, same prompt v2 and catalog, narratives only (no labels), 4 batches of 25 in one new chat
+outside the project; answers saved verbatim in `final/frontier/answers/`; scored by `final/frontier/score_frontier.py`
+→ `final/results/frontier_score_fresh.csv`. A chat is not as controlled as an API call (no temperature setting,
+batched context), so read this as an indicative comparison.
+
+| Fresh 100 | v2 (32B, floor + lookup) | Claude chat, same post-processing | v3 |
+|---|---|---|---|
+| Product | 80 | **87** | 81 |
+| Routing | 28 | 34 | **42** |
+| Fraud caught / false flags | 25/27 · 9 | 23/27 · 6 | 25/27 · 9 |
+| Escalations caught / sent to a specialist | 28/38 · 47 | 29/38 · 47 | 29/38 · 51 |
+| Next action | 52 | 50 | 49 |
+| All 5 correct | 17 | 19 | **25** |
+| Drafts fully correct, not escalated | 12/53 | 9/53 | 10/49 |
+
+Reading: a frontier model does about as well as our 32B (a little better on product and with fewer fraud flags, a
+little worse on catching fraud), and our small LoRA model still routes better. No model gets near the 37% drafting
+break-even. This supports the ceiling finding: the labels depend on form fields that are not in the complaint text,
+so a stronger model does not fix drafting. Cost at our measured tokens: about $0.003 (Sonnet-class) to $0.007
+(Opus-class) per complaint, against $0.54 on the DGX in the instructor's frame; either way, cents next to $9.00 of
+staff time. Sending complaint text to an outside API needs the bank's approval.
