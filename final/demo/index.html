@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complaint Review Workbench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0B1F33;--paper:#F6F8FB;--soft:#475569;--blue:#2F5BEA;--line:#DDE3EC;--mist:#EEF3FF;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#146C43;--grnbg:#E6F4EC}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:#F6F8FB;padding:12px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font:800 18px Manrope,Arial,sans-serif;margin:0}.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
+.pill.live{background:#1E7F4F}.pill.off{background:#8A5A00}
+.metrics{display:flex;gap:10px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.m{background:var(--mist);border-radius:10px;padding:6px 12px}.m b{font:800 16px Manrope,Arial,sans-serif;display:block}.m span{font-size:11px;color:var(--soft)}
+main{display:grid;grid-template-columns:300px minmax(0,1fr) 440px;gap:14px;padding:14px 22px;align-items:start}
+@media(max-width:1200px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,31,51,.05)}
+.panel h2{font:700 12px Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#queue{max-height:560px;overflow:auto}.q{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}.q:hover{background:#F9FBFF}.q.on{background:var(--mist);box-shadow:inset 4px 0 0 var(--blue)}
+.q b{font-size:13px}.q p{margin:3px 0 5px;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px}.t-f{background:var(--redbg);color:var(--red)}.t-e{background:var(--ambbg);color:var(--amb)}.t-s{background:var(--grnbg);color:var(--grn)}.t-d{background:var(--mist);color:var(--blue)}.t-m{background:#EEE;color:#333}
+.box{padding:14px 16px}textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#FCFDFE;resize:vertical}
+.btn{font:600 14px Inter,Arial,sans-serif;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red);border-color:#F3C4BF}.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.meta{color:var(--soft);font-size:12px}
+.field{padding:10px 16px;border-bottom:1px solid var(--line)}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
+select{width:100%;font:500 14px Inter,Arial,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11px;color:var(--soft);margin-top:3px}
+.alert{margin:12px 16px;padding:11px 12px;border-radius:10px;font-size:13px}.alert.f{background:var(--redbg);color:var(--red)}.alert.e{background:var(--ambbg);color:var(--amb)}.alert.s{background:var(--grnbg);color:var(--grn)}.alert.m{background:#F1F2F4;color:#333}
+.note{font-size:13px;line-height:1.5;background:#FAFBFD;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px}
+.timer{font:800 16px Manrope,Arial,sans-serif}.log{font-size:12px;color:var(--soft);padding:10px 16px;line-height:1.6;max-height:140px;overflow:auto}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;max-width:90vw}
+</style></head><body>
+<header><h1>Complaint Review Workbench</h1><span class="pill">Engine v3 · frozen a20b8bc</span><span class="pill" id="mode">…</span><span class="pill" style="margin-left:auto">Suggestions only · the employee decides</span></header>
+<div class="metrics" aria-label="Pilot measures">
+<div class="m"><b id="mN">0</b><span>reviewed</span></div><div class="m"><b id="mT">–</b><span>median review time</span></div>
+<div class="m"><b id="mE">–</b><span>approved with edits</span></div><div class="m"><b id="mS">–</b><span>sent to specialist</span></div><div class="m"><b id="mM">0</b><span>manual review</span></div>
+<button class="btn" onclick="exportCsv()" style="margin-left:auto">Export decisions (CSV)</button></div>
+<main>
+<section class="panel"><h2>Incoming complaints</h2>
+<div class="tabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="fraud">Fraud</button><button class="tab" data-f="esc">Escalate</button><button class="tab" data-f="std">Standard</button><button class="tab" data-f="done">Reviewed</button></div>
+<div id="queue"></div><div class="box"><button class="btn primary" style="width:100%" onclick="newComplaint()">+ New complaint (live)</button></div></section>
+<section class="panel"><h2 id="ctitle">Complaint</h2><div class="box">
+<textarea id="text" aria-label="Complaint text"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="runbtn" onclick="run()">Run engine</button><span class="meta" id="runmeta"></span></div></div></section>
+<section class="panel" id="sugg"><h2>Engine suggestion · review and decide</h2>
+<div id="alert"></div>
+<div class="field"><label for="product">Product</label><select id="product"></select><div class="src" id="srcA"></div></div>
+<div class="field"><label for="routing">Route to team</label><select id="routing"></select><div class="src" id="srcB"></div></div>
+<div class="field"><div class="row"><div style="flex:1"><label for="fraud">Fraud</label><select id="fraud"><option>Yes</option><option>No</option></select></div><div style="flex:1"><label for="esc">Escalate to specialist</label><select id="esc"><option>Yes</option><option>No</option></select></div></div><div class="src">From the large model (Qwen 32B) and the safety rules</div></div>
+<div class="field"><label for="action">Next action</label><select id="action"></select><div class="src" id="atext"></div></div>
+<div class="field" id="notewrap"><label>Handoff note for the specialist (internal)</label><div class="note" id="note" contenteditable="true"></div><div class="src">Written by Qwen 32B; editable. Never sent to the customer.</div></div>
+<div class="field"><label>Customer acknowledgement (draft, not sent)</label><div class="note" id="ack" contenteditable="true"></div><div class="src">Standard template by team; the employee decides whether and when to send it.</div></div>
+<div class="field row"><span class="meta">Review time</span><span class="timer" id="timer">00:00</span><span class="meta">recorded for the pilot</span></div>
+<div class="box row"><button class="btn primary" onclick="decide('Approved')">Approve</button><button class="btn" onclick="decide('Approved with edits')">Save my edits</button><button class="btn danger" onclick="decide('Sent to specialist')">Send to specialist</button></div>
+<div class="log" id="log"></div></section>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);let S=null,cases=[],cur=null,flt='all',t0=0,tick=null,decisions=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ACK={'Card Fraud & Security':'we have flagged it for our fraud team, who will review your account and contact you','Prepaid Fraud & Security':'we have flagged it for our fraud team, who will review your card and contact you','Transfer Fraud & Scams':'we have flagged it for our fraud team, who will review the transfer and contact you'};
+function ackText(c){const why=c.fraud==='Yes'?(ACK[c.routing]||'we have flagged it for our fraud team, who will contact you'):c.escalation==='Yes'?'a specialist will review it with priority and contact you':`it has been assigned to our ${c.routing} team for review`;return `Thank you for contacting us. We received your complaint (reference ${c.id}), and ${why}. You do not need to do anything else right now.`}
+function fill(sel,opts,v){sel.innerHTML=opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');sel.classList.remove('changed')}
+function tags(c){if(c.done)return `<span class="tag t-d">${esc(c.done)}</span>`;if(c.manual)return '<span class="tag t-m">Manual review</span>';return (c.fraud==='Yes'?'<span class="tag t-f">Fraud</span>':'')+(c.escalation==='Yes'?'<span class="tag t-e">Escalate</span>':'<span class="tag t-s">Standard</span>')}
+function show(c){return flt==='all'||(flt==='fraud'&&c.fraud==='Yes')||(flt==='esc'&&c.escalation==='Yes')||(flt==='std'&&c.escalation==='No'&&!c.manual)||(flt==='done'&&c.done)}
+function renderQueue(){$('queue').innerHTML=cases.map((c,k)=>show(c)?`<div class="q${cur===k?' on':''}" data-k="${k}"><b>${esc(c.id)}</b> · ${esc(c.product||'—')}<p>${esc(c.text)}</p>${tags(c)}</div>`:'').join('')||'<div class="box meta">No complaints in this view.</div>'}
+$('queue').addEventListener('click',e=>{const q=e.target.closest('.q');if(q)openCase(+q.dataset.k)});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');flt=b.dataset.f;renderQueue()}));
+function openCase(k){cur=k;const c=cases[k];renderQueue();$('ctitle').textContent='Complaint '+c.id;$('text').value=c.text;$('text').readOnly=true;$('runmeta').textContent=c.secs?`Engine answer in ${c.secs.toFixed?c.secs.toFixed(1):c.secs} s · ${c.engine}`:c.engine||'';paint(c)}
+function paint(c){$('sugg').style.opacity=1;
+if(c.manual){$('alert').innerHTML=`<div class="alert m"><b>Manual review.</b> ${esc(c.reason)} The employee classifies this complaint by hand.</div>`;['product','routing','action'].forEach(id=>fill($(id),['(choose)'].concat(id==='product'?S.products:id==='routing'?S.routes:Object.keys(S.actions)),'(choose)'));$('note').textContent='';$('ack').textContent='';$('srcA').textContent=$('srcB').textContent='';$('atext').textContent='';startTimer();return}
+fill($('product'),S.products,c.product);fill($('routing'),S.routes,c.routing);$('fraud').value=c.fraud;$('esc').value=c.escalation;fill($('action'),Object.keys(S.actions),c.next_action);
+const lora=/^v3/.test(c.engine||'');$('srcA').textContent=$('srcB').textContent=lora?'From the trained small model (Qwen 7B + LoRA)':'Live: from Qwen 32B (the LoRA part runs as a GPU batch job)';
+$('atext').textContent=S.actions[c.next_action]||'';$('note').textContent=c.note||'';$('notewrap').style.display=c.escalation==='Yes'?'':'none';$('ack').textContent=ackText(c);
+const r=c.rules&&c.rules.length?' Rule fired: '+esc(c.rules.join(', '))+'.':'';
+$('alert').innerHTML=c.fraud==='Yes'?`<div class="alert f"><b>Possible fraud.</b> Route to fraud investigation with human review.${r} Read the complaint before approving.</div>`:c.escalation==='Yes'?`<div class="alert e"><b>Escalation suggested.</b> The customer may be harmed now.${r}</div>`:`<div class="alert s"><b>Standard handling suggested.</b> Check for serious harm or a short deadline before approving: the engine misses about 1 in 4 urgent cases.</div>`;
+startTimer();$('log').innerHTML='Suggestion shown '+new Date().toLocaleTimeString()+' · '+esc(c.engine||'')}
+function startTimer(){clearInterval(tick);t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
+['product','routing','fraud','esc','action'].forEach(id=>$(id).addEventListener('change',()=>{$(id).classList.add('changed');if(id==='action')$('atext').textContent=S.actions[$('action').value]||'';if(id==='esc')$('notewrap').style.display=$('esc').value==='Yes'?'':'none'}));
+function newComplaint(){cur=null;renderQueue();$('ctitle').textContent='New complaint';$('text').readOnly=false;$('text').value='';$('text').placeholder='Paste or type a customer complaint, then select Run engine.';$('text').focus();$('sugg').style.opacity=.35;$('alert').innerHTML='<div class="alert m">No suggestion yet.</div>';clearInterval(tick);$('timer').textContent='00:00';$('runmeta').textContent=S.live?'Live: runs on Qwen 32B on the DGX (about 10 to 20 s).':'Offline session: new text goes to manual review.';$('log').textContent=''}
+async function run(){if(cur!==null){toast('This complaint already has the saved v3 answer. Use + New complaint to run text live.');return}
+const text=$('text').value.trim();if(!text){toast('Type or paste a complaint first.');return}
+$('runbtn').disabled=true;const st=Date.now();const iv=setInterval(()=>$('runmeta').innerHTML=`<span class="spin"></span> Running on the DGX… ${Math.round((Date.now()-st)/1000)} s`,300);
+try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});const c=await r.json();
+const item=c.manual?{id:'MANUAL-'+new Date().toTimeString().slice(0,8).replace(/:/g,''),text,manual:true,reason:c.reason,engine:'manual review'}:c;
+cases.unshift(item);cur=0;renderQueue();$('text').readOnly=true;$('ctitle').textContent='Complaint '+item.id;$('runmeta').textContent=item.manual?'Engine unavailable: manual review.':`Engine answer in ${item.secs} s · ${item.engine}`;paint(item)}
+catch(e){toast('Could not reach the local demo server.')}finally{clearInterval(iv);$('runbtn').disabled=false}}
+function decide(what){if(cur===null){toast('Open a complaint first.');return}clearInterval(tick);const c=cases[cur],secs=Math.round((Date.now()-t0)/1000);
+const changed=['product','routing','fraud','esc','action'].filter(id=>$(id).classList.contains('changed'));
+const final={product:$('product').value,routing:$('routing').value,fraud:$('fraud').value,escalation:$('esc').value,next_action:$('action').value};
+c.done=changed.length&&what==='Approved'?'Approved with edits':what;decisions.push({id:c.id,decision:c.done,review_seconds:secs,fields_changed:changed.join(' '),engine:c.engine,manual:!!c.manual,...final,time:new Date().toISOString()});
+$('log').innerHTML+=`<br>${esc(c.done)} at ${new Date().toLocaleTimeString()} · review ${secs} s · ${changed.length?'changed: '+esc(changed.join(', ')):'no fields changed'}`;metrics();renderQueue();toast(c.done+'. Recorded for the pilot.')}
+function metrics(){const n=decisions.length;$('mN').textContent=n;if(!n)return;const t=decisions.map(d=>d.review_seconds).sort((a,b)=>a-b);$('mT').textContent=t[Math.floor(n/2)]+' s';
+$('mE').textContent=Math.round(100*decisions.filter(d=>d.fields_changed).length/n)+'%';$('mS').textContent=Math.round(100*decisions.filter(d=>d.decision==='Sent to specialist'||d.escalation==='Yes').length/n)+'%';$('mM').textContent=decisions.filter(d=>d.manual).length}
+function exportCsv(){if(!decisions.length){toast('No decisions yet.');return}const k=Object.keys(decisions[0]);const csv=[k.join(',')].concat(decisions.map(d=>k.map(x=>'"'+String(d[x]).replace(/"/g,'""')+'"').join(','))).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pilot_decisions.csv';a.click()}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800)}
+fetch('/api/state').then(r=>r.json()).then(s=>{S=s;cases=s.cases;$('mode').textContent=s.live?'Live: Qwen 32B connected':'Offline: saved results';$('mode').classList.add(s.live?'live':'off');renderQueue();if(cases.length)openCase(0)});
+}
+</script></body></html>
