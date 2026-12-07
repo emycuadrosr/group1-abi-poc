@@ -3,36 +3,56 @@
 <title>Complaint Review Workbench</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#0B1F33;--paper:#F6F8FB;--soft:#475569;--blue:#2F5BEA;--line:#DDE3EC;--mist:#EEF3FF;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#146C43;--grnbg:#E6F4EC}
-*{box-sizing:border-box;min-width:0}body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;background:var(--paper);color:var(--ink)}
-header{background:var(--ink);color:#F6F8FB;padding:12px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-header h1{font:800 18px Manrope,Arial,sans-serif;margin:0}.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
-.pill.live{background:#1E7F4F}.pill.off{background:#8A5A00}
-.metrics{display:flex;gap:10px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.m{background:var(--mist);border-radius:10px;padding:6px 12px}.m b{font:800 16px Manrope,Arial,sans-serif;display:block}.m span{font-size:11px;color:var(--soft)}
-main{display:grid;grid-template-columns:300px minmax(0,1fr) 440px;gap:14px;padding:14px 22px;align-items:start}
-@media(max-width:1200px){main{grid-template-columns:1fr}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(11,31,51,.05)}
-.panel h2{font:700 12px Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#queue{max-height:560px;overflow:auto}.q{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}.q:hover{background:#F9FBFF}.q.on{background:var(--mist);box-shadow:inset 4px 0 0 var(--blue)}
-.q b{font-size:13px}.q p{margin:3px 0 5px;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px}.t-f{background:var(--redbg);color:var(--red)}.t-e{background:var(--ambbg);color:var(--amb)}.t-s{background:var(--grnbg);color:var(--grn)}.t-d{background:var(--mist);color:var(--blue)}.t-m{background:#EEE;color:#333}
-.box{padding:14px 16px}textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#FCFDFE;resize:vertical}
-.btn{font:600 14px Inter,Arial,sans-serif;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.danger{color:var(--red);border-color:#F3C4BF}.btn:disabled{opacity:.5;cursor:default}
+/* VOICE calm, exact, bank-operations grade · IDEA a case-management console · PICTURE the selected case as one decision card · COLOUR deep navy rail, white work surface, one blue accent, status colours only for risk · TYPE Manrope headings, Inter text · LAYOUT rail | queue | case | decision */
+:root{--ink:#0B1F33;--ink2:#1C3350;--paper:#F3F5F9;--card:#FFFFFF;--soft:#5B6B80;--blue:#2F5BEA;--blue2:#E9EFFE;--line:#E3E8EF;--red:#B42318;--redbg:#FEF1EF;--amb:#8A5A00;--ambbg:#FFF6E0;--grn:#146C43;--grnbg:#EAF6EF;--sh:0 1px 2px rgba(11,31,51,.06),0 10px 30px rgba(11,31,51,.06)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:72px 1fr}
+.rail{background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:22px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3D6BFF,#2F5BEA 60%,#1B3FAE);display:grid;place-items:center;color:#fff;font:800 16px Manrope,Arial,sans-serif;box-shadow:0 6px 18px rgba(47,91,234,.45)}
+.ri{width:52px;height:36px;border-radius:10px;display:grid;place-items:center;color:#8FA3BF;font-size:12px;text-decoration:none}.ri:hover,.ri.on{background:var(--ink2);color:#fff}
+.app{display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:16px 26px 0;flex-wrap:wrap}
+header h1{font:800 20px Manrope,Arial,sans-serif;margin:0;letter-spacing:-.01em}.sub{color:var(--soft);font-size:13px}
+.pill{font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--soft)}
+.pill.live{background:var(--grnbg);border-color:#BFE3CF;color:var(--grn)}.pill.off{background:var(--ambbg);border-color:#F1D9A6;color:var(--amb)}
+.pill.live::before,.pill.off::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:12px;padding:16px 26px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--sh)}.m b{font:800 22px Manrope,Arial,sans-serif;display:block;letter-spacing:-.02em}.m span{font-size:12px;color:var(--soft)}
+main{display:grid;grid-template-columns:320px minmax(0,1fr) 440px;gap:16px;padding:0 26px 26px;align-items:start}
+@media(max-width:1250px){main{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.panel h2{font:700 12px Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0;padding:14px 18px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#FAFBFD}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font:600 12px Inter,Arial,sans-serif;color:var(--soft);cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#queue{max-height:600px;overflow:auto}
+.q{padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:background .15s}.q:hover{background:#F8FAFF}
+.q.on{background:var(--blue2)}.q.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--blue)}
+.q b{font:700 13px Manrope,Arial,sans-serif}.q .pr{color:var(--soft);font-size:12px}.q p{margin:4px 0 7px;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:4px}.t-f{background:var(--redbg);color:var(--red)}.t-e{background:var(--ambbg);color:var(--amb)}.t-s{background:var(--grnbg);color:var(--grn)}.t-d{background:var(--blue2);color:var(--blue)}.t-m{background:#EEF0F3;color:#333}
+.box{padding:16px 18px}
+textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;padding:16px;font:15px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:#FBFCFE;resize:vertical}
+textarea:focus,select:focus,.note:focus,.btn:focus-visible{outline:3px solid rgba(47,91,234,.25);outline-offset:1px}
+.btn{font:600 14px Inter,Arial,sans-serif;border-radius:11px;padding:10px 18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:42px;transition:transform .05s,box-shadow .15s}
+.btn:hover{box-shadow:0 2px 8px rgba(11,31,51,.08)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,91,234,.28)}.btn.danger{color:var(--red);border-color:#F4C7C1}.btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.meta{color:var(--soft);font-size:12px}
-.field{padding:10px 16px;border-bottom:1px solid var(--line)}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
-select{width:100%;font:500 14px Inter,Arial,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
-select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11px;color:var(--soft);margin-top:3px}
-.alert{margin:12px 16px;padding:11px 12px;border-radius:10px;font-size:13px}.alert.f{background:var(--redbg);color:var(--red)}.alert.e{background:var(--ambbg);color:var(--amb)}.alert.s{background:var(--grnbg);color:var(--grn)}.alert.m{background:#F1F2F4;color:#333}
-.note{font-size:13px;line-height:1.5;background:#FAFBFD;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px}
-.timer{font:800 16px Manrope,Arial,sans-serif}.log{font-size:12px;color:var(--soft);padding:10px 16px;line-height:1.6;max-height:140px;overflow:auto}
+.field{padding:11px 18px;border-bottom:1px solid var(--line)}.field label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);margin-bottom:5px}
+select{width:100%;font:600 14px Inter,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fff}
+select.changed{border-color:var(--blue);background:var(--blue2)}.src{font-size:11px;color:var(--soft);margin-top:4px}
+.alert{margin:14px 18px 4px;padding:13px 14px;border-radius:12px;font-size:13px;border:1px solid transparent}.alert b{display:block;font:800 15px Manrope,Arial,sans-serif;margin-bottom:2px}
+.alert.f{background:var(--redbg);color:var(--red);border-color:#F6CFC9}.alert.e{background:var(--ambbg);color:var(--amb);border-color:#F1D9A6}.alert.s{background:var(--grnbg);color:var(--grn);border-color:#BFE3CF}.alert.m{background:#F1F3F6;color:#333;border-color:var(--line)}
+.note{font-size:13px;line-height:1.55;background:#FAFBFD;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.timer{font:800 18px Manrope,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.decide{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.85),#fff 30%);border-top:1px solid var(--line)}
+.log{font-size:12px;color:var(--soft);padding:10px 18px 14px;line-height:1.7;max-height:140px;overflow:auto}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}@keyframes s{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;max-width:90vw}
+#sugg{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:13px;display:none;max-width:90vw;box-shadow:var(--sh)}
 </style></head><body>
-<header><h1>Complaint Review Workbench</h1><span class="pill">Engine v3 · frozen a20b8bc</span><span class="pill" id="mode">…</span><span class="pill" style="margin-left:auto">Suggestions only · the employee decides</span></header>
-<div class="metrics" aria-label="Pilot measures">
+<nav class="rail" aria-label="Sections"><div class="logo">G1</div><a class="ri on" href="#queue" title="Review queue">Queue</a><a class="ri" href="#metrics" title="Pilot measures">Pilot</a><a class="ri" href="#log" title="Audit trail">Audit</a></nav>
+<div class="app">
+<header><div><h1>Complaint Review Workbench</h1><div class="sub">Group 1 proof of concept · suggestions only, the employee decides every case</div></div><span class="pill" style="margin-left:auto">Engine v3 · frozen a20b8bc</span><span class="pill" id="mode">…</span></header>
+<div class="metrics" id="metrics" aria-label="Pilot measures">
 <div class="m"><b id="mN">0</b><span>reviewed</span></div><div class="m"><b id="mT">–</b><span>median review time</span></div>
 <div class="m"><b id="mE">–</b><span>approved with edits</span></div><div class="m"><b id="mS">–</b><span>sent to specialist</span></div><div class="m"><b id="mM">0</b><span>manual review</span></div>
 <button class="btn" onclick="exportCsv()" style="margin-left:auto">Export decisions (CSV)</button></div>
@@ -52,9 +72,9 @@ select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11
 <div class="field" id="notewrap"><label>Handoff note for the specialist (internal)</label><div class="note" id="note" contenteditable="true"></div><div class="src">Written by Qwen 32B; editable. Never sent to the customer.</div></div>
 <div class="field"><label>Customer acknowledgement (draft, not sent)</label><div class="note" id="ack" contenteditable="true"></div><div class="src">Standard template by team; the employee decides whether and when to send it.</div></div>
 <div class="field row"><span class="meta">Review time</span><span class="timer" id="timer">00:00</span><span class="meta">recorded for the pilot</span></div>
-<div class="box row"><button class="btn primary" onclick="decide('Approved')">Approve</button><button class="btn" onclick="decide('Approved with edits')">Save my edits</button><button class="btn danger" onclick="decide('Sent to specialist')">Send to specialist</button></div>
+<div class="box row decide"><button class="btn primary" onclick="decide('Approved')">Approve</button><button class="btn" onclick="decide('Approved with edits')">Save my edits</button><button class="btn danger" onclick="decide('Sent to specialist')">Send to specialist</button></div>
 <div class="log" id="log"></div></section>
-</main><div class="toast" id="toast" role="status"></div>
+</main></div><div class="toast" id="toast" role="status"></div>
 <script>
 {
 const $=id=>document.getElementById(id);let S=null,cases=[],cur=null,flt='all',t0=0,tick=null,decisions=[];
@@ -64,7 +84,7 @@ function ackText(c){const why=c.fraud==='Yes'?(ACK[c.routing]||'we have flagged 
 function fill(sel,opts,v){sel.innerHTML=opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');sel.classList.remove('changed')}
 function tags(c){if(c.done)return `<span class="tag t-d">${esc(c.done)}</span>`;if(c.manual)return '<span class="tag t-m">Manual review</span>';return (c.fraud==='Yes'?'<span class="tag t-f">Fraud</span>':'')+(c.escalation==='Yes'?'<span class="tag t-e">Escalate</span>':'<span class="tag t-s">Standard</span>')}
 function show(c){return flt==='all'||(flt==='fraud'&&c.fraud==='Yes')||(flt==='esc'&&c.escalation==='Yes')||(flt==='std'&&c.escalation==='No'&&!c.manual)||(flt==='done'&&c.done)}
-function renderQueue(){$('queue').innerHTML=cases.map((c,k)=>show(c)?`<div class="q${cur===k?' on':''}" data-k="${k}"><b>${esc(c.id)}</b> · ${esc(c.product||'—')}<p>${esc(c.text)}</p>${tags(c)}</div>`:'').join('')||'<div class="box meta">No complaints in this view.</div>'}
+function renderQueue(){$('queue').innerHTML=cases.map((c,k)=>show(c)?`<div class="q${cur===k?' on':''}" data-k="${k}"><b>${esc(c.id)}</b> <span class="pr">· ${esc(c.product||'—')}</span><p>${esc(c.text)}</p>${tags(c)}</div>`:'').join('')||'<div class="box meta">No complaints in this view.</div>'}
 $('queue').addEventListener('click',e=>{const q=e.target.closest('.q');if(q)openCase(+q.dataset.k)});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');flt=b.dataset.f;renderQueue()}));
 function openCase(k){cur=k;const c=cases[k];renderQueue();$('ctitle').textContent='Complaint '+c.id;$('text').value=c.text;$('text').readOnly=true;$('runmeta').textContent=c.secs?`Engine answer in ${c.secs.toFixed?c.secs.toFixed(1):c.secs} s · ${c.engine}`:c.engine||'';paint(c)}
