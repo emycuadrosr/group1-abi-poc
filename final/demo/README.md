@@ -1,4 +1,4 @@
-# Live demo (reviewer workbench)
+# Live demo: Triage Desk (reviewer workbench)
 
 On a laptop with the NYU VPN on (the course Open WebUI is only reachable inside the NYU network):
 
