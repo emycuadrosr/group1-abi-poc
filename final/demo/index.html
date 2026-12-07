@@ -3,9 +3,9 @@
 <title>Triage Desk</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#1E1B2E;--paper:#F7F6FA;--soft:#5A566B;--blue:#5B3FD9;--line:#E2DFEA;--mist:#EFECFB;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#146C43;--grnbg:#E6F4EC}
+:root{--ink:#0B1F33;--paper:#F6F8FB;--soft:#475569;--blue:#2F5BEA;--line:#DDE3EC;--mist:#EEF3FF;--red:#B42318;--redbg:#FDECEA;--amb:#8A5A00;--ambbg:#FFF4DB;--grn:#146C43;--grnbg:#E6F4EC}
 *{box-sizing:border-box;min-width:0}body{margin:0;font:14px/1.5 Inter,Arial,sans-serif;background:var(--paper);color:var(--ink)}
-header{background:linear-gradient(90deg,#1E1B2E,#2E2650);color:#F6F8FB;padding:12px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{background:#0B1F33;color:#F6F8FB;padding:12px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header h1{font:800 18px Manrope,Arial,sans-serif;margin:0}.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
 .pill.live{background:#2E9C6A}.pill.off{background:#B7791F}
 .metrics{display:flex;gap:10px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -20,7 +20,7 @@ main{display:grid;grid-template-columns:300px minmax(0,1fr) 440px;gap:14px;paddi
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-right:4px}.t-f{background:var(--redbg);color:var(--red)}.t-e{background:var(--ambbg);color:var(--amb)}.t-s{background:var(--grnbg);color:var(--grn)}.t-d{background:var(--mist);color:var(--blue)}.t-m{background:#EEE;color:#333}
 .box{padding:14px 16px}textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 Inter,Arial,sans-serif;color:var(--ink);background:#FCFDFE;resize:vertical}
 .btn{font:600 14px Inter,Arial,sans-serif;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#4A31C2}.btn.danger{color:var(--red);border-color:#F3C4BF}.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#244BD0}.btn.danger{color:var(--red);border-color:#F3C4BF}.btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.meta{color:var(--soft);font-size:12px}
 .field{padding:10px 16px;border-bottom:1px solid var(--line)}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:4px}
 select{width:100%;font:500 14px Inter,Arial,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
