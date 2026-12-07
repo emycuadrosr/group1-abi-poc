@@ -22,3 +22,17 @@ Open http://localhost:8765 in the browser.
 
 Backup with no VPN or no login: `python3 final/demo/app.py --offline` (saved results only; new text goes to manual
 review). Standard library only; Python 3.9 or newer.
+
+## Evaluating the pilot file
+
+After reviewing some complaints, select **Export my decisions (CSV)**, then:
+
+```bash
+python3 final/demo/evaluate_pilot.py ~/Downloads/pilot_decisions.csv
+```
+
+It reports, against the business case targets: drafts accepted without changes (target 37% or more), median review
+time as is and with corrections (correction target 4 minutes or less), which fields get corrected most, manual
+review rate (proposed under 5%), and approvals faster than 20 seconds (possible approval without reading). Specialist
+load, missed fraud and confirmed extra fraud flags need the specialists' and fraud team's later answers.
+Edits to the handoff note count as a correction ("note").

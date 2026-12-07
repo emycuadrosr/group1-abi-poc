@@ -34,7 +34,7 @@ select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11
 <header><h1>Triage Desk</h1><span class="pill">Bank complaint review</span><span class="pill">Engine v3 · frozen a20b8bc</span><span class="pill" id="mode">…</span><span class="pill" style="margin-left:auto">Suggestions only · the employee decides</span></header>
 <div class="metrics" aria-label="Pilot measures">
 <div class="m"><b id="mN">0</b><span>reviewed</span></div><div class="m"><b id="mT">–</b><span>median review time</span></div>
-<div class="m"><b id="mE">–</b><span>approved with edits</span></div><div class="m"><b id="mS">–</b><span>sent to specialist</span></div><div class="m"><b id="mM">0</b><span>manual review</span></div>
+<div class="m"><b id="mE">–</b><span>approved with edits</span></div><div class="m"><b id="mS">–</b><span>sent to specialist</span></div><div class="m"><b id="mM">0</b><span>manual review</span></div><div class="m"><b id="mA">–</b><span>drafts accepted as is</span></div>
 <button class="btn" onclick="exportCsv()" style="margin-left:auto">Export my decisions (CSV)</button></div>
 <main>
 <section class="panel"><h2>Incoming complaints · pending review</h2>
@@ -87,12 +87,12 @@ const item=c.manual?{id:'MANUAL-'+new Date().toTimeString().slice(0,8).replace(/
 cases.unshift(item);cur=0;renderQueue();$('text').readOnly=true;$('ctitle').textContent='Complaint '+item.id;$('runmeta').textContent=item.manual?'Engine unavailable: manual review.':`Engine answer in ${item.secs} s · ${item.engine}`;paint(item)}
 catch(e){toast('Could not reach the local demo server.')}finally{clearInterval(iv);$('runbtn').disabled=false}}
 function decide(what){if(cur===null){toast('Open a complaint first.');return}clearInterval(tick);const c=cases[cur],secs=Math.round((Date.now()-t0)/1000);
-const changed=['product','routing','fraud','esc','action'].filter(id=>$(id).classList.contains('changed'));
+const changed=['product','routing','fraud','esc','action'].filter(id=>$(id).classList.contains('changed'));if(!c.manual&&c.escalation==='Yes'&&$('note').textContent.trim()!==(c.note||'').trim())changed.push('note');
 const final={product:$('product').value,routing:$('routing').value,fraud:$('fraud').value,escalation:$('esc').value,next_action:$('action').value};
 c.done=changed.length&&what==='Approved'?'Approved with edits':what;decisions.push({id:c.id,decision:c.done,review_seconds:secs,fields_changed:changed.join(' '),engine:c.engine,manual:!!c.manual,...final,time:new Date().toISOString()});
 $('log').innerHTML+=`<br>${esc(c.done)} at ${new Date().toLocaleTimeString()} · review ${secs} s · ${changed.length?'changed: '+esc(changed.join(', ')):'no fields changed'}`;metrics();renderQueue();toast(c.done+'. Recorded for the pilot.')}
 function metrics(){const n=decisions.length;$('mN').textContent=n;if(!n)return;const t=decisions.map(d=>d.review_seconds).sort((a,b)=>a-b);$('mT').textContent=t[Math.floor(n/2)]+' s';
-$('mE').textContent=Math.round(100*decisions.filter(d=>d.fields_changed).length/n)+'%';$('mS').textContent=Math.round(100*decisions.filter(d=>d.decision==='Sent to specialist'||d.escalation==='Yes').length/n)+'%';$('mM').textContent=decisions.filter(d=>d.manual).length}
+$('mE').textContent=Math.round(100*decisions.filter(d=>d.fields_changed).length/n)+'%';$('mS').textContent=Math.round(100*decisions.filter(d=>d.decision==='Sent to specialist'||d.escalation==='Yes').length/n)+'%';$('mM').textContent=decisions.filter(d=>d.manual).length;const dr=decisions.filter(d=>!d.manual&&d.escalation==='No');$('mA').textContent=dr.length?Math.round(100*dr.filter(d=>!d.fields_changed).length/dr.length)+'%':'–'}
 function exportCsv(){if(!decisions.length){toast('No decisions yet.');return}const k=Object.keys(decisions[0]);const csv=[k.join(',')].concat(decisions.map(d=>k.map(x=>'"'+String(d[x]).replace(/"/g,'""')+'"').join(','))).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pilot_decisions.csv';a.click()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800)}
