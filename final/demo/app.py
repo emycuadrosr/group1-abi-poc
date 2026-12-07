@@ -16,10 +16,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; FINAL = HERE.parent
-sys.path.insert(0, str(FINAL))
+sys.path.insert(0, str(FINAL)); sys.path.insert(0, str(HERE))
 from common import build_messages, parse_answer  # noqa: E402
 from v3 import rules, combine  # noqa: E402
 from score import with_lookup  # noqa: E402
+import evaluate_pilot  # noqa: E402  (same folder)
+LOG = HERE / "work" / "pilot_decisions.csv"
+COLS = ["id", "decision", "review_seconds", "pauses", "fields_changed", "engine", "manual", "product", "routing", "fraud", "escalation", "next_action", "reviewer", "time"]
 
 BASE = os.environ.get("OPENWEBUI_BASE", "http://172.22.42.174:8080"); MODEL = "qwen2.5-32b-instruct-fp8"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -76,12 +79,24 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             return self._send(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+        if self.path == "/api/report":
+            rows = list(csv.DictReader(open(LOG, encoding="utf-8"))) if LOG.exists() else []
+            return self._send(200, {"file": str(LOG), **(evaluate_pilot.compute(rows) if rows else {"n": 0})})
         if self.path == "/api/state":
             return self._send(200, {"live": TOKEN is not None, "cases": QUEUE, "products": CAT["products"],
                                     "routes": CAT["routing_destinations"], "actions": CAT["next_actions"]})
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        if self.path == "/api/decision":
+            n = int(self.headers.get("Content-Length", 0)); d = json.loads(self.rfile.read(n) or b"{}")
+            LOG.parent.mkdir(exist_ok=True); new = not LOG.exists()
+            with open(LOG, "a", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore")
+                if new:
+                    w.writeheader()
+                w.writerow({k: d.get(k, "") for k in COLS})
+            return self._send(200, {"saved": str(LOG)})
         if self.path != "/api/run":
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length", 0)); text = json.loads(self.rfile.read(n) or b"{}").get("text", "").strip()

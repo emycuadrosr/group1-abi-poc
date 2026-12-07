@@ -27,15 +27,17 @@ select{width:100%;font:500 14px Inter,Arial,sans-serif;padding:7px 9px;border:1p
 select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11px;color:var(--soft);margin-top:3px}
 .alert{margin:12px 16px;padding:11px 12px;border-radius:10px;font-size:13px}.alert.f{background:var(--redbg);color:var(--red)}.alert.e{background:var(--ambbg);color:var(--amb)}.alert.s{background:var(--grnbg);color:var(--grn)}.alert.m{background:#F1F2F4;color:#333}
 .note{font-size:13px;line-height:1.5;background:#FAFBFD;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px}
-.timer{font:800 16px Manrope,Arial,sans-serif}.log{font-size:12px;color:var(--soft);padding:10px 16px;line-height:1.6;max-height:140px;overflow:auto}
+.btn.sm{min-height:32px;padding:5px 12px;font-size:13px}.timer{font:800 16px Manrope,Arial,sans-serif}.log{font-size:12px;color:var(--soft);padding:10px 16px;line-height:1.6;max-height:140px;overflow:auto}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}@keyframes s{to{transform:rotate(360deg)}}
+.rep{position:fixed;inset:0;background:rgba(20,18,35,.45);display:grid;place-items:center;padding:20px}.rep[hidden]{display:none}.repc{background:#fff;border-radius:16px;max-width:760px;width:100%;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.rt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.rt td,.rt th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}.rt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ok{color:var(--grn);font-weight:600}.no{color:var(--red);font-weight:600}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;max-width:90vw}
 </style></head><body>
 <header><h1>Triage Desk</h1><span class="pill">Bank complaint review</span><span class="pill">Engine v3 · frozen a20b8bc</span><span class="pill" id="mode">…</span><span class="pill" style="margin-left:auto">Suggestions only · the employee decides</span></header>
 <div class="metrics" aria-label="Pilot measures">
 <div class="m"><b id="mN">0</b><span>reviewed</span></div><div class="m"><b id="mT">–</b><span>median review time</span></div>
 <div class="m"><b id="mE">–</b><span>approved with edits</span></div><div class="m"><b id="mS">–</b><span>sent to specialist</span></div><div class="m"><b id="mM">0</b><span>manual review</span></div><div class="m"><b id="mA">–</b><span>drafts accepted as is</span></div>
-<button class="btn" onclick="exportCsv()" style="margin-left:auto">Export my decisions (CSV)</button></div>
+<button class="btn primary" onclick="report()" style="margin-left:auto">Pilot report</button><button class="btn" onclick="exportCsv()">Export my decisions (CSV)</button></div>
 <main>
 <section class="panel"><h2>Incoming complaints · pending review</h2>
 <div class="tabs"><button class="tab on" data-f="all">All</button><button class="tab" data-f="fraud">Fraud</button><button class="tab" data-f="esc">Escalate</button><button class="tab" data-f="std">Standard</button><button class="tab" data-f="done">Reviewed</button></div>
@@ -51,10 +53,11 @@ select.changed{border-color:var(--blue);background:var(--mist)}.src{font-size:11
 <div class="field"><label for="action">Next action</label><select id="action"></select><div class="src" id="atext"></div></div>
 <div class="field" id="notewrap"><label>Handoff note for the specialist (internal)</label><div class="note" id="note" contenteditable="true"></div><div class="src">Written by Qwen 32B; editable. Never sent to the customer.</div></div>
 <div class="field"><label>Customer acknowledgement (draft, not sent)</label><div class="note" id="ack" contenteditable="true"></div><div class="src">Standard template by team; the employee decides whether and when to send it.</div></div>
-<div class="field row"><span class="meta">Review time</span><span class="timer" id="timer">00:00</span><span class="meta">recorded for the pilot</span></div>
+<div class="field row"><span class="meta">Review time</span><span class="timer" id="timer">00:00</span><button class="btn sm" id="tbtn" onclick="toggleTimer()">Start review</button><button class="btn sm" onclick="resetTimer()">Restart</button><span class="meta" id="tstate">not started</span></div>
 <div class="box row"><button class="btn primary" onclick="decide('Approved')">Approve</button><button class="btn" onclick="decide('Approved with edits')">Approve with my edits</button><button class="btn danger" onclick="decide('Sent to specialist')">Escalate to specialist</button></div><div class="box meta" style="padding-top:0">Approve sends the case to the team selected above. Approve with my edits does the same with your changes, which are recorded. Escalate to specialist sends it to the escalation queue with the handoff note. Nothing goes to the customer automatically.</div>
 <div class="log" id="log"></div></section>
-</main><div class="toast" id="toast" role="status"></div>
+</main><div id="rep" class="rep" role="dialog" aria-label="Pilot report" hidden><div class="repc"><div class="row"><h2 style="border:0;padding:0;flex:1">Pilot report · all saved decisions</h2><button class="btn sm" onclick="$('rep').hidden=true">Close</button></div><div id="repb"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 {
 const $=id=>document.getElementById(id);let S=null,cases=[],cur=null,flt='all',t0=0,tick=null,decisions=[];
@@ -76,9 +79,18 @@ $('atext').textContent=S.actions[c.next_action]||'';$('note').textContent=c.note
 const r=c.rules&&c.rules.length?' Rule fired: '+esc(c.rules.join(', '))+'.':'';
 $('alert').innerHTML=c.fraud==='Yes'?`<div class="alert f"><b>Possible fraud.</b> Route to fraud investigation with human review.${r} Read the complaint before approving.</div>`:c.escalation==='Yes'?`<div class="alert e"><b>Escalation suggested.</b> The customer may be harmed now.${r}</div>`:`<div class="alert s"><b>Standard handling suggested.</b> Check for serious harm or a short deadline before approving: the engine misses about 1 in 4 urgent cases.</div>`;
 startTimer();$('log').innerHTML='Suggestion shown '+new Date().toLocaleTimeString()+' · '+esc(c.engine||'')}
-function startTimer(){clearInterval(tick);t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
-['product','routing','fraud','esc','action'].forEach(id=>$(id).addEventListener('change',()=>{$(id).classList.add('changed');if(id==='action')$('atext').textContent=S.actions[$('action').value]||'';if(id==='esc')$('notewrap').style.display=$('esc').value==='Yes'?'':'none'}));
-function newComplaint(){cur=null;renderQueue();$('ctitle').textContent='New complaint';$('text').readOnly=false;$('text').value='';$('text').placeholder='Paste or type a customer complaint, then select Run engine.';$('text').focus();$('sugg').style.opacity=.35;$('alert').innerHTML='<div class="alert m">No suggestion yet.</div>';clearInterval(tick);$('timer').textContent='00:00';$('runmeta').textContent=S.live?'Live: runs on Qwen 32B on the DGX (about 10 to 20 s).':'Offline session: new text goes to manual review.';$('log').textContent=''}
+let acc=0,runAt=0,pauses=0;
+function fmtT(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function elapsed(){return Math.floor((acc+(runAt?Date.now()-runAt:0))/1000)}
+function draw(){$('timer').textContent=fmtT(elapsed())}
+function setT(state){$('tstate').textContent=state;$('tbtn').textContent=runAt?'Pause':(acc?'Resume':'Start review')}
+function startTimer(){clearInterval(tick);acc=0;runAt=0;pauses=0;draw();setT('starts when you begin reading or editing')}
+function go(){if(runAt)return;runAt=Date.now();tick=setInterval(draw,500);setT('running')}
+function toggleTimer(){if(runAt){acc+=Date.now()-runAt;runAt=0;clearInterval(tick);pauses++;draw();setT('paused')}else go()}
+function resetTimer(){clearInterval(tick);acc=0;runAt=0;pauses=0;draw();setT('restarted · not running')}
+['sugg','text'].forEach(id=>$(id).addEventListener('pointerdown',e=>{if(cur!==null&&!e.target.closest('#tbtn')&&!runAt&&!acc)go()}));
+['product','routing','fraud','esc','action'].forEach(id=>$(id).addEventListener('change',()=>{if(cur!==null&&!runAt&&!acc)go();$(id).classList.add('changed');if(id==='action')$('atext').textContent=S.actions[$('action').value]||'';if(id==='esc')$('notewrap').style.display=$('esc').value==='Yes'?'':'none'}));
+function newComplaint(){cur=null;renderQueue();$('ctitle').textContent='New complaint';$('text').readOnly=false;$('text').value='';$('text').placeholder='Paste or type a customer complaint, then select Run engine.';$('text').focus();$('sugg').style.opacity=.35;$('alert').innerHTML='<div class="alert m">No suggestion yet.</div>';resetTimer();$('runmeta').textContent=S.live?'Live: runs on Qwen 32B on the DGX (about 10 to 20 s).':'Offline session: new text goes to manual review.';$('log').textContent=''}
 async function run(){if(cur!==null){toast('This complaint already has the saved v3 answer. Use + New complaint to run text live.');return}
 const text=$('text').value.trim();if(!text){toast('Type or paste a complaint first.');return}
 $('runbtn').disabled=true;const st=Date.now();const iv=setInterval(()=>$('runmeta').innerHTML=`<span class="spin"></span> Running on the DGX… ${Math.round((Date.now()-st)/1000)} s`,300);
@@ -86,13 +98,26 @@ try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'appli
 const item=c.manual?{id:'MANUAL-'+new Date().toTimeString().slice(0,8).replace(/:/g,''),text,manual:true,reason:c.reason,engine:'manual review',channel:'Entered by employee'}:{...c,channel:'Entered by employee'};
 cases.unshift(item);cur=0;renderQueue();$('text').readOnly=true;$('ctitle').textContent='Complaint '+item.id;$('runmeta').textContent=item.manual?'Engine unavailable: manual review.':`Engine answer in ${item.secs} s · ${item.engine}`;paint(item)}
 catch(e){toast('Could not reach the local demo server.')}finally{clearInterval(iv);$('runbtn').disabled=false}}
-function decide(what){if(cur===null){toast('Open a complaint first.');return}clearInterval(tick);const c=cases[cur],secs=Math.round((Date.now()-t0)/1000);
+function decide(what){if(cur===null){toast('Open a complaint first.');return}const c=cases[cur];if(runAt){acc+=Date.now()-runAt;runAt=0}clearInterval(tick);const secs=Math.round(acc/1000);setT('stopped');
 const changed=['product','routing','fraud','esc','action'].filter(id=>$(id).classList.contains('changed'));if(!c.manual&&c.escalation==='Yes'&&$('note').textContent.trim()!==(c.note||'').trim())changed.push('note');
 const final={product:$('product').value,routing:$('routing').value,fraud:$('fraud').value,escalation:$('esc').value,next_action:$('action').value};
-c.done=changed.length&&what==='Approved'?'Approved with edits':what;decisions.push({id:c.id,decision:c.done,review_seconds:secs,fields_changed:changed.join(' '),engine:c.engine,manual:!!c.manual,...final,time:new Date().toISOString()});
+c.done=changed.length&&what==='Approved'?'Approved with edits':what;const rec={id:c.id,decision:c.done,review_seconds:secs,pauses,fields_changed:changed.join(' '),engine:c.engine,manual:!!c.manual,...final,reviewer:'demo',time:new Date().toISOString()};decisions.push(rec);fetch('/api/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>toast('Could not save to the pilot log; use Export.'));
 $('log').innerHTML+=`<br>${esc(c.done)} at ${new Date().toLocaleTimeString()} · review ${secs} s · ${changed.length?'changed: '+esc(changed.join(', ')):'no fields changed'}`;metrics();renderQueue();toast(c.done+'. Recorded for the pilot.')}
 function metrics(){const n=decisions.length;$('mN').textContent=n;if(!n)return;const t=decisions.map(d=>d.review_seconds).sort((a,b)=>a-b);$('mT').textContent=t[Math.floor(n/2)]+' s';
 $('mE').textContent=Math.round(100*decisions.filter(d=>d.fields_changed).length/n)+'%';$('mS').textContent=Math.round(100*decisions.filter(d=>d.decision==='Sent to specialist'||d.escalation==='Yes').length/n)+'%';$('mM').textContent=decisions.filter(d=>d.manual).length;const dr=decisions.filter(d=>!d.manual&&d.escalation==='No');$('mA').textContent=dr.length?Math.round(100*dr.filter(d=>!d.fields_changed).length/dr.length)+'%':'–'}
+window.$=$;
+async function report(){const r=await (await fetch('/api/report')).json();const pc=x=>x==null?'–':Math.round(100*x)+'%';const mn=x=>x==null?'–':(x/60).toFixed(1)+' min';const v=(ok)=>ok==null?'':ok?'<span class="ok">meets target</span>':'<span class="no">misses target</span>';
+$('repb').innerHTML=!r.n?'<p class="meta">No decisions saved yet. Review a few complaints first.</p>':`<p class="meta">${r.n} reviewed · ${r.engine} with an engine suggestion · ${r.manual} manual review · saved in ${esc(r.file)}</p>
+<table class="rt"><tr><th>Measure</th><th>Result</th><th>Target</th><th></th></tr>
+<tr><td>Drafts accepted without changes (not escalated)</td><td class="n">${r.drafts_clean}/${r.drafts} · ${pc(r.drafts_clean_rate)}</td><td>37% or more</td><td>${v(r.drafts_clean_rate==null?null:r.drafts_clean_rate>=.37)}</td></tr>
+<tr><td>Median review time, corrected drafts</td><td class="n">${mn(r.median_corrected_s)}</td><td>4 min or less</td><td>${v(r.median_corrected_s==null?null:r.median_corrected_s<=240)}</td></tr>
+<tr><td>Median review time, accepted as is</td><td class="n">${mn(r.median_as_is_s)}</td><td>about 3 min</td><td></td></tr>
+<tr><td>Fields corrected most</td><td class="n">${r.fields.length?r.fields.map(f=>esc(f[0])+' '+f[1]).join(', '):'none'}</td><td>diagnostic</td><td></td></tr>
+<tr><td>Manual review (engine unavailable)</td><td class="n">${pc(r.manual_rate)}</td><td>under 5% (proposed)</td><td>${v(r.manual_rate==null?null:r.manual_rate<.05)}</td></tr>
+<tr><td>Approvals under 20 s (possible approval without reading)</td><td class="n">${r.fast}/${r.engine}</td><td>as low as possible</td><td></td></tr>
+<tr><td>Sent to a specialist</td><td class="n">${r.escalated}/${r.n}</td><td>needs specialist confirmation</td><td></td></tr></table>
+<p class="meta" style="margin-top:12px">Pending from later answers: specialist load against confirmed urgency (1.5x or less), missed fraud (zero), extra fraud flags confirmed by the fraud team (more than half). Baseline: the same staff's time without the engine.</p>`;$('rep').hidden=false}
+window.report=report;window.toggleTimer=toggleTimer;window.resetTimer=resetTimer;
 function exportCsv(){if(!decisions.length){toast('No decisions yet.');return}const k=Object.keys(decisions[0]);const csv=[k.join(',')].concat(decisions.map(d=>k.map(x=>'"'+String(d[x]).replace(/"/g,'""')+'"').join(','))).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pilot_decisions.csv';a.click()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800)}

@@ -23,6 +23,15 @@ Open http://localhost:8765 in the browser.
 Backup with no VPN or no login: `python3 final/demo/app.py --offline` (saved results only; new text goes to manual
 review). Standard library only; Python 3.9 or newer.
 
+## Review timer and pilot report
+
+- The **review timer** does not start when a case opens. It starts when the reviewer begins: clicking in the
+  complaint or the decision panel, changing a field, or **Start review**. **Pause** and **Resume** exclude breaks;
+  **Restart** sets it back to zero. Only active time is recorded, with the number of pauses.
+- Every decision is **saved automatically** to `final/demo/work/pilot_decisions.csv` (the pilot log), across sessions.
+- **Pilot report** (button at the top) is the supervisor's view: it reads the whole pilot log and shows each measure
+  against its target. **Export my decisions** still downloads this session's decisions.
+
 ## Evaluating the pilot file
 
 After reviewing some complaints, select **Export my decisions (CSV)**, then:
