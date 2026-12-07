@@ -1,0 +1,3 @@
+# Model weights and adapter files: keep byte-exact (no line-ending conversion, no diff)
+*.safetensors binary
+final/adapter/** binary
