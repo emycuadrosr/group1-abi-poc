@@ -13,3 +13,5 @@ data/*guarded*.csv
 # A6 LoRA: formatted training data holds narratives; adapters are weights. Regenerate locally.
 data/sft/
 adapters/
+
+final/batch/work/

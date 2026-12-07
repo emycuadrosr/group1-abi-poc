@@ -6,6 +6,8 @@ NYU SPS MASY1-GC 2500 Advanced Business Informatics · Emy Cuadros Rayme, Mingyu
 things: product (4), routing team (26), fraud yes/no, escalation yes/no and next action (A01 to A28), plus a handoff
 note when it escalates. **A person approves every case.** It runs on the course NVIDIA DGX Spark.
 
+**Instructor: to run the engine on your own complaints, see [`INSTRUCTOR_RUN_V3.md`](INSTRUCTOR_RUN_V3.md).**
+
 **Start here (final deliverable):**
 - Recommendation and business case: [`final/report/business_case_and_recommendation.md`](final/report/business_case_and_recommendation.md)
 - Presented configuration (v3) and its pre-registered test: [`final/V3_FREEZE.md`](final/V3_FREEZE.md), results [`final/results/V3_FRESH_RESULTS.md`](final/results/V3_FRESH_RESULTS.md)
