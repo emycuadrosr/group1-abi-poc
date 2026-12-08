@@ -117,7 +117,7 @@ $('repb').innerHTML=!r.n?'<p class="meta">No decisions saved yet. Review a few c
 <tr><td>Approvals under 20 s (possible approval without reading)</td><td class="n">${r.fast}/${r.engine}</td><td>as low as possible</td><td></td></tr>
 <tr><td>Sent to a specialist</td><td class="n">${r.escalated}/${r.n}</td><td>needs specialist confirmation</td><td></td></tr></table>
 <p class="meta" style="margin-top:12px">Pending from later answers: specialist load against confirmed urgency (1.5x or less), missed fraud (zero), extra fraud flags confirmed by the fraud team (more than half). Baseline: the same staff's time without the engine.</p>`;$('rep').hidden=false}
-window.report=report;window.toggleTimer=toggleTimer;window.resetTimer=resetTimer;
+window.report=report;window.run=run;window.toggleTimer=toggleTimer;window.resetTimer=resetTimer;
 function exportCsv(){if(!decisions.length){toast('No decisions yet.');return}const k=Object.keys(decisions[0]);const csv=[k.join(',')].concat(decisions.map(d=>k.map(x=>'"'+String(d[x]).replace(/"/g,'""')+'"').join(','))).join('\n');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pilot_decisions.csv';a.click()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800)}
