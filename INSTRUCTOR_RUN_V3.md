@@ -94,10 +94,11 @@ also prints agreement per field, fraud and escalations caught, and how many case
 
 ## Checking that it reproduces our results (optional)
 
-Running steps 3 to 6 on our fresh test cases (`final/data/fresh_100_input.jsonl`, key `final/data/fresh_100_key.csv`)
-reproduced the frozen v3 score exactly: product 81, routing 42, fraud 89, escalation 69, next action 49, all 5
+Running steps 3 to 6 on our fresh test cases reproduced the frozen v3 score exactly. For step 3 use:
+`/opt/sps-ai-lab/venv/bin/python final/batch/prepare_input.py final/data/fresh_100_input.jsonl --key final/data/fresh_100_key.csv`
+The result: product 81, routing 42, fraud 89, escalation 69, next action 49, all 5
 correct 25, fraud caught 25 of 27, escalations caught 29 of 38, 51 sent to a specialist. A one-case check with
-expected output is in `final/handoff/RUNBOOK_v3.md`; a teammate who did not build v3 reproduced it on 1 Dec.
+expected output is in `final/handoff/RUNBOOK_v3.md`; teammates who did not build v3 reproduced it on 1 Dec and, from a fresh clone of main, on 7 Dec (LoRA job 7692, all five fields matching case by case).
 
 ## What to expect and known limits
 
